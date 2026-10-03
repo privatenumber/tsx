@@ -9,6 +9,7 @@ export default {
 		DefaultTheme.Layout,
 		null,
 		{
+			'doc-after': () => h(AsideSponsors, { class: 'narrow-sponsors' }),
 			'aside-ads-before': () => h(AsideSponsors),
 		},
 	),

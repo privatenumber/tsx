@@ -14,6 +14,17 @@
 		;
 }
 
+.narrow-sponsors {
+	max-width: 14rem;
+	margin-inline: auto;
+}
+
+@media (min-width: 1280px) {
+	.narrow-sponsors {
+		display: none;
+	}
+}
+
 .dark .dark-zebra-pattern {
 	background-image: repeating-linear-gradient(
 		45deg,
