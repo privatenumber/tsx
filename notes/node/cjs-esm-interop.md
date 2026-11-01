@@ -40,6 +40,8 @@ At v24.15.0 the translator chooses between two evaluation paths ([`translators.j
 
 The reduced `require` re-resolves each child request through `Module._resolveFilename` and passes the result to the ESM loader as `pathToFileURL(filename)` ([`translators.js#L138`](https://github.com/nodejs/node/blob/v24.15.0/lib/internal/modules/esm/translators.js#L138)). A filename that already carries a query suffix, such as `dep.mjs?namespace=<id>`, therefore reaches ESM resolution with the `?` percent-encoded into the pathname (`dep.mjs%3Fnamespace=<id>`).
 
+Starting with [v26.2.0](https://github.com/nodejs/node/blob/v26.2.0/doc/changelogs/CHANGELOG_V26.md#L116), backported to [v24.18.0](https://github.com/nodejs/node/blob/v24.18.0/doc/changelogs/CHANGELOG_V24.md#L171), Node routes synchronously loaded CommonJS through `Module._load` even when hooks provide source. The translator checks `translateContext.isSourceLoadedSynchronously`; the special reduced `require` remains for source customized by async hooks ([v26.13.0 `translators.js#L240-L252`](https://github.com/nodejs/node/blob/v26.13.0/lib/internal/modules/esm/translators.js#L240-L252)). A composed resolve hook can therefore receive a child's relative `require` specifier rather than the absolute URL produced by the older bridge. Do not assume the v24.15.0 hook sequence applies to these releases.
+
 ## CJS requiring ESM
 
 | Node behavior | Evidence | Verified releases or window |

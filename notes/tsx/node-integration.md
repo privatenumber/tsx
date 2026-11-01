@@ -60,6 +60,25 @@ tsx remains responsible for transformation syntax Node does not support, extensi
 
 ## Re-verification map
 
+### Test coverage for synchronous CommonJS evaluation
+
+The [version-sensitive suite](../../tests/specs/version-sensitive.ts) covers both sides of Node's [synchronous CommonJS evaluation change](../node/cjs-esm-interop.md#load-hook-cjs-evaluation). The composition test checks the exact hook sequence for each Node path and verifies that a composed hook's source edit reaches execution. The namespace test checks distinct nonempty namespace values, the original file identity, separate executions, and isolation from an ordinary import. ESM transforms use `tsx-namespace`, while CJS transforms use `namespace`. For this fixture, which supplies no query parameters, each URL must contain exactly one namespace parameter across those two keys. Duplicate keys and URLs carrying both keys fail.
+
+The [runtime matrix](../../tests/utils/node-versions.ts) pins Node 24.15.0 and 24.18.0, plus 26.1.0 and 26.2.0, to retain coverage on both sides of the change independently of the development runtime. Node 25.9.0 retains the older path: its [changelog](https://github.com/nodejs/node/blob/v25.9.0/doc/changelogs/CHANGELOG_V25.md) does not list the backport, and its [translator still selects the reduced require based on `shouldBeReloadedByCJSLoader`](https://github.com/nodejs/node/blob/v25.9.0/lib/internal/modules/esm/translators.js#L332-L350). Verified on 2026-10-31 under Node 24.15.0, 24.18.0, 25.9.0, and 26.13.0 through the focused `TESTONLY='Version-sensitive' node ./dist/cli.mjs tests/index.ts` runs and the complete `CI=1 pnpm test` matrix; each run exited successfully.
+
+Reverified on 2026-11-01 with `CI=1 TESTONLY='Version-sensitive' pnpm test` under Node 26.13.0: `458 passed`. The matrix included 24.15.0, 24.18.0, 25.9.0, 26.1.0, 26.2.0, and 26.13.0. Both the hook-composition and namespace-isolation tests passed at each boundary, including 26.2.0 itself.
+
+### Node 26 release verification
+
+Verified on 2026-11-01 on macOS arm64 with Node 26.13.0:
+
+- Comparing uncached `pnpm exec lintroll --node --ignore-pattern 'docs/*.md' .` runs with Node and `.nvmrc` set to 24.15.0 and 26.13.0 produced the same `102 problems (0 errors, 102 warnings)`. The only output differences were the configured version ranges in experimental-API warnings. Both build logs also contained the same package-export and dynamic-import warnings.
+- Installed the published `tsx@4.23.15` in a separate directory with pnpm, temporarily pointed the checkout's `dist` at that package's `dist`, and ran `node ./dist/cli.mjs tests/index.ts` under Node 26.13.0 without rebuilding. The result was `219 passed`, `1 failed`: the version test expected the checkout's `0.0.0-semantic-release` but correctly received `4.23.15`, with empty stderr. With the checkout's version temporarily set to `4.23.15`, `TESTONLY='shows version' node ./dist/cli.mjs tests/index.ts` passed. Both temporary substitutions were restored. Package-facing tests exercised the published distribution; source-level unit tests still exercised checkout source.
+
+The published artifact's registry integrity is `sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==` ([registry metadata](https://registry.npmjs.org/tsx/4.23.15)). These results establish local compatibility without a production-code change. Linux and Windows verification remains unavailable because the GitHub jobs did not start; local Linux verification also requires a running container daemon.
+
+### Integration boundaries
+
 When touching an integration boundary, confirm the matching Node mechanism and run a behavior-level test:
 
 | Integration point | tsx site | Node mechanism |
