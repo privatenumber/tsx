@@ -1,4 +1,5 @@
 import Module from 'node:module';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolvePathAlias, type TsconfigResult } from 'get-tsconfig';
 import {
@@ -106,7 +107,7 @@ export const createResolveFilename = (
 	);
 	nextResolveSimple = createTsExtensionResolver(
 		nextResolveSimple,
-		parent?.path ?? undefined,
+		parent?.filename ? path.dirname(parent.filename.split('?')[0]) : parent?.path ?? undefined,
 		resolveTsExtensions,
 		resolveBareSpecifiers,
 	);

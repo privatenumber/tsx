@@ -95,13 +95,16 @@ export const register: Register = (
 	);
 
 	const unregister = () => {
+		if (!state.enabled) {
+			return;
+		}
 		if (sourceMapsEnabled === false) {
 			process.setSourceMapsEnabled(false);
 		}
 		state.enabled = false;
 
 		/**
-		 * Only revert the _resolveFilename & extensions if they're unwrapped
+		 * Only revert the loader hooks if they're unwrapped
 		 * by another loader extension
 		 */
 		if (Module._resolveFilename === resolveFilename) {

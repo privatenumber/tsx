@@ -75,3 +75,16 @@ Scenarios below their `minNodeVersion` (e.g. `native-ts` under 22.18.0) are skip
 ## Reproducibility
 
 The tsx transform cache is reset before each tsx scenario's warmup to avoid stale-file skew. Pass `--cache-entries` to instead create an isolated cache, seed it with unrelated entries, and retain it across warmup and timed runs. This mode measures cache initialization and warm lookup scaling without clearing or changing the user's cache. Node baseline scenarios are unaffected. Runs are interleaved after warmup.
+
+## Cached `require()` after repeated `tsImport()` calls
+
+[`cached-require.ts`](./cached-require.ts) measures steady-state CommonJS cache hits separately from startup. It runs a fresh Node process without a global tsx loader, then measures ordinary and namespaced `require('dep')` calls after 0, 1, 10, 50, and 200 `tsImport()` calls.
+
+```sh
+pnpm build
+node ./dist/cli.mjs scripts/benchmark/cached-require.ts
+```
+
+Optionally append `/path/to/node` to select the workload runtime. Each case reports five samples of 20,000 calls after a 20,000-call warmup, plus the median, in microseconds per call as JSON Lines. Registration and compilation are outside the timed region; identity checks cover plain and delayed namespaced requires.
+
+Compare builds on the same runtime and machine. Timings complement the API stack-depth regression, not CI thresholds; see the [integration notes](../../notes/tsx/node-integration.md#cached-require-scaling).

@@ -21,6 +21,10 @@ const loaded = require('./file.ts')
 unregister()
 ```
 
+Unregistering is idempotent: repeated calls do not deactivate another registration. This also applies to scoped registrations.
+
+Unregistering disables that registration's resolution and transformation hooks. It does not unload modules. Cached dependencies can remain namespaced; dependencies that are not cached, including entries removed from `require.cache`, resolve through the remaining loaders.
+
 ### Scoped registration
 
 If you want to register without affecting the entire runtime environment, you can add a namespace.
@@ -40,3 +44,5 @@ const loaded = api.require('./file.ts', __filename)
 
 api.unregister()
 ```
+
+Namespaced CommonJS modules expose a `?namespace=` suffix in `module.filename` and `module.path` to isolate Node's caches. Use `__filename` and `__dirname` for filesystem paths.

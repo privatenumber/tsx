@@ -201,6 +201,32 @@ export const api = (node: NodeApis) => describe('API', () => {
 		});
 
 		describe('register', () => {
+			test('double unregister preserves another global registration', async () => {
+				await using fixture = await createFixture({
+					'index.cjs': outdent`
+					const assert = require('node:assert/strict');
+					const { register } = require(${JSON.stringify(tsxCjsApiPath)});
+					// This counter tells synchronous ESM hooks to delegate to the global CJS loader.
+					const count = Symbol.for('tsx:global-cjs-loader-count');
+					const first = register();
+					const second = register();
+					assert.equal(globalThis[count], 2);
+					first();
+					first();
+					assert.equal(globalThis[count], 1);
+					assert.equal(require('./file.ts'), 42);
+					second();
+					second();
+					assert.equal(globalThis[count], 0);
+					`,
+					'file.ts': 'const value: number = 42; module.exports = value;',
+				});
+				await execaNode(fixture.getPath('index.cjs'), {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
+			});
+
 			test('register / unregister', async () => {
 				await using fixture = await createFixture({
 					'register.cjs': outdent`
@@ -237,6 +263,96 @@ export const api = (node: NodeApis) => describe('API', () => {
 				});
 
 				expect(stdout).toBe('Fails as expected\nfoo bar json file.ts\nUnregistered');
+			});
+
+			test('namespaced child loads compose and unregister independently', async () => {
+				await using fixture = await createFixture({
+					'index.cjs': outdent`
+					const assert = require('node:assert/strict');
+					const { register } = require(${JSON.stringify(tsxCjsApiPath)});
+					const plain = require('./parent.cjs');
+					const first = register({ namespace: 'first /?&#' });
+					const second = register({ namespace: 'second' });
+					const a = first.require('./parent.cjs', __filename);
+					const b = second.require('./parent.cjs', __filename);
+					assert.notEqual(a.child, plain.child);
+					assert.notEqual(b.child, plain.child);
+					assert.notEqual(a.child, b.child);
+					assert.equal(a.load(), a.child);
+					assert.equal(b.load(), b.child);
+					assert.equal(a.json, plain.json);
+					assert.equal(b.json, plain.json);
+					const cachedChild = first.resolve('./child.cjs', __filename);
+
+					first.unregister();
+					assert.equal(a.load(), a.child);
+					assert.equal(b.load(), b.child);
+					assert.equal(a.fresh(), require('./fresh.cjs'));
+					delete require.cache[cachedChild];
+					assert.equal(a.load(), plain.child);
+					second.unregister();
+					assert.equal(b.load(), b.child);
+					assert.equal(require('./parent.cjs'), plain);
+					`,
+					'parent.cjs': outdent`
+					const assert = require('node:assert/strict');
+					assert.equal(require('path'), require('node:path'));
+					exports.child = require('./child.cjs');
+					exports.load = () => require('./child.cjs');
+					exports.fresh = () => require('./fresh.cjs');
+					exports.json = require('./shared.json');
+					assert.equal(require.cache[require.resolve('./child.cjs')].exports, exports.child);
+					`,
+					'child.cjs': 'module.exports = {};',
+					'fresh.cjs': 'module.exports = {};',
+					'shared.json': '{}',
+				});
+
+				await execaNode(fixture.getPath('index.cjs'), {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
+			});
+
+			test('duplicate namespaces across bundles unregister independently', async () => {
+				await using fixture = await createFixture({
+					'index.mjs': outdent`
+					import assert from 'node:assert/strict';
+					import Module from 'node:module';
+					import { pathToFileURL } from 'node:url';
+
+					const require = Module.createRequire(import.meta.url);
+					const apiPath = ${JSON.stringify(tsxCjsApiPath)};
+					const cjsApi = require(apiPath);
+					const esmApi = await import(pathToFileURL(apiPath.slice(0, -3) + 'mjs'));
+					const plain = require('./parent.cjs');
+					const plainChild = plain.load();
+
+					for (const order of [[0, 1], [1, 0]]) {
+						const registrations = [
+							cjsApi.register({ namespace: 'shared' }),
+							esmApi.register({ namespace: 'shared' }),
+						];
+						const scoped = registrations[0].require('./parent.cjs', import.meta.url);
+						assert.equal(registrations[1].require('./parent.cjs', import.meta.url), scoped);
+						const child = scoped.load();
+						assert.notEqual(child, plainChild);
+
+						registrations[order[0]].unregister();
+						registrations[order[0]].unregister();
+						assert.equal(scoped.load(), child);
+						registrations[order[1]].unregister();
+						assert.equal(scoped.load(), child);
+					}
+					`,
+					'parent.cjs': 'exports.load = () => require("./child.cjs");',
+					'child.cjs': 'module.exports = {};',
+				});
+
+				await execaNode(fixture.getPath('index.mjs'), {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
 			});
 
 			test('namespace', async () => {

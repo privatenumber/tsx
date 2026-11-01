@@ -10,10 +10,61 @@ import { tsxEsmApiPath, tsxEsmPath, type NodeApis } from '../utils/tsx';
 import { createPackageJson, createTsconfig } from '../fixtures';
 import { processInteract } from '../utils/process-interact.js';
 import { isFeatureSupported, type Version } from '../../src/utils/node-features.js';
+import { cjsNamespace } from './compat/cjs-namespace.js';
 
 // Lightweight tests for behaviors that vary across Node versions.
 // Run on every Node version in the CI matrix.
 export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensitive', async () => {
+	cjsNamespace(node);
+	if (node.supports.moduleRegister) {
+		for (const preload of ['dep', './preload/index.cjs']) {
+			for (const plainFirst of [true, false]) {
+				test(`isolates CommonJS child caches (${preload}, plain first: ${plainFirst})`, async () => {
+					await using fixture = await createFixture({
+						'package.json': createPackageJson({}),
+						// Avoid Node's separate CJS reexport preparse path on older releases.
+						'config.cts': 'const dep = require("dep"); module.exports = dep;',
+						'other.cts': 'const dep = require("dep"); module.exports = dep;',
+						'preload/index.cjs': 'module.exports = require("dep");',
+						'node_modules/dep': {
+							'package.json': createPackageJson({ name: 'dep' }),
+							'index.js': 'exports.child = require("./child.js"); exports.again = () => require("./child.js");',
+							'child.js': 'module.exports = {};',
+						},
+						'index.mjs': `
+							import assert from 'node:assert/strict';
+							import { tsImport } from ${JSON.stringify(tsxEsmApiPath)};
+
+							const loadPlain = async () => (await import(${JSON.stringify(preload)})).default;
+							const loadNamespaced = async () => {
+								const result = await tsImport('./config.cts', import.meta.url);
+								return result.default ?? result;
+							};
+							const first = await ${plainFirst ? 'loadPlain' : 'loadNamespaced'}();
+							const second = await ${plainFirst ? 'loadNamespaced' : 'loadPlain'}();
+							const thirdResult = await tsImport('./other.cts', import.meta.url);
+							const third = thirdResult.default ?? thirdResult;
+							assert.notEqual(first, second);
+							assert.notEqual(first.child, second.child);
+							assert.notEqual(third, first);
+							assert.notEqual(third, second);
+							assert.notEqual(third.child, first.child);
+							assert.notEqual(third.child, second.child);
+							for (const instance of [first, second, third]) {
+								assert.equal(instance.again(), instance.child);
+							}
+						`,
+					});
+
+					await execaNode(fixture.getPath('index.mjs'), {
+						nodePath: node.path,
+						nodeOptions: [],
+					});
+				});
+			}
+		}
+	}
+
 	if (node.supports.moduleRegisterHooksCjsReload) {
 		test('composes with other registerHooks loaders', async () => {
 			// Node now routes imported CJS through the normal require path even

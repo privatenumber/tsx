@@ -11,6 +11,7 @@ import { shouldApplySourceMap, inlineSourceMap } from '../../source-map.js';
 import { parent } from '../../utils/ipc/client.js';
 import { logCjs as log } from '../../utils/debug.js';
 import { isFeatureSupported, requireEsm } from '../../utils/node-features.js';
+import { getNamespacedPath } from '../../utils/cjs-namespace-path.js';
 import { getNearestPackageTypeSync } from '../../esm/hook/package-json.js';
 import type { LoaderState } from './types.js';
 
@@ -148,6 +149,12 @@ export const createExtensions = (
 		// https://github.com/nodejs/node/blob/v22.8.0/lib/internal/modules/cjs/loader.js#L298
 		if (module.id?.startsWith('data:text/javascript,')) {
 			module.path = path.dirname(cleanFilePath);
+		}
+		if (namespace) {
+			// Node's pre-resolution cache uses parent.path and the unmodified request.
+			// Keep module.paths rooted in the real directory for package lookup.
+			// https://github.com/nodejs/node/blob/v24.15.0/lib/internal/modules/cjs/loader.js#L1240-L1264
+			module.path = getNamespacedPath(path.dirname(cleanFilePath), namespace);
 		}
 
 		// For tracking dependencies in watch mode

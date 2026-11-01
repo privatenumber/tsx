@@ -30,6 +30,7 @@ import {
 	moduleSourceByUrl,
 } from './utils.js';
 import type { Data } from './initialize.js';
+import { getCjsRequireBanner } from './cjs-require-banner.js';
 
 const importAttributesProperty = (
 	isFeatureSupported(importAttributes)
@@ -68,23 +69,6 @@ const getTsconfigRaw = (
 		? hookData.parsedTsconfig.config as TransformOptions['tsconfigRaw']
 		: undefined
 );
-
-// Node's CJS-from-load-hook bridge supplies a reduced require without
-// cache/extensions. Rebuild the normal require surface when Node evaluates the
-// transformed source itself instead of re-entering Module._load.
-// https://github.com/nodejs/node/blob/v26.1.0/lib/internal/modules/esm/translators.js#L110-L186
-const getCjsRequireBanner = (
-	filePath: string,
-	namespace?: string,
-) => {
-	// The parent filename must carry the namespace so child require() calls
-	// resolve through the namespaced CJS loader. A file URL drops the query
-	// (fileURLToPath strips it), so pass a path when a namespace is required.
-	const parentPath = namespace
-		? `${filePath}?namespace=${encodeURIComponent(namespace)}`
-		: pathToFileURL(filePath).toString();
-	return `require = require("node:module").createRequire(${JSON.stringify(parentPath)});`;
-};
 
 const getFilePathFromVirtualQuery = (
 	fileUrl: URL,
