@@ -79,6 +79,10 @@ Ensure there’s an existing issue related to your PR to facilitate alignment an
 
 Add minimal tests verifying your changes to maintain behavior and reliability.
 
+## Documentation
+
+For documentation changes, read the [docs contribution guide](.github/DOCUMENTATION.md) for principles, conventions, and which page owns each topic.
+
 ## Development
 
 ### Initial setup
