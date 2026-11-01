@@ -23,6 +23,22 @@ The current gates are defined in [`src/utils/node-features.ts`](../../src/utils/
 | `cliTestFlag` and `testRunnerGlob` | [Test runner](../node/feature-boundaries.md#test-runner) |
 | `nativeTypeScript` | [Native type stripping](../node/type-stripping.md) |
 
+## Watch child lifecycle
+
+The [child runner](../../src/watch/child-process.ts) observes exit at spawn time and retains one result for all stop requests. Each child owns its stop state and one plain force-kill timer, cleared on exit or spawn failure. The [watch command](../../src/watch/index.ts) owns restart scheduling and diagnostic messages.
+
+### Exit-code policy
+
+- Ctrl+C after child exit returns 130.
+- Shutdown of a running child preserves its numeric exit code; a null code maps to 0.
+- Spawn failures retain the error with a null code and signal. Watch logs the error and waits for another edit to retry.
+
+### Error handling and compatibility
+
+An error from a child with a PID does not settle its exit promise. Keep explicit exit/error listeners: `events.once(child, 'exit')` rejects and removes its exit listener on any error, including a failed kill of a running child.
+
+Keep the runner compatible with Node 18.0. The [watch suite](../../tests/specs/watch.ts) covers late stops, concurrent escalation, force-kill deadlines, shutdown status, and spawn-error recovery.
+
 ## Module hooks
 
 tsx uses the async `module.register()` path below the CJS-reload-safe boundary and sync `module.registerHooks()` at or above it ([selection](../../src/esm/index.ts), [registration](../../src/esm/api/register.ts)). The sync path requires the CJS reload handshake, not only the existence of `registerHooks()`.

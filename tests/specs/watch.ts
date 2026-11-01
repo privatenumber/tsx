@@ -1,4 +1,6 @@
 import { setTimeout } from 'node:timers/promises';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import {
 	describe, test, onFinish, onTestFinish, onTestFail, expect, skip,
 } from 'manten';
@@ -7,6 +9,7 @@ import { tsxPath, type NodeApis } from '../utils/tsx.js';
 import { ptyShell, isWindows } from '../utils/pty-shell/index.js';
 import { processInteract } from '../utils/process-interact.js';
 import { createPackageJson } from '../fixtures.js';
+import { startChild } from '../../src/watch/child-process.js';
 
 const clearScreenSequence = '\u001Bc';
 const quoteShellArgument = (
@@ -14,6 +17,137 @@ const quoteShellArgument = (
 ) => `'${argument.replaceAll("'", String.raw`'"'"'`)}'`;
 
 export const watch = ({ tsx, path: nodePath }: NodeApis) => describe('watch', async () => {
+	await describe('child lifecycle', async () => {
+		await test('retains the spawn error instead of inventing an exit code', async () => {
+			const runner = startChild(() => spawn(`${nodePath}-missing-watch-test-executable`));
+			const result = await runner.exited;
+			expect(result.code).toBe(null);
+			expect(result.signal).toBe(null);
+			expect(result.error).toBeInstanceOf(Error);
+			expect((result.error as NodeJS.ErrnoException).code).toBe('ENOENT');
+			expect(await runner.stop()).toBe(result);
+		});
+
+		await test('keeps waiting after a running child reports a kill error', async () => {
+			const child = spawn(nodePath, ['-e', `process.send('READY'); setInterval(() => {}, 1000);`], {
+				stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
+			});
+			const kill = child.kill.bind(child);
+			onTestFinish(() => { kill('SIGKILL'); });
+			const errors: Error[] = [];
+			const runner = startChild(() => child, { onError: error => errors.push(error) });
+			await once(child, 'message');
+			const error = Object.assign(new Error('kill EPERM'), { code: 'EPERM' });
+			child.kill = () => {
+				child.emit('error', error);
+				return false;
+			};
+			const firstStop = runner.stop();
+			await setTimeout(0);
+			expect(errors).toStrictEqual([error]);
+			expect(runner.state).toBe('stopping');
+			child.kill = kill;
+			const secondStop = runner.stop('SIGKILL');
+			expect(secondStop).toBe(firstStop);
+			const result = await secondStop;
+			expect(result.error).toBeUndefined();
+			expect(runner.state).toBe('exited');
+		}, 10_000);
+
+		await test('retains the exit result for repeated late stops', async () => {
+			const child = spawn(nodePath, ['-e', 'process.exit(42)']);
+			onTestFinish(() => { child.kill('SIGKILL'); });
+			const runner = startChild(() => child);
+			expect(await runner.exited).toStrictEqual({
+				code: 42,
+				signal: null,
+			});
+			expect(await runner.stop()).toStrictEqual({
+				code: 42,
+				signal: null,
+			});
+			expect(await runner.stop()).toStrictEqual({
+				code: 42,
+				signal: null,
+			});
+		});
+
+		await test('escalates concurrent stops of a child ignoring SIGTERM', async () => {
+			if (isWindows) {
+				return skip('Windows terminates children directly instead of delivering SIGTERM handlers');
+			}
+			const child = spawn(nodePath, ['-e', `
+				process.on('SIGTERM', () => process.send('STOPPING'));
+				process.send('READY');
+				setInterval(() => {}, 1000);
+			`], { stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
+			onTestFinish(() => { child.kill('SIGKILL'); });
+			const runner = startChild(() => child);
+			await once(child, 'message');
+			const stopping = once(child, 'message');
+			const firstStop = runner.stop();
+			await stopping;
+			const secondStop = runner.stop('SIGKILL');
+			expect(await firstStop).toStrictEqual({
+				code: null,
+				signal: 'SIGKILL',
+			});
+			expect(await secondStop).toStrictEqual({
+				code: null,
+				signal: 'SIGKILL',
+			});
+		}, 10_000);
+
+		await test('force kills a child that ignores the stop deadline', async () => {
+			if (isWindows) {
+				return skip('Windows terminates children directly instead of delivering SIGTERM handlers');
+			}
+			const child = spawn(nodePath, ['-e', `
+				process.on('SIGTERM', () => {});
+				process.send('READY');
+				setInterval(() => {}, 1000);
+			`], { stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
+			onTestFinish(() => { child.kill('SIGKILL'); });
+			const runner = startChild(() => child);
+			await once(child, 'message');
+			expect(await runner.stop('SIGTERM', 100)).toStrictEqual({
+				code: null,
+				signal: 'SIGKILL',
+			});
+		}, 10_000);
+	});
+
+	await test('reports a spawn error and retries on the next edit', async () => {
+		await using fixtureSpawn = await createFixture({
+			'index.ts': 'console.log("RECOVERED")',
+			'fail-first-spawn.cjs': `
+				if (!process.argv.includes('watch')) return;
+				const childProcess = require('node:child_process');
+				const originalSpawn = childProcess.spawn;
+				childProcess.spawn = (...args) => {
+					childProcess.spawn = originalSpawn;
+					args[0] += '-missing-watch-test-executable';
+					return originalSpawn(...args);
+				};
+			`,
+		});
+		const tsxProcess = tsx(['watch', '--clear-screen=false', 'index.ts'], {
+			cwd: fixtureSpawn.path,
+			env: { NODE_OPTIONS: `--require=${JSON.stringify(fixtureSpawn.getPath('fail-first-spawn.cjs'))}` },
+		});
+		await processInteract(tsxProcess.stdout!, [
+			async ({ output }) => {
+				if (output.includes('ENOENT')) {
+					await fixtureSpawn.writeFile('index.ts', 'console.log("RECOVERED AFTER SPAWN ERROR")');
+					return true;
+				}
+			},
+			({ output }) => output.includes('RECOVERED AFTER SPAWN ERROR'),
+		], 5000);
+		tsxProcess.kill();
+		await tsxProcess;
+	}, 10_000);
+
 	const fixture = await createFixture({
 		// Unnecessary TS to test syntax
 		'log-argv.ts': 'console.log(JSON.stringify(process.argv) as string)',
@@ -370,6 +504,24 @@ export const watch = ({ tsx, path: nodePath }: NodeApis) => describe('watch', as
 
 		const { all } = await tsxProcess;
 		expect(all).toMatch('"--some-flag"');
+	}, 10_000);
+
+	await test('preserves the running child exit code on shutdown', async () => {
+		if (isWindows) {
+			return skip('Windows terminates children directly instead of delivering SIGTERM handlers');
+		}
+		await using fixtureShutdown = await createFixture({
+			'index.ts': `
+				process.on('SIGTERM', () => process.exit(42));
+				setInterval(() => {}, 1000);
+				console.log('READY');
+			`,
+		});
+		const tsxProcess = tsx(['watch', 'index.ts'], fixtureShutdown.path);
+		await processInteract(tsxProcess.stdout!, [({ output }) => output.includes('READY')], 5000);
+		tsxProcess.kill('SIGTERM');
+		const { exitCode } = await tsxProcess;
+		expect(exitCode).toBe(42);
 	}, 10_000);
 
 	await test('wait for exit', async () => {
