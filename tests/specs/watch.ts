@@ -69,6 +69,29 @@ export const watch = ({ tsx, path: nodePath }: NodeApis) => describe('watch', as
 		expect(all!.startsWith('hello world\n')).toBe(true);
 	}, 10_000);
 
+	await test('reruns after the child exits from a signal', async () => {
+		await using fixtureKilled = await createFixture({
+			'index.ts': `
+				console.log('FIRST RUN');
+				process.kill(process.pid, 'SIGKILL');
+			`,
+		});
+		const tsxProcess = tsx(['watch', '--clear-screen=false', 'index.ts'], fixtureKilled.path);
+		await processInteract(tsxProcess.stdout!, [
+			async ({ output }) => {
+				if (output.includes('FIRST RUN\n')) {
+					// Let watch observe the child's exit before requesting another run.
+					await setTimeout(1000);
+					await fixtureKilled.writeFile('index.ts', 'console.log("SECOND RUN");');
+					return true;
+				}
+			},
+			({ output }) => output.includes('SECOND RUN\n'),
+		], 5000);
+		tsxProcess.kill();
+		await tsxProcess;
+	}, 10_000);
+
 	await test('watches literal paths containing glob characters', async () => {
 		await using fixtureLiteral = await createFixture({
 			'{env}/index.ts': `
@@ -403,6 +426,33 @@ export const watch = ({ tsx, path: nodePath }: NodeApis) => describe('watch', as
 
 	await describe('Ctrl + C', async () => {
 		const CtrlC = '\u0003';
+
+		await test('exits with 130 after the child exits from a signal', async () => {
+			await using fixtureKilled = await createFixture({
+				'index.ts': `
+					console.log('READY');
+					process.kill(process.pid, 'SIGKILL');
+				`,
+			});
+			await using shell = ptyShell();
+			onTestFail(() => {
+				console.log({ stdout: shell.getOutput() });
+			});
+
+			await shell.waitForPrompt();
+			shell.type(`${isWindows ? '& ' : ''}"${nodePath}" "${tsxPath}" watch --clear-screen=false "${fixtureKilled.getPath('index.ts')}"`);
+			await shell.waitForLine(/READY/);
+			// Match the already-exited case below, including Windows signal emulation.
+			await setTimeout(1000);
+			shell.press(CtrlC);
+			await shell.waitForPrompt();
+			shell.type(`echo EXIT_CODE: ${isWindows ? '$LastExitCode' : '$?'}`);
+			await shell.waitForPrompt();
+			expect(await shell.close()).toMatch(/EXIT_CODE:\s+130/);
+		}, {
+			timeout: 15_000,
+			retry: 3,
+		});
 
 		await test('exits with 130 when script already exited (issue #734)', async () => {
 			await using fixtureExited = await createFixture({

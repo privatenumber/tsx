@@ -197,10 +197,14 @@ export const watchCommand = command({
 		signal: NodeJS.Signals = 'SIGTERM',
 		forceKillOnTimeout = 5000,
 	) => {
-		let exited = false;
+		// Signal termination sets signalCode instead of exitCode, before 'exit'.
+		if (childProcess.exitCode !== null || childProcess.signalCode !== null) {
+			waitingChildExit = false;
+			return childProcess.exitCode;
+		}
+
 		const waitForExit = new Promise<number | null>((resolve) => {
-			childProcess.on('exit', (exitCode) => {
-				exited = true;
+			childProcess.once('exit', (exitCode) => {
 				waitingChildExit = false;
 				resolve(exitCode);
 			});
@@ -209,14 +213,16 @@ export const watchCommand = command({
 		waitingChildExit = true;
 		childProcess.kill(signal);
 
-		setTimeout(() => {
-			if (!exited) {
-				log(yellow(`Process didn't exit in ${Math.floor(forceKillOnTimeout / 1000)}s. Force killing...`));
-				childProcess.kill('SIGKILL');
-			}
+		const forceKillTimeout = setTimeout(() => {
+			log(yellow(`Process didn't exit in ${Math.floor(forceKillOnTimeout / 1000)}s. Force killing...`));
+			childProcess.kill('SIGKILL');
 		}, forceKillOnTimeout);
 
-		return await waitForExit;
+		try {
+			return await waitForExit;
+		} finally {
+			clearTimeout(forceKillTimeout);
+		}
 	};
 
 	const reRun = debounce(async (event?: string, filePath?: string) => {
@@ -231,7 +237,7 @@ export const watchCommand = command({
 		// If not first run
 		if (runProcess) {
 			// If process still running
-			if (runProcess.exitCode === null) {
+			if (runProcess.exitCode === null && runProcess.signalCode === null) {
 				log(reason, yellow('Restarting...'));
 				await killProcess(runProcess);
 			} else {
@@ -253,7 +259,7 @@ export const watchCommand = command({
 		exiting = true;
 
 		// Child is still running, kill it
-		if (runProcess?.exitCode === null) {
+		if (runProcess?.exitCode === null && runProcess.signalCode === null) {
 			if (waitingChildExit) {
 				log(yellow('Previous process hasn\'t exited yet. Force killing...'));
 			}
