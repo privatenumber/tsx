@@ -1,0 +1,47 @@
+# Performance policy
+
+tsx runs in the request path of every module a program loads, so a small per-call cost multiplies across a dependency graph. This note defines which code is hot, what that code must not do per call, and how changes are checked. Startup measurements and their scenarios are documented with the [benchmark harness](../../scripts/benchmark/README.md).
+
+## Hot paths
+
+Code here runs once per request rather than once per registration:
+
+| Path | Source |
+| --- | --- |
+| Patched CommonJS resolution | [`createResolveFilename`](../../src/cjs/api/module-resolve-filename/index.ts) and the resolvers it composes |
+| CommonJS extension handlers | [`module-extensions.ts`](../../src/cjs/api/module-extensions.ts) |
+| ESM resolve and load hooks | [`resolve.ts`](../../src/esm/hook/resolve.ts), [`load.ts`](../../src/esm/hook/load.ts) |
+| Require helpers injected into transformed CommonJS | [`cjs-require-banner.ts`](../../src/esm/hook/cjs-require-banner.ts) |
+| `tsx.require()`, `.resolve()`, and namespaced `register()` calls | [`register.ts`](../../src/cjs/api/register.ts) |
+| `tsImport()` | [`ts-import.ts`](../../src/esm/api/ts-import.ts) |
+
+## Per-call work
+
+Work that depends only on the registration, the caller file, or the package must be computed once and reused, not rebuilt per request. On a hot path, avoid per-call:
+
+- `Module` construction, `createRequire()`, or `Module._nodeModulePaths()` for a parent that repeats.
+- tsconfig loading or `package.json` reads. [`packageJsonCache`](../../src/esm/hook/package-json.ts) is the existing precedent.
+- Filesystem probes for candidates that cannot win. Candidate hygiene is described in the [integration notes](./node-integration.md).
+- Regular expression or closure construction that does not depend on the request.
+
+Each cache documents three things at its definition: its key, how large it can grow, and when it is cleared. A cache keyed by caller or package path that is never cleared is acceptable when the key space is the program's own files. It is not acceptable when keys can come from generated or user-controlled strings. The [namespaced `tsx.require()` parent](./module-resolution.md#namespaced-tsxrequire-parent) cache is an example.
+
+## Regression checks
+
+CI does not assert timings. Run-to-run variation on shared runners exceeds the regressions that matter, so a timing threshold would be either flaky or too loose to catch them. The benchmark README records about 6% median variation for startup, and sub-microsecond per-call cases vary more.
+
+Instead, tests count work. When a change makes a hot path reuse state, a test makes many warm calls and asserts that the rebuilt operation was not invoked again. The test patches a property Node looks up at call time, such as `Module._nodeModulePaths`. That check is deterministic and fails on the regressed implementation, while a timing check would not. Example: ["repeated calls reuse the caller parent"](../../tests/specs/api.ts), which fails with one rebuild per call when the parent cache is removed.
+
+Benchmarks are for manual comparison. A pull request that changes a hot path runs the matching benchmark against its base build on the same machine and reports both results:
+
+| Change | Benchmark |
+| --- | --- |
+| Startup, hook registration, transform, or resolution | `pnpm benchmark <scenario> --compare <base>` |
+| CommonJS cache hits after `tsImport()` | [`cached-require.ts`](../../scripts/benchmark/README.md#cached-require-after-repeated-tsimport-calls) |
+| `tsx.require()`, `.resolve()`, and namespaced `register()` calls | [`tsx-require.ts`](../../scripts/benchmark/README.md#tsxrequire-and-resolve-per-call-cost) |
+
+Repeat a run when the difference between builds is near the spread of one build's samples.
+
+## Example: namespaced `tsx.require()` parent
+
+Making the ESM build of `tsx/cjs/api` work introduced a synthetic parent module for each call. Results stayed correct, so every existing test passed. Compared with the base build, builtin `tsx.require.resolve()` became about 4× slower and cached `tsx.require()` about 2× slower. Caching the parent per caller restored base-build timings. The work-counting test above now covers it ([decision](./module-resolution.md#namespaced-tsxrequire-parent)).

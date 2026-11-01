@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { execaNode } from 'execa';
 import { describe, test, expect } from 'manten';
 import { createFixture } from 'fs-fixture';
@@ -436,6 +437,90 @@ export const api = (node: NodeApis) => describe('API', () => {
 				});
 
 				expect(stdout).toMatch(/Fails as expected\nfoo bar json file.ts\nfile.ts\?namespace=\d+\nUnpolluted global require/);
+			});
+
+			test('resolves when imported from ESM', async () => {
+				// The ESM build has no CommonJS `module` binding to use as the resolve parent
+				const tsxCjsApiEsmUrl = pathToFileURL(tsxCjsApiPath.replace(/\.cjs$/, '.mjs')).href;
+				await using fixture = await createFixture({
+					'resolve.mjs': outdent`
+					import assert from 'node:assert/strict';
+					import path from 'node:path';
+					import { createRequire } from 'node:module';
+					import { require as tsxRequire, register } from ${JSON.stringify(tsxCjsApiEsmUrl)};
+
+					const nativeRequire = createRequire(import.meta.url);
+
+					assert.equal(tsxRequire.resolve('node:fs', import.meta.url), 'node:fs');
+					assert.match(
+						tsxRequire.resolve('./file', import.meta.url),
+						/[\\\\/]file\\.ts\\?namespace=\\d+$/,
+					);
+
+					const api = register({ namespace: 'esm-resolve' });
+					assert.equal(api.resolve('node:fs', import.meta.url), 'node:fs');
+					assert.equal(
+						api.resolve('./file', new URL(import.meta.url)),
+						path.join(path.dirname(nativeRequire.resolve('./resolve.mjs')), 'file.ts?namespace=esm-resolve'),
+					);
+
+					// Bare specifiers resolve from the caller, and require() agrees with resolve()
+					assert.equal(
+						api.resolve('pkg', import.meta.url).split('?')[0],
+						nativeRequire.resolve('pkg'),
+					);
+					assert.equal(api.require('pkg', import.meta.url).bar, 'bar');
+					assert.equal(api.require('./file', import.meta.url).message, 'foo bar json file.ts');
+					api.unregister();
+					`,
+					...tsFiles,
+				});
+
+				await execaNode(fixture.getPath('resolve.mjs'), [], {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
+			});
+
+			// Counts work instead of timing it: a warm call must not rebuild its parent module
+			test('repeated calls reuse the caller parent', async () => {
+				await using fixture = await createFixture({
+					'index.cjs': outdent`
+					const assert = require('node:assert/strict');
+					const Module = require('node:module');
+					const tsx = require(${JSON.stringify(tsxCjsApiPath)});
+					const api = tsx.register({ namespace: 'warm' });
+
+					const calls = () => {
+						tsx.require.resolve('node:fs', __filename);
+						tsx.require.resolve('./file', __filename);
+						tsx.require('./file', __filename);
+						api.resolve('pkg', __filename);
+						api.require('./file', __filename);
+						api.require('node:path', __filename);
+					};
+					calls();
+
+					const { _nodeModulePaths } = Module;
+					let lookupPathBuilds = 0;
+					Module._nodeModulePaths = (...args) => {
+						lookupPathBuilds += 1;
+						return _nodeModulePaths(...args);
+					};
+					for (let index = 0; index < 1000; index += 1) {
+						calls();
+					}
+					Module._nodeModulePaths = _nodeModulePaths;
+
+					assert.equal(lookupPathBuilds, 0);
+					`,
+					...tsFiles,
+				});
+
+				await execaNode(fixture.getPath('index.cjs'), [], {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
 			});
 
 			test('catchable', async () => {

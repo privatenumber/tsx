@@ -9,27 +9,59 @@ import type { LoaderState } from './types.js';
 import { createExtensions } from './module-extensions.js';
 import { createResolveFilename } from './module-resolve-filename/index.js';
 
-const resolveContext = (
-	id: string,
+const toFilePath = (
 	fromFile: string | URL,
 ) => {
 	if (!fromFile) {
 		throw new Error('The current file path (__filename or import.meta.url) must be provided in the second argument of tsx.require()');
 	}
 
+	if (
+		(typeof fromFile === 'string' && fromFile.startsWith(fileUrlPrefix))
+		|| fromFile instanceof URL
+	) {
+		return fileURLToPath(fromFile);
+	}
+
+	return fromFile;
+};
+
+const resolveContext = (
+	id: string,
+	fromFile: string | URL,
+) => {
+	const filePath = toFilePath(fromFile);
+
 	// If id is not a relative path, it doesn't need to be resolved
 	if (!id.startsWith('.')) {
 		return id;
 	}
 
-	if (
-		(typeof fromFile === 'string' && fromFile.startsWith(fileUrlPrefix))
-		|| fromFile instanceof URL
-	) {
-		fromFile = fileURLToPath(fromFile);
-	}
+	return path.resolve(path.dirname(filePath), id);
+};
 
-	return path.resolve(path.dirname(fromFile), id);
+/**
+ * Resolution needs a parent module. The ESM build has no CommonJS `module`
+ * binding, so build one for the caller's file instead. This also makes bare
+ * specifiers and tsconfig paths resolve from the caller rather than from tsx.
+ *
+ * Cached per caller file: constructing a Module and its lookup paths on every
+ * tsx.require() call is measurably slower, and callers pass the same file
+ * (__filename / import.meta.url) repeatedly.
+ */
+const parentModules = new Map<string, Module>();
+const getParentModule = (
+	fromFile: string | URL,
+) => {
+	const filePath = toFilePath(fromFile);
+	let parent = parentModules.get(filePath);
+	if (!parent) {
+		parent = new Module(filePath);
+		parent.filename = filePath;
+		parent.paths = Module._nodeModulePaths(path.dirname(filePath));
+		parentModules.set(filePath, parent);
+	}
+	return parent;
 };
 
 type RegisterOptions = {
@@ -124,8 +156,9 @@ export const register: Register = (
 				parameters.set('namespace', options.namespace);
 			}
 
-			// eslint-disable-next-line @typescript-eslint/no-require-imports, import-x/no-dynamic-require
-			return require(request + urlSearchParamsStringify(parameters));
+			return getParentModule(fromFile).require(
+				request + urlSearchParamsStringify(parameters),
+			);
 		};
 		unregister.require = scopedRequire;
 
@@ -140,7 +173,7 @@ export const register: Register = (
 
 			return resolveFilename(
 				request + urlSearchParamsStringify(parameters),
-				module,
+				getParentModule(fromFile),
 				false,
 				resolveOptions,
 			);
