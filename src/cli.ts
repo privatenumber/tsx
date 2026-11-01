@@ -224,7 +224,7 @@ cli({
 		&& interceptedFlags.test
 		&& firstArgs.length === 0
 	) {
-		argvsToRun.push('**/{test,test/**/*,test-*,*[.-_]test}.?(c|m)@(t|j)s');
+		argvsToRun.push('**/{test,test/**/*,test-*,*[-._]test}.?(c|m)@(t|j)s');
 	}
 
 	if (interceptedFlags.test) {

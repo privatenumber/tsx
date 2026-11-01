@@ -274,6 +274,29 @@ export const cli = (node: NodeApis) => describe('CLI', () => {
 			expect(tsxProcess.exitCode).toBe(0);
 		}, 10_000);
 
+		if (node.supports.testRunnerGlob) {
+			test('default glob matches separator-prefixed test files only', async () => {
+				const testFile = (name: string) => `
+				import { test } from 'node:test';
+				test('${name}', () => {});
+				`;
+				await using fixture = await createFixture({
+					'foo-test.ts': testFile('dash separated'),
+					'foo.test.ts': testFile('dot separated'),
+					'foo_test.ts': testFile('underscore separated'),
+					'v2test.ts': testFile('no separator'),
+				});
+
+				const tsxProcess = await tsx(['--test'], fixture.path);
+
+				expect(tsxProcess.exitCode).toBe(0);
+				expect(tsxProcess.stdout).toContain('dash separated');
+				expect(tsxProcess.stdout).toContain('dot separated');
+				expect(tsxProcess.stdout).toContain('underscore separated');
+				expect(tsxProcess.stdout).not.toContain('no separator');
+			}, 10_000);
+		}
+
 		test('maps test locations', async () => {
 			await using fixture = await createFixture({
 				'test.ts': `import assert from 'node:assert/strict'
