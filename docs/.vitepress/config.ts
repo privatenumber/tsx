@@ -19,8 +19,6 @@ export default defineConfig({
 
 	cleanUrls: true,
 
-	ignoreDeadLinks: true,
-
 	metaChunk: true,
 
 	transformPageData(pageData) {
@@ -112,7 +110,7 @@ export default defineConfig({
 				activeMatch: '^(?!\/dev-api\/).*',
 			},
 			{
-				text: 'Developer API',
+				text: 'For tool authors',
 				link: '/dev-api/',
 				activeMatch: '/dev-api/',
 			},
@@ -121,7 +119,7 @@ export default defineConfig({
 		sidebar: {
 			'/': [
 				{
-					text: 'Introduction',
+					text: 'Start here',
 					items: [
 						{
 							text: 'About tsx',
@@ -131,41 +129,75 @@ export default defineConfig({
 							text: 'Getting started',
 							link: '/getting-started',
 						},
+						{
+							text: 'Installation',
+							link: '/installation',
+						},
+						{
+							text: 'Compatibility',
+							link: '/compatibility',
+						},
 					],
 				},
 				{
-					text: 'Usage',
+					text: 'Run scripts',
 					items: [
 						{
-							text: 'Node.js enhancement',
+							text: 'CLI usage',
 							link: '/node-enhancement',
 						},
 						{
 							text: 'Watch mode',
 							link: '/watch-mode',
 						},
+						{
+							text: 'Testing',
+							link: '/testing',
+						},
+						{
+							text: 'Executable scripts',
+							link: '/shell-scripts',
+						},
 					],
 				},
 				{
-					text: 'Integration',
+					text: 'Configure projects',
 					items: [
 						{
-							text: 'TypeScript',
+							text: 'TypeScript configuration',
 							link: '/typescript',
 						},
 						{
-							text: 'Compilation',
+							text: 'Build for distribution',
 							link: '/compilation',
 						},
 						{
-							text: 'Shell scripts',
-							link: '/shell-scripts',
-						},
-						{
-							text: 'VSCode debugging',
+							text: 'VS Code debugging',
 							link: '/vscode',
 						},
 					]
+				},
+				{
+					text: 'For tool authors',
+					items: [
+						{
+							text: 'Load TypeScript in your tool',
+							link: '/dev-api/',
+						},
+					],
+				},
+				{
+					text: 'Understand tsx',
+					items: [
+						{
+							text: 'CommonJS and ES modules',
+							link: '/modules',
+						},
+						{
+							text: 'Who uses tsx?',
+							link: '/users',
+						},
+					],
 				},
 				{
 					text: 'Support',
@@ -192,24 +224,24 @@ export default defineConfig({
 			],
 			'/dev-api/': [
 				{
-					text: 'About the Developer API',
+					text: 'Overview',
 					link: '/dev-api/',
 				},
 				{
-					text: 'Automatic registration',
+					text: 'Enable tsx for a process',
 					items: [
 						{
-							text: 'Node.js CLI',
+							text: 'Preload with Node.js',
 							link: '/dev-api/node-cli'
 						},
 						{
-							text: 'Entry-point',
+							text: 'Register from an entry point',
 							link: '/dev-api/entry-point'
 						},
 					],
 				},
 				{
-					text: 'Scoped TS loading',
+					text: 'Load individual modules',
 					items: [
 						{
 							text: 'tsImport()',
@@ -222,7 +254,7 @@ export default defineConfig({
 					],
 				},
 				{
-					text: 'Register API',
+					text: 'Manage registration',
 					items: [
 						{
 							text: 'CommonJS',

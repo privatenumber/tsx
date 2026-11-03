@@ -1,18 +1,17 @@
 # Learning resources
 
-TypeScript can be difficult to get started with and _tsx_ is all about lowering that barrier of entry.
-
-Here are some great resources for your reference.
-
-::: info
-
-This page is currently a work in progress.
-
-If you're a TypeScript educator or you know any TS courses that use tsx, [let us know](/contact)!
-:::
+tsx handles running your code. These resources explain the language and runtime concepts you use when writing it. To run a first example before exploring those concepts, follow [Getting started](./getting-started.md).
 
 ## Documentation
 
-- [TypeScript documentation](https://www.typescriptlang.org/docs/)
+- [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html): learn type annotations, narrowing, generics, and other language features.
+- [Node.js introduction](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs): learn what the runtime provides and how server-side JavaScript works.
+- [Node.js API reference](https://nodejs.org/api/): look up built-in modules such as `node:fs`, `node:path`, and `node:http`.
 
-- [Node.js documentation](https://nodejs.org/docs/latest/api/)
+## Apply those concepts with tsx
+
+- [TypeScript configuration](./typescript.md): add a type checker and configure your project.
+- [CommonJS and ES modules](./modules.md): choose an execution format and understand imports.
+- [Testing](./testing.md): run a TypeScript test with Node.js's test runner.
+
+To suggest a learning resource that uses tsx, [contact the project](./contact.md).

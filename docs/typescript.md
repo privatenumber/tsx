@@ -1,147 +1,179 @@
 # TypeScript
 
-_tsx_ does not type check your code on its own and expects it to be handled separately. While _tsx_ doesn’t require TypeScript to be installed, and the type checks provided by your IDE might suffice for quick scripts, it is highly recommended to include a type checking step in your projects.
+tsx runs TypeScript without checking types. It removes type syntax and transforms code for execution, so a program can run even when TypeScript reports a type error. tsx does not require the `typescript` package to be installed.
 
+Use TypeScript's `tsc` command separately to check types. This page sets up a workflow with two independent commands: one to run your code, and one to check it.
 
 ## Development workflow
 
-Type checking is important but it can be time-consuming and expensive to do on every run.
+Run your program with tsx while developing. Editors such as [VS Code](https://code.visualstudio.com/docs/languages/typescript) can show type errors as you edit, without blocking execution.
 
-`tsx` alleviates this problem by allowing you to execute TypeScript code directly without being blocked by type errors. Modern IDEs like VSCode provide real-time type checking via [IntelliSense](https://code.visualstudio.com/docs/languages/typescript), reducing the need for manual type checks. This workflow lets you iterate faster on functionality and treat type errors as linting errors rather than compilation requirements.
-
-To incorporate type checking, include it with other linters (e.g. ESLint) in pre-commit hooks or CI checks.
+For projects, also run a whole-project type check before accepting changes, for example in CI. Editor diagnostics do not replace a repeatable project check.
 
 ## Installation
 
-Start by installing the following in your project:
-
-- [`typescript`](https://npmjs.com/package/typescript) to type-check with the `tsc` CLI command
-- [`@types/node`](https://npmjs.com/package/@types/node) to provide TypeScript with Node.js API types
+In a project with a `package.json`, install tsx, TypeScript, and Node.js type definitions. Check the [Node.js requirements](./compatibility.md#nodejs-support) and [TypeScript compiler requirements](./compatibility.md#typescript-compiler) first. Run all commands on this page from the project root.
 
 ::: code-group
 ```sh [npm]
-$ npm install -D typescript @types/node
+npm install -D tsx typescript @types/node
 ```
 
 ```sh [pnpm]
-$ pnpm add -D typescript @types/node
+pnpm add -D tsx typescript @types/node
 ```
 
 ```sh [yarn]
-$ yarn add -D typescript @types/node
+yarn add -D tsx typescript @types/node
 ```
 :::
 
+`typescript` provides `tsc`. `@types/node` describes Node.js APIs for the type checker; choose a version appropriate for the Node.js version your project supports.
+
 ## tsconfig.json
-[`tsconfig.json`](https://www.typescriptlang.org/tsconfig/) is the configuration file used by TypeScript.
+
+[`tsconfig.json`](https://www.typescriptlang.org/tsconfig/) configures the TypeScript project. tsx also reads supported options from this file, but it does not run the TypeScript compiler.
 
 ### Recommendation
 
-Here's the recommended configuration to make type-checking behave consistently.
+Create this configuration file in the project root:
+
+`tsconfig.json`
 
 ```jsonc
 {
 	"compilerOptions": {
-
-		// Treat files as modules even if it doesn't use import/export
+		// Treat files as modules even without import/export
 		"moduleDetection": "force",
 
-		// Ignore module structure
+		// Preserve module syntax and use bundler-style resolution
 		"module": "Preserve",
 
-		// Allow JSON modules to be imported
-		"resolveJsonModule": true,
+		// Check types without emitting JavaScript; tsx runs the source
+		"noEmit": true,
 
-		// Allow JS files to be imported from TS and vice versa
+		// Allow explicit TypeScript extensions in imports
+		"allowImportingTsExtensions": true,
+
+		// Allow JSON and JavaScript imports
+		"resolveJsonModule": true,
 		"allowJs": true,
 
-		// Use correct ESM import behavior
+		// Enable TypeScript's interoperability checks for CommonJS imports
 		"esModuleInterop": true,
 
-		// Disallow features that require cross-file awareness
-		"isolatedModules": true,
-	},
+		// Check compatibility with single-file transformation
+		"isolatedModules": true
+	}
 }
 ```
 
-::: tip
-It's also recommended to enable [`verbatimModuleSyntax`](https://www.typescriptlang.org/tsconfig/#verbatimModuleSyntax) which requires you to write your type imports & exports using explicit syntax. Refactoring may be necessary.
+This is a starting configuration for checking code run with tsx, not a configuration for emitting a Node.js build; see the [TypeScript compiler requirements](./compatibility.md#typescript-compiler). Add other checking options, such as [`strict`](https://www.typescriptlang.org/tsconfig/#strict), according to your project's needs.
 
-[Read more](https://www.typescriptlang.org/docs/handbook/modules/reference.html#type-only-imports-and-exports)
-:::
+`module: "Preserve"` does not select the runtime module format; see [CommonJS and ES modules](./modules.md).
+
+Consider enabling [`verbatimModuleSyntax`](https://www.typescriptlang.org/tsconfig/#verbatimModuleSyntax) to require explicit type-only imports and exports. Existing code may need changes such as `import type { User } from './user'`. See TypeScript's [type-only imports and exports](https://www.typescriptlang.org/docs/handbook/modules/reference.html#type-only-imports-and-exports) reference.
 
 ### JSX
 
-_tsx_ respects the following configurations for JSX in `.jsx` and `.tsx` files:
+For `.jsx` and `.tsx` files, tsx respects these JSX transformation options:
 
 - [`jsx`](https://www.typescriptlang.org/tsconfig/#jsx)
 - [`jsxFactory`](https://www.typescriptlang.org/tsconfig/#jsxFactory)
 - [`jsxFragmentFactory`](https://www.typescriptlang.org/tsconfig/#jsxFragmentFactory)
 - [`jsxImportSource`](https://www.typescriptlang.org/tsconfig/#jsxImportSource)
 
-
-## Custom `tsconfig.json` path
-By default, `tsconfig.json` is detected from the current working directory.
-
-To pass in a `tsconfig.json` file from a custom path, use the `--tsconfig` flag:
-
-```sh
-tsx --tsconfig ./path/to/tsconfig.custom.json ./file.ts
-```
+The `.tsx` extension allows JSX syntax; it does not select or install a JSX library for you.
 
 ## Type checking
 
-Use TypeScript to type check:
-```sh
-tsc --noEmit
-```
+Create this script in the project root:
 
-(You can omit `--noEmit` if it's already specified in your `tsconfig.json`)
+`example.ts`
+
+```ts
+const name: string = 'world'
+console.log(`Hello, ${name}!`)
+```
 
 ### `package.json` script
-Since `tsc` is also a compiler, you can add a script to your `package.json` to specify that it's used for type checking only:
-```js
-// package.json
+
+Add these scripts to your existing `package.json`:
+
+`package.json` (add to existing scripts)
+
+```json
 {
-    // ...
-
     "scripts": {
-        "type-check": "tsc --noEmit"// [!code ++]
-    },
-
-    // ...
-}
-```
-
-### Pre-commit hook
-To type check on pre-commit, use [simple-git-hooks](https://www.npmjs.com/package/simple-git-hooks):
-```js
-// package.json
-{
-    // ...
-
-    "scripts": {
-        // Register Git hooks on `npm install`
-        "prepare": "simple-git-hooks"// [!code ++]
-    },
-    "simple-git-hooks": {
-        "pre-commit": "npm run type-check",// [!code ++]
-
-        // Or if you have multiple commands
-        "pre-commit": [
-            "npm run lint",
-            "npm run type-check"// [!code ++]
-        ]
+        "start": "tsx ./example.ts",
+        "type-check": "tsc"
     }
 }
 ```
 
+Run them from the project root:
+
+::: code-group
+```sh [npm]
+npm start
+npm run type-check
+```
+
+```sh [pnpm]
+pnpm start
+pnpm type-check
+```
+
+```sh [yarn]
+yarn start
+yarn type-check
+```
+:::
+
+The first command prints:
+
+```text
+Hello, world!
+```
+
+The type check exits successfully without output and does not write JavaScript files because the recommended configuration enables `noEmit`.
+
+To see the difference, change the declaration to `const name: number = 'world'` and run both scripts again. tsx still prints the same greeting, but the type check exits unsuccessfully with this diagnostic excerpt:
+
+```text
+error TS2322: Type 'string' is not assignable to type 'number'.
+```
+
+### Pre-commit hook
+
+Run the same `type-check` script in CI or, optionally, in a Git hook. For hook installation and configuration, see [simple-git-hooks](https://github.com/toplenboren/simple-git-hooks#readme). Keep the project check independent of tsx so running code does not depend on type-checking success.
+
+## Custom `tsconfig.json` path
+
+By default, tsx detects `tsconfig.json` from the current working directory. To choose a different file, copy the configuration above to `tsconfig.custom.json` and pass `--tsconfig` before the script path:
+
+```sh
+npx tsx --tsconfig ./tsconfig.custom.json ./example.ts
+```
+
+With the original string declaration in `example.ts`, the command prints:
+
+```text
+Hello, world!
+```
+
+This selects the configuration for tsx, not for `tsc`. To check the same project configuration, change the `type-check` script to `tsc --project ./tsconfig.custom.json` and run it as above.
+
 ## Compiler limitations
-_tsx_ uses [esbuild](https://esbuild.github.io) to compile TypeScript and ESM, so it shares some of the same limitations:
 
-- Compatibility with `eval()` is not preserved
-- Only [certain `tsconfig.json` properties](https://esbuild.github.io/content-types/#tsconfig-json) are supported
-	- [`emitDecoratorMetadata`](https://www.typescriptlang.org/tsconfig#emitDecoratorMetadata) is not supported
+tsx uses [esbuild](https://esbuild.github.io) to transform TypeScript. This transformation is separate from TypeScript's type checker:
 
-For detailed information, refer to esbuild's [JavaScript caveats](https://esbuild.github.io/content-types/#javascript-caveats) and [TypeScript caveats](https://esbuild.github.io/content-types/#typescript-caveats) documentation.
+- Only [supported `tsconfig.json` options](https://esbuild.github.io/content-types/#tsconfig-json) affect transformation. Type-checking options do not make tsx check types.
+- [`emitDecoratorMetadata`](https://www.typescriptlang.org/tsconfig/#emitDecoratorMetadata) is not supported because it requires type information.
+- Direct `eval()` can behave differently after transformation; do not rely on it to access local variables by their original names.
 
+See esbuild's [JavaScript caveats](https://esbuild.github.io/content-types/#javascript-caveats) and [TypeScript caveats](https://esbuild.github.io/content-types/#typescript-caveats) for the transformation constraints. To produce JavaScript files for other users or deployment tools, see [Build for distribution](./compilation.md).
+
+## Troubleshooting
+
+If `tsc` rejects a configuration option or its value, check the installed compiler against the [TypeScript compiler requirements](./compatibility.md#typescript-compiler). Run the project's `type-check` script so it uses the locally installed compiler rather than a global installation.

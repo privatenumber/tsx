@@ -1,91 +1,79 @@
 # Getting started
 
-### Prerequisites
+Run your first TypeScript file with tsx and see its output in the terminal.
 
-Before you can start using _tsx_, ensure that you have [Node.js installed](https://nodejs.org/en/download/). _tsx_ is designed to be compatible with all [maintained versions](https://endoflife.date/nodejs) of Node.js.
+## Prerequisites
+
+Install [Node.js](https://nodejs.org/en/download/) with npm, and check the [supported Node.js requirements](./compatibility.md#nodejs-support). Open a terminal in the directory where you want to keep this example.
 
 ## Quickstart
 
-`tsx` can be executed with [npx](https://docs.npmjs.com/cli/commands/npx/)—a tool to run npm packages without installing them.
+Create this file in that directory:
 
-In your command-line, simply pass in a TypeScript file you'd like to run. It's that simple!
+`script.ts`
+
+```ts
+const message: string = 'Hello from tsx!'
+console.log(message)
+```
+
+Run it from the same directory:
 
 ```sh
 npx tsx ./script.ts
 ```
 
-## Project installation
+If npm asks to download tsx, confirm to continue. The script prints:
 
-To install `tsx` as a project development dependency, run the following command in your project directory:
-
-::: code-group
-```sh [npm]
-$ npm install -D tsx
+```text
+Hello from tsx!
 ```
 
-```sh [pnpm]
-$ pnpm add -D tsx
+## Import another TypeScript file
+
+tsx also loads TypeScript files imported by your script. Create this file beside it:
+
+`greeting.ts`
+
+```ts
+export const greet = (name: string) => `Hello, ${name}!`
 ```
 
-```sh [yarn]
-$ yarn add -D tsx
-```
-:::
+Replace your original script with:
 
-#### Using `tsx`
+`script.ts`
 
-Once installed, you can invoke it with your package manager while in the project directory:
+```ts
+import { greet } from './greeting.ts'
 
-::: code-group
-```sh [npm]
-$ npx tsx ./file.ts
+console.log(greet('world'))
 ```
 
-```sh [pnpm]
-$ pnpm tsx ./file.ts
-```
-
-```sh [yarn]
-$ yarn tsx ./file.ts
-```
-:::
-
-#### Using it in `package.json#scripts`
-
-Project commands are usually organized in the [`package.json#scripts`](https://docs.npmjs.com/cli/v10/using-npm/scripts) object.
-
-In the `scripts` object, you can reference `tsx` directly without `npx`:
-
-```js
-// package.json
-{
-    "scripts": {
-        "start": "tsx ./file.ts"// [!code highlight]
-    }
-}
-```
-
-## Global installation
-
-If you want to use `tsx` anywhere on your computer (without [`npx`](https://docs.npmjs.com/cli/commands/npx/)), install it globally:
-
-::: code-group
-```sh [npm]
-$ npm install -g tsx
-```
-
-```sh [pnpm]
-$ pnpm add -g tsx
-```
-
-```sh [yarn]
-Yarn 2 doesn't support global installation
-https://yarnpkg.com/migration/guide#use-yarn-dlx-instead-of-yarn-global
-```
-:::
-
-This allows you to call `tsx` directly:
+Run the same command:
 
 ```sh
-tsx file.ts
+npx tsx ./script.ts
 ```
+
+It prints:
+
+```text
+Hello, world!
+```
+
+You have now run TypeScript without a separate build step. For repeated use, [install tsx in your project](./installation.md#project-installation).
+
+## Next steps
+
+Continue with [project setup and package scripts](./installation.md). The installation guide also covers global commands. Use the [TypeScript configuration guide](./typescript.md) to add type checking separately.
+
+Building a library or CLI that loads TypeScript files written by its users? See [Load TypeScript in your tool](./dev-api/index.md).
+
+<a id="project-installation"></a>
+<a id="using-tsx"></a>
+<a id="using-it-in-package-json-scripts"></a>
+<a id="global-installation"></a>
+
+### Looking for installation instructions?
+
+Installation instructions have moved. Continue to [project installation](./installation.md#project-installation), [package scripts](./installation.md#using-it-in-package-json-scripts), or [global installation](./installation.md#global-installation).

@@ -1,43 +1,93 @@
 # Entry-point
 
-Import `tsx` at the top of your entry-file:
+Register tsx from a JavaScript entry file when you cannot change the Node.js launch command. Prefer a visible preload such as [`node --import tsx`](./node-cli.md) when you control the command.
+
+[Install tsx](../installation.md) and check [ESM registration compatibility](../compatibility.md#esm-registration). Run the examples from the project directory. Runtime registration cannot transform the entry file itself.
+
+## Registration imports
+
+| Package specifier | Loading path | Registration lifetime |
+| --- | --- | --- |
+| `tsx` | CommonJS and ESM | Process |
+| `tsx/cjs` | CommonJS | Process |
+| `tsx/esm` | ESM | Process |
+
+These imports accept no options and register by side effect; they do not return a cleanup handle. Without one of these imports or another registration mechanism, this entry-point integration is inactive. Use the [ESM](./register-esm.md) and [CommonJS](./register-cjs.md) registration APIs for explicit cleanup. See [scope and lifetime](./index.md#scope-and-lifetime) for shared limitations.
+
+`file.mts`
+
+```ts
+export const message: string = 'Hello from TypeScript'
+```
+
+`start.mjs`
+
 ```js
 import 'tsx'
 
-// Now you can load TS files
-await import('./file.ts')
+const loaded = await import('./file.mts')
+console.log(loaded.message)
 ```
-<!-- TODO: does this work in CJS mode? -->
 
-Note, because of the order of static import evaluation in ESM, the enhancement only works on [dynamic imports after registration](https://nodejs.org/docs/latest-v22.x/api/module.html#:~:text=dynamic%20import()%20must%20be%20used%20for%20any%20code%20that%20should%20be%20run%20after%20the%20hooks%20are%20registered).
+```sh
+node ./start.mjs
+```
 
-::: danger
-Enhancing Node.js by loading _tsx_ from within your source code at run-time can be unexpected for collaborators who aren’t aware of it.
+It prints:
 
-When possible, it's recommended to use a more visible method, such as passing it as a [CLI flag](/dev-api/node-cli).
-:::
+```text
+Hello from TypeScript
+```
 
+Use a **dynamic** `import()` after registration. Static imports are evaluated before the entry file's body, so adding `import './file.mts'` beside `import 'tsx'` is not a substitute for preloading tsx. See Node.js [runtime hook registration](https://nodejs.org/api/module.html#moduleregisterspecifier-parenturl-options).
 
 ## Advanced usage
 
+These alternatives select a loading path; they do not change the loaded file's [module format](../modules.md).
+
 ### CommonJS mode only
 
-Require `tsx/cjs` at the top of your entry-file:
+Create `file.cts` with the same export as `file.mts` above, then create:
+
+`start.cjs`
 
 ```js
 require('tsx/cjs')
 
-// Now you can load TS files
-require('./file.ts')
+const loaded = require('./file.cts')
+
+console.log(loaded.message)
+```
+
+```sh
+node ./start.cjs
+```
+
+It prints:
+
+```text
+Hello from TypeScript
 ```
 
 ### Module mode only
 
-Import `tsx/esm` at the top of your entry-file:
+Replace `start.mjs` with the following file to register the ESM loader without the separate global CommonJS registration:
+
+`start.mjs`
 
 ```js
 import 'tsx/esm'
 
-// Now you can load TS files
-await import('./file.ts')
+const loaded = await import('./file.mts')
+console.log(loaded.message)
+```
+
+```sh
+node ./start.mjs
+```
+
+It prints:
+
+```text
+Hello from TypeScript
 ```

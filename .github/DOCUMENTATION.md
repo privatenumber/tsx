@@ -34,7 +34,7 @@ The docs help people run TypeScript with tsx, understand what it does, and decid
 | Testing | Running tests with tsx; Node.js docs cover the test runner itself |
 | TypeScript | Type checking vs. transformation, `tsconfig.json`, compiler limits |
 | Module formats | How CommonJS and ESM run and interoperate |
-| Developer API | Choosing an API; each API page owns its options, caching, and cleanup |
+| Load TypeScript in your tool (developer API) | Use cases and choosing an API; each API page owns its options, caching, and cleanup |
 | FAQ | Short answers that link to the full explanation |
 
 ## Before opening a PR

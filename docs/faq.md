@@ -1,298 +1,70 @@
-<script setup lang="ts">
-import ImageLink from './.vitepress/theme/components/ImageLink.vue';
-</script>
+# Frequently asked questions
 
-# Frequently Asked Questions
+Find answers about running TypeScript, module imports, and deployment. For installation and a first script, start with [Getting started](./getting-started.md).
 
-## How can I do ______ in _tsx_?
+## How can I do ______ in tsx?
 
-We understand that searching for answers about _tsx_ can be challenging due to its name. However, since _tsx_ is essentially an alias for `node` and adheres to TypeScript behavior, asking how to do something in _tsx_ might not be the best approach.
+tsx runs your program in Node.js and transforms TypeScript as files load. The right reference depends on which part of that workflow you need:
 
-Instead, consider these questions:
-- _"How can I do ______ in Node.js?"_
-- _"How can I do ______ in TypeScript?"_
+- **Run scripts, pass arguments, or use Node.js flags:** [CLI usage](./node-enhancement.md).
+- **Check types or configure JSX and path aliases:** [TypeScript configuration](./typescript.md).
+- **Read files, make HTTP requests, or use other runtime APIs:** [Node.js documentation](https://nodejs.org/api/).
+- **Understand TypeScript syntax and types:** [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html).
+- **Load TypeScript from another tool:** [Developer API](./dev-api/index.md).
 
-If your question specifically relates to _tsx_, you can use the search feature in the documentation or [ask a question](#ask-a-question).
+If you are unsure which layer is involved, include the command, error, and a small example when [asking for help](#ask-a-question).
+
+## Why does my code run even though it has type errors?
+
+tsx transforms TypeScript without checking types, so a type error alone does not stop execution. With TypeScript installed and your project's `tsconfig.json` configured, run `npx tsc --noEmit` from the project directory to check types without writing JavaScript. It exits successfully with no output when there are no errors; otherwise it reports diagnostics. See [type-checking setup](./typescript.md#type-checking).
 
 ## Why is my default import an object?
 
-When an ES module imports a CommonJS package, [Node.js provides the package's complete `module.exports` value as the default import](https://nodejs.org/api/esm.html#interoperability-with-commonjs). This works for conventional CommonJS packages, including packages that export a function directly.
+A native ES module receives the CommonJS package's complete `module.exports` value, which can be an object containing `default`; see [CommonJS imports and export shapes](./modules.md#importing-commonjs-from-esm).
 
-Some legacy packages compile `export default` to `exports.default` instead of assigning the value to `module.exports`. In an ES module, that leaves the callable value at `packageDefault.default`. The `esModuleInterop` TypeScript option does not change imports that run as native ES modules.
+Use a documented named export if the package provides one. Otherwise, check the package's documented entry points for an ESM-compatible export. Changing `esModuleInterop` does not change native ESM imports.
 
-Prefer a documented named export when the package provides one. Otherwise, report the package's export mismatch to its maintainer. Package authors should publish explicit [`exports`](https://nodejs.org/api/packages.html#exports) entries for CommonJS and ESM consumers, with matching type declarations.
+## Why does top-level await fail?
 
+Top-level `await` requires ESM execution. Rename the file to `.mts` to make that file explicitly ESM, and update imports that refer to its old name. If the file must stay CommonJS, put the asynchronous work inside an async function instead. See the [runnable top-level-await example](./modules.md#import-syntax-does-not-always-mean-esm-execution).
 
-## I found a bug in _tsx_. What should I do?
+## I found a bug in tsx. What should I do?
 
-If you've confirmed that the bug is in _tsx_, please file an issue in the _tsx_ GitHub repository. Make sure to include a minimal reproduction of the bug.
+Create the smallest project that still reproduces the problem. Include:
 
-<a class="button bug-report" href="https://github.com/privatenumber/tsx/issues/new?assignees=&labels=bug%2Cpending+triage&projects=&template=bug-report.yml" target="_blank">
-	File a bug report ↗
-</a>
+- The command you ran, expected behavior, and full error.
+- Your Node.js and tsx versions (`node --version` and `npx tsx --version`).
+- Relevant source files, `package.json`, and `tsconfig.json`.
+- Your operating system and package manager.
 
-## Who uses _tsx_?
+If an equivalent JavaScript example fails under plain `node`, that comparison can help locate the problem. Include what you observed; you do not need to identify the root cause before reporting a reproducible failure.
 
-_tsx_ is recognized by both [Node.js](https://nodejs.org/en/learn/getting-started/nodejs-with-typescript#running-typescript-code-with-tsx) and [TypeScript](https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html#im-using-tsx) as a popular tool for running TypeScript code. It is widely adopted, as indicated by its npm download stats: <a href="https://npm.im/tsx"><img class="inline-block" src="https://badgen.net/npm/dm/tsx"></a>.
+[File a bug report](https://github.com/privatenumber/tsx/issues/new?assignees=&labels=bug%2Cpending+triage&projects=&template=bug-report.yml). For usage questions, use the [support options below](#ask-a-question).
 
-### Companies
+## How does tsx compare with ts-node? {#how-does-tsx-compare-with-ts-node}
 
-<div class="logos dark-zebra-pattern">
-<ImageLink
-	alt="Vercel"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Avercel&type=code"
-	img-src="/logos/vercel.svg"
-/>
-<ImageLink
-	alt="Google"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Agoogle&type=code"
-	img-src="/logos/google.svg"
-/>
-<ImageLink
-	alt="GitHub"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Agithub&type=code"
-	img-src="/logos/github.svg"
-/>
-<ImageLink
-	alt="Square"
-	href="https://github.com/square"
-	img-src="/logos/square.svg"
-/>
-<ImageLink
-	alt="Supabase"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Asupabase&type=code"
-	img-src="/logos/supabase.svg"
-/>
-<ImageLink
-	alt="Astro"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Awithastro&type=code"
-	img-src="/logos/astro.svg"
-/>
-<ImageLink
-	alt="OpenAI"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Aopenai&type=code"
-	img-src="/logos/openai.svg"
-/>
-<ImageLink
-	alt="IBM"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Aibm&type=code"
-	img-src="/logos/ibm.svg"
-/>
-<ImageLink
-	alt="Codecov"
-	href="https://github.com/codecov"
-	img-src="/logos/codecov.svg"
-/>
-<ImageLink
-	alt="Amazon AWS"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Aaws+OR+org%3Aawslabs&type=code"
-	img-src="/logos/aws.svg"
-/>
-<ImageLink
-	alt="Sentry"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Agetsentry&type=code"
-	img-src="/logos/sentry.svg"
-/>
-<ImageLink
-	alt="Microsoft"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Amicrosoft&type=code"
-	img-src="/logos/microsoft.svg"
-/>
-<ImageLink
-	alt="Meta"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Afacebook&type=code"
-	img-src="/logos/meta.svg"
-/>
-<ImageLink
-	alt="Alibaba"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Aalibaba&type=code"
-	img-src="/logos/alibaba.svg"
-/>
-<ImageLink
-	alt="Mozilla"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Amozilla&type=code"
-	img-src="/logos/mozilla.svg"
-/>
-<ImageLink
-	alt="Figma"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Afigma&type=code"
-	img-src="/logos/figma.svg"
-/>
-<ImageLink
-	alt="Cloudflare"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Acloudflare&type=code"
-	img-src="/logos/cloudflare.svg"
-/>
-<ImageLink
-	alt="Salesforce"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Asalesforce&type=code"
-	img-src="/logos/salesforce.svg"
-/>
-</div>
+tsx combines esbuild-based execution, CommonJS/ESM integration, and [watch mode](./watch-mode.md) in one CLI, without requiring the TypeScript compiler to run code. [ts-node](https://typestrong.org/ts-node/docs/) integrates with the TypeScript compiler and can type-check during execution.
 
-### Projects
-<div class="logos dark-zebra-pattern">
-<ImageLink
-	alt="Node.js"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Anodejs&type=code"
-	img-src="/logos/nodejs.svg"
-/>
-<ImageLink
-	alt="Electron"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Aelectron&type=code"
-	img-src="/logos/electron.svg"
-/>
-<ImageLink
-	alt="Vite"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Avitejs&type=code"
-	img-src="/logos/vite.svg"
-/>
-<ImageLink
-	alt="Mermaid"
-	href="https://github.com/mermaid-js/mermaid/blob/3809732e48a0822fad596d0815a6dc0e166dda94/package.json#L121"
-	img-src="/logos/mermaid.svg"
-/>
-<ImageLink
-	alt="Vue.js"
-	href="https://github.com/vuejs/core/blob/70641fc0deb857464d24aa7ab7eaa18e2a855146/package.json#L110"
-	img-src="/logos/vue.svg"
-/>
-<ImageLink
-	alt="11ty"
-	href="https://www.11ty.dev/docs/languages/typescript/"
-	img-src="/logos/11ty.svg"
-/>
-<ImageLink
-	alt="Vitest"
-	href="https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22+org%3Avitest-dev&type=code"
-	img-src="/logos/vitest.svg"
-/>
-<ImageLink
-	alt="date-fns"
-	href="https://github.com/date-fns/date-fns/blob/5c1adb5369805ff552737bf8017dbe07f559b0c6/package.json#L6123"
-	img-src="/logos/date-fns.svg"
-/>
-<ImageLink
-	alt="Cheerio"
-	href="https://github.com/cheeriojs/cheerio/blob/d0b3c2f6b57cd1f835741175d463963266be0eef/package.json#L99"
-	img-src="/logos/cheerio.svg"
-/>
-<ImageLink
-	alt="Zod"
-	href="https://github.com/colinhacks/zod/blob/7173d0bcc2105777102e22d36a2866196e2830f3/package.json#L45"
-	img-src="/logos/zod.svg"
-/>
-<ImageLink
-	alt="WebDriverIO"
-	href="https://github.com/webdriverio/webdriverio/blob/5955cda26a538a12b10d686a394beb1b109fe49d/package.json#L122"
-	img-src="/logos/webdriverio.svg"
-/>
-<ImageLink
-	alt="Knip"
-	href="https://github.com/webpro-nl/knip/blob/b9b8f4da3dcbff1af309bfbb7890bb9ec36124f9/packages/knip/package.json#L48"
-	img-src="/logos/knip.svg"
-/>
-<ImageLink
-	alt="ArkType"
-	href="https://github.com/arktypeio/arktype/blob/1820e86e93e1ccaabda7f8de28fb7f04320d6fc8/package.json#L59"
-	img-src="/logos/arktype.svg"
-/>
-<ImageLink
-	alt="Prisma"
-	href="https://github.com/prisma/prisma/blob/f19a3e28a37327eb0a5e45941c0e4abf3dbab136/package.json#L94"
-	img-src="/logos/prisma.svg"
-/>
-</div>
+Use tsx when you want that combined execution workflow and a separate type-checking step; check its [compiler limitations](./typescript.md#compiler-limitations) if your code requires type-aware transformation.
 
-To find more examples of where & how _tsx_ is used, [search on GitHub](https://github.com/search?q=path%3Apackage.json+%22%5C%22tsx%5C%22%3A+%5C%22%22&type=code).
+The [TypeScript runtime comparison](https://github.com/privatenumber/ts-runtime-comparison) provides additional comparisons; check the tested versions when interpreting its results.
 
-## How does _tsx_ compare with [`ts-node`](https://github.com/TypeStrong/ts-node)?
+## Can/should tsx be used in production?
 
-`tsx` and `ts-node` are both tools for running TypeScript in Node.js, each offering different approaches to suit user preferences.
+You can run an application with tsx, or [build JavaScript ahead of time](./compilation.md) and run the output with Node.js. These are different deployment approaches:
 
-**Installation**
+- **Run with tsx:** deploy the source, required configuration, and tsx as a runtime dependency. If your deployment omits development dependencies, a development-only installation will not be available.
+- **Build first:** deploy the generated JavaScript and its runtime dependencies. Test the built output, since a build tool can use different resolution or transformation settings.
 
-- **tsx**: Can be used without installation (via `npx tsx ./script.ts`) and comes as a single binary with no peer dependencies.
-- **ts-node**: Requires installation of TypeScript or SWC as peer dependencies.
+For either approach, type-check separately and test with the Node.js version, dependencies, and configuration used in deployment. Measure startup and resource use for your workload rather than assuming one approach is faster.
 
-**Configuration**
+## Who uses tsx?
 
-- **tsx**: Works out of the box without needing a `tsconfig.json` file, making it easy for beginners.
-- **ts-node**: May require initial setup and configuration.
+<a id="companies"></a>
+<a id="projects"></a>
 
-**Defaults**
+See [companies](./users.md#companies) and [open-source projects](./users.md#projects) using tsx for repository examples.
 
-- **tsx**: Uses sensible defaults based on file imports and Node.js version, reducing the need for certain `tsconfig.json` settings.
-- **ts-node**: Relies on TypeScript's defaults, which might need adjusting.
+## Ask a question
 
-**Module Support**
-
-- **tsx**: Automatically adapts between CommonJS and ESM modules, supporting `require()` for ESM modules.
-- **ts-node**: Provides module support but may need configuration for certain scenarios.
-
-**Syntax and Features**
-
-- **tsx**: Supports new JS & TS syntax and features based on Node.js version and includes support for `tsconfig.json` paths.
-- **ts-node**: Uses the TypeScript compiler and may require additional settings for certain features.
-
-**Speed**
-
-- **tsx**: Uses [esbuild](https://esbuild.github.io/faq/#:~:text=typescript%20benchmark) for fast compilation and does not perform type checking.
-- **ts-node**: Uses the TypeScript compiler by default, with an option to use the SWC compiler for faster performance.
-
-**Watcher**
-
-As a DX bonus, _tsx_ also comes with [Watch mode](/watch-mode.md) to help you iterate faster!
-
-For a detailed technical comparison, refer to this [exhaustive comparison](https://github.com/privatenumber/ts-runtime-comparison) between `tsx`, `ts-node`, and other runtimes.
-
-## Can/should _tsx_ be used in production?
-
-Deciding whether to use _tsx_ in production depends on your specific needs and risk tolerance. Here are a few points to consider:
-
-- _tsx_ is simply a Node.js enhancement, so you can generally expect a similar level of stability.
-- _tsx_ uses [esbuild](https://esbuild.github.io) for transforming TypeScript and ESM. Although esbuild is already adopted in many production ready tools, keep in mind that it technically hasn't reached a stable release yet.
-
-Here are some questions to help guide your decision:
-
-- What are the benefits versus the costs of using _tsx_ in production? Are there performance improvements?
-- Does _tsx_ run your code as expected? Are there any differences between development and production environments?
-- Can you rely on this open-source project and its maintainers? Consider [sponsoring](https://github.com/sponsors/privatenumber/sponsorships?tier_id=416984) the project to support its growth and stability.
-
-Ultimately, it's a decision you'll need to make based on your specific production requirements and comfort level with potential risks.
-
----
-
-# Ask a question
-
-_tsx_ offers support via [Discussions](https://github.com/pvtnbr/tsx/discussions) for [sponsors](https://github.com/sponsors/privatenumber/sponsorships?tier_id=416984). If you're a sponsor, feel free to ask more questions there!
-
-<style scoped>
-.bug-report {
-	@apply
-		text-sm
-		text-white
-		hover:text-white
-		bg-blue-500
-		hover:bg-blue-600
-		;
-}
-
-.logos {
-	@apply
-		flex
-		flex-wrap
-		gap-x-4
-		gap-y-6
-		justify-around
-		my-4
-		py-6
-		px-4
-		dark:bg-zinc-800;
-
-	& :deep(img) {
-		@apply h-10;
-	}
-}
-</style>
-
+[Sponsors](https://github.com/sponsors/privatenumber/sponsorships?tier_id=416984) can ask usage questions in the [support discussions](https://github.com/pvtnbr/tsx/discussions). For sponsorship or consultation inquiries, use the [contact page](./contact.md).
