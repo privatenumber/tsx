@@ -1,5 +1,7 @@
 # Native compiler performance
 
+Version scope: August 2026 audit of TypeScript 7.0 claims and native API behavior. See [TypeScript 7.1 beta](./v7.1.md#performance-evidence) for the October beta benchmark scope.
+
 Microsoft reports full-build speedups of roughly 8x to 12x for TypeScript 7 over TypeScript 6. Published examples include VS Code, Sentry, Bluesky, Playwright, and tldraw, using four checker workers by default ([7.0 results](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#performance)). These measurements run complete compiler projects; they do not measure one-file parsing, transpilation, bundling, or JavaScript execution.
 
 ## Parallelism

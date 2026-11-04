@@ -1,0 +1,14 @@
+{
+  "name": "typescript-tooling-audit",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.28.0",
+    "oxc-transform": "0.157.0",
+    "ts70": "npm:typescript@7.0.2",
+    "tsc-rs": "0.8.0",
+    "tsc-ts": "0.1.0",
+    "tsrs": "0.20.1-ts7.1.0-beta",
+    "typescript": "7.1.0-beta"
+  }
+}

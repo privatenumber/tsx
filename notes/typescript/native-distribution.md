@@ -1,5 +1,7 @@
 # Native compiler distribution
 
+Version scope: August 2026 source audit at `8ac035a394c79e693a3a7d74cb170448503ee894`. See [TypeScript 7.1 beta](./v7.1.md) for current beta export names. The platform and packaging details below have not been fully re-audited against that beta.
+
 TypeScript 7's npm distribution separates portable JavaScript/API files from the native executable. The `typescript` package declares platform-specific optional dependencies and resolves the matching package at runtime from `@typescript/typescript-<platform>-<architecture>` ([executable resolution](https://github.com/microsoft/TypeScript/blob/8ac035a394c79e693a3a7d74cb170448503ee894/packages/typescript/lib/getExePath.js#L1-L69)). Missing or unsupported platform packages produce an executable-resolution error rather than a JavaScript fallback.
 
 The launcher uses `process.execve` where Node provides it and otherwise invokes the native executable synchronously as a child process ([launcher](https://github.com/microsoft/TypeScript/blob/8ac035a394c79e693a3a7d74cb170448503ee894/packages/typescript/lib/tsc.js#L1-L28)). Programmatic APIs resolve the same executable and start it with `--api` rather than loading a shared library.

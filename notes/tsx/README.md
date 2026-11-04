@@ -10,3 +10,5 @@ Cross-tool synthesis, tsx decisions, compatibility boundaries, and implementatio
 | [cjs-default-import-interop.md](./cjs-default-import-interop.md) | Default-import policy for ambiguous CommonJS `__esModule` exports |
 | [performance.md](./performance.md) | Hot paths, per-call work rules, and how regressions are checked without CI timing thresholds |
 | [transform-backend.md](./transform-backend.md) | Per-file transform semantics and backend re-verification contract |
+| [typescript-tooling.md](./typescript-tooling.md) | Native compiler landscape, comparison boundaries, and integration assessment |
+| [compiler-measurements.md](./compiler-measurements.md) | Reproducible transform timing, memory, runtime semantics, and tsconfig probes |

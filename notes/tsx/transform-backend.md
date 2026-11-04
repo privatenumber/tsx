@@ -36,6 +36,8 @@ The CommonJS extension hook transforms TypeScript-family files and JavaScript wi
 
 ## TypeScript native candidate gates
 
+The [tooling landscape](./typescript-tooling.md) covers the November 2026 release audit. The detailed TypeScript references below retain their stated source versions; they are integration requirements, not proof that a beta adapter has passed them.
+
 TypeScript's native API is an evaluated backend candidate, not the current tsx transform path. Its compiler behavior, process model, and package constraints are recorded in [`notes/typescript/`](../typescript/README.md). A future integration must satisfy these tsx-owned gates before replacing the current backend.
 
 | Gate | Status | tsx requirement |
@@ -51,6 +53,8 @@ TypeScript's native API is an evaluated backend candidate, not the current tsx t
 | Performance | Measure in tsx | Use tsx startup and module-graph benchmarks; project-build speedups do not establish per-file runtime performance ([native performance](../typescript/native-performance.md#programmatic-api-benchmark-scope)) |
 
 ## Oxc candidate gates
+
+The [0.157.0 audit](../oxc-transform/release-status.md) rechecks module output, helpers, and the Node engine floor. The semantic, diagnostic, and map probes linked below retain their older version scope and were not rerun for 0.157.0.
 
 | Gate | Status | Evidence |
 | --- | --- | --- |

@@ -62,7 +62,7 @@
 	"scripts": {
 		"build": "pkgroll --minify",
 		"benchmark": "pnpm build && node ./dist/cli.mjs scripts/benchmark/index.ts",
-		"lint": "lintroll --node --cache --ignore-pattern 'docs/*.md' .",
+		"lint": "lintroll --node --cache --ignore-pattern 'docs/*.md' --ignore-pattern 'scripts/benchmark/compiler-audit/evidence/**' .",
 		"type-check": "tsc",
 		"test": "pnpm build && node ./dist/cli.mjs tests/index.ts",
 		"prepack": "pnpm build && clean-pkg-json",

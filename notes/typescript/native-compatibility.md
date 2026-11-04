@@ -1,5 +1,7 @@
 # Native compiler compatibility
 
+Version scope: August 2026 audit. See [TypeScript 7.1 beta](./v7.1.md) for the October beta's API names and selected implementation updates; roadmap status below is historical.
+
 TypeScript 7 is a structural Go port of the TypeScript 6 compiler rather than a new type system. Microsoft states that code compiling under TypeScript 6 with stable type ordering and without ignored deprecations should compile identically under TypeScript 7 ([7.0 compatibility](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#updates-since-5x-and-new-behaviors-from-60)). This claim covers compiler behavior, not source compatibility for programs importing TypeScript's old JavaScript API.
 
 ## Compiler boundary

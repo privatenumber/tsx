@@ -19,7 +19,12 @@ Create a tool folder when the repository makes independent, reusable claims abou
 | [node/](./node/README.md) | Node runtime and loader behavior |
 | [typescript/](./typescript/README.md) | TypeScript compiler and checker behavior |
 | [esbuild/](./esbuild/README.md) | esbuild resolver and transform behavior |
-| [bun/](./bun/README.md) | Bun runtime resolver and TypeScript transform coverage |
+| [bun/](./bun/README.md) | Bun runtime resolver, TypeScript transform coverage, and checking workflow |
+| [tsrs/](./tsrs/README.md) | Rust port API, WASM lifecycle, and benchmark scope |
+| [tsc-rs/](./tsc-rs/README.md) | Independent Rust port release baseline and benchmark scope |
+| [scriptc/](./scriptc/README.md) | Native application compilation and runtime boundary |
+| [tsc-ts/](./tsc-ts/README.md) | Native and JavaScript compiler APIs and allocation lifetime |
+| [tsz/](./tsz/README.md) | Experimental compiler compatibility and evidence limits |
 | [enhanced-resolve/](./enhanced-resolve/README.md) | webpack enhanced-resolve configuration behavior |
 | [oxc-resolver/](./oxc-resolver/README.md) | oxc-resolver configuration behavior |
 | [oxc-transform/](./oxc-transform/README.md) | Oxc TypeScript transformation and generated-helper behavior |

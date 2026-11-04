@@ -1,5 +1,7 @@
 # Single-file transpilation
 
+Version scope: August 2026 source audit at `8ac035a394c79e693a3a7d74cb170448503ee894`. See [TypeScript 7.1 beta](./v7.1.md) for the beta's rechecked single-file dispatch and program boundary; the detailed option and diagnostic audit below remains scoped to the older source.
+
 The native API exposes string and file forms of `transpileModule` and `transpileDeclaration` through both sync and async clients ([sync surface](https://github.com/microsoft/TypeScript/blob/8ac035a394c79e693a3a7d74cb170448503ee894/packages/typescript/src/api/sync/api.ts#L204-L294)). Each call sends source and options to the Go process, which creates a synthetic one-file filesystem and a normal compiler `Program`, then captures emit output in memory ([implementation](https://github.com/microsoft/TypeScript/blob/8ac035a394c79e693a3a7d74cb170448503ee894/tsc/internal/transpile/transpile.go#L116-L257)). Calls do not reuse a program, module graph, or semantic state from prior transpilation requests.
 
 ## Options

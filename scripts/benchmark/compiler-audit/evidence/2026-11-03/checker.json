@@ -1,0 +1,1011 @@
+{
+  "cases": [
+    {
+      "name": "strict-null-off",
+      "source": "const value: string = null; export { value };",
+      "options": {
+        "strictNullChecks": false
+      }
+    },
+    {
+      "name": "strict-null-on",
+      "source": "const value: string = null; export { value };",
+      "options": {
+        "strictNullChecks": true
+      }
+    },
+    {
+      "name": "index-off",
+      "source": "const values: string[] = []; const value: string = values[0]; export { value };",
+      "options": {
+        "strict": true,
+        "noUncheckedIndexedAccess": false
+      }
+    },
+    {
+      "name": "index-on",
+      "source": "const values: string[] = []; const value: string = values[0]; export { value };",
+      "options": {
+        "strict": true,
+        "noUncheckedIndexedAccess": true
+      }
+    },
+    {
+      "name": "optional-off",
+      "source": "const value: { x?: number } = { x: undefined }; export { value };",
+      "options": {
+        "strict": true,
+        "exactOptionalPropertyTypes": false
+      }
+    },
+    {
+      "name": "optional-on",
+      "source": "const value: { x?: number } = { x: undefined }; export { value };",
+      "options": {
+        "strict": true,
+        "exactOptionalPropertyTypes": true
+      }
+    },
+    {
+      "name": "skip-lib-off",
+      "source": "export {};",
+      "files": {
+        "extra.d.ts": "interface A { x: string } interface A { x: number }"
+      },
+      "options": {
+        "skipLibCheck": false
+      }
+    },
+    {
+      "name": "skip-lib-on",
+      "source": "export {};",
+      "files": {
+        "extra.d.ts": "interface A { x: string } interface A { x: number }"
+      },
+      "options": {
+        "skipLibCheck": true
+      }
+    },
+    {
+      "name": "check-js-off",
+      "source": "/** @type {number} */ const value = \"wrong\"; export { value };",
+      "extension": "js",
+      "options": {
+        "allowJs": true,
+        "checkJs": false
+      }
+    },
+    {
+      "name": "check-js-on",
+      "source": "/** @type {number} */ const value = \"wrong\"; export { value };",
+      "extension": "js",
+      "options": {
+        "allowJs": true,
+        "checkJs": true
+      }
+    },
+    {
+      "name": "paths",
+      "source": "import { value } from \"alias/value\"; const result: number = value; export { result };",
+      "files": {
+        "src/value.ts": "export const value = 1;"
+      },
+      "options": {
+        "paths": {
+          "alias/*": [
+            "./src/*"
+          ]
+        }
+      }
+    },
+    {
+      "name": "nodenext-extension",
+      "source": "import { value } from \"./dep\"; export { value };",
+      "extension": "mts",
+      "files": {
+        "dep.ts": "export const value = 1;"
+      },
+      "options": {
+        "module": "nodenext",
+        "moduleResolution": "nodenext"
+      }
+    },
+    {
+      "name": "json",
+      "source": "import value from \"./data.json\"; const result: number = value.x; export { result };",
+      "files": {
+        "data.json": "{\"x\":1}"
+      },
+      "options": {
+        "resolveJsonModule": true
+      }
+    },
+    {
+      "name": "declarations",
+      "source": "export const value: number = 1;",
+      "options": {
+        "noEmit": false,
+        "declaration": true,
+        "emitDeclarationOnly": true,
+        "isolatedDeclarations": true
+      }
+    },
+    {
+      "name": "declaration-error",
+      "source": "export function value() { return Math.random(); }",
+      "options": {
+        "noEmit": false,
+        "declaration": true,
+        "emitDeclarationOnly": true,
+        "isolatedDeclarations": true
+      }
+    },
+    {
+      "name": "no-emit-error",
+      "source": "export const value: number = \"wrong\";",
+      "options": {
+        "noEmit": false,
+        "noEmitOnError": true
+      }
+    },
+    {
+      "name": "removed-es5",
+      "source": "export const value = 1;",
+      "options": {
+        "target": "es5"
+      }
+    },
+    {
+      "name": "removed-amd",
+      "source": "export const value = 1;",
+      "options": {
+        "module": "amd"
+      }
+    }
+  ],
+  "results": [
+    {
+      "fixture": "strict-null-off",
+      "name": "typescript",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-off",
+      "name": "tsrs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-off",
+      "name": "tsc-rs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-off",
+      "name": "tsc-ts",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-off",
+      "name": "ts70",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-on",
+      "name": "typescript",
+      "status": 2,
+      "output": "input.ts(1,7): error TS2322: Type 'null' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-on",
+      "name": "tsrs",
+      "status": 2,
+      "output": "input.ts(1,7): error TS2322: Type 'null' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-on",
+      "name": "tsc-rs",
+      "status": 2,
+      "output": "input.ts(1,7): error TS2322: Type 'null' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-on",
+      "name": "tsc-ts",
+      "status": 2,
+      "output": "input.ts(1,7): error TS2322: Type 'null' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "strict-null-on",
+      "name": "ts70",
+      "status": 1,
+      "output": "input.ts(1,7): error TS2322: Type 'null' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-off",
+      "name": "typescript",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-off",
+      "name": "tsrs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-off",
+      "name": "tsc-rs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-off",
+      "name": "tsc-ts",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-off",
+      "name": "ts70",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-on",
+      "name": "typescript",
+      "status": 2,
+      "output": "input.ts(1,36): error TS2322: Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-on",
+      "name": "tsrs",
+      "status": 2,
+      "output": "input.ts(1,36): error TS2322: Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-on",
+      "name": "tsc-rs",
+      "status": 2,
+      "output": "input.ts(1,36): error TS2322: Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-on",
+      "name": "tsc-ts",
+      "status": 2,
+      "output": "input.ts(1,36): error TS2322: Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "index-on",
+      "name": "ts70",
+      "status": 1,
+      "output": "input.ts(1,36): error TS2322: Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-off",
+      "name": "typescript",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-off",
+      "name": "tsrs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-off",
+      "name": "tsc-rs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-off",
+      "name": "tsc-ts",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-off",
+      "name": "ts70",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-on",
+      "name": "typescript",
+      "status": 2,
+      "output": "input.ts(1,7): error TS2375: Type '{ x: undefined; }' is not assignable to type '{ x?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n  Types of property 'x' are incompatible.\n    Type 'undefined' is not assignable to type 'number'.",
+      "codes": [
+        2375
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-on",
+      "name": "tsrs",
+      "status": 2,
+      "output": "input.ts(1,7): error TS2375: Type '{ x: undefined; }' is not assignable to type '{ x?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n  Types of property 'x' are incompatible.\n    Type 'undefined' is not assignable to type 'number'.",
+      "codes": [
+        2375
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-on",
+      "name": "tsc-rs",
+      "status": 2,
+      "output": "input.ts(1,7): error TS2375: Type '{ x: undefined; }' is not assignable to type '{ x?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n  Types of property 'x' are incompatible.\n    Type 'undefined' is not assignable to type 'number'.",
+      "codes": [
+        2375
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-on",
+      "name": "tsc-ts",
+      "status": 2,
+      "output": "input.ts(1,7): error TS2375: Type '{ x: undefined; }' is not assignable to type '{ x?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n  Types of property 'x' are incompatible.\n    Type 'undefined' is not assignable to type 'number'.",
+      "codes": [
+        2375
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "optional-on",
+      "name": "ts70",
+      "status": 1,
+      "output": "input.ts(1,7): error TS2375: Type '{ x: undefined; }' is not assignable to type '{ x?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n  Types of property 'x' are incompatible.\n    Type 'undefined' is not assignable to type 'number'.",
+      "codes": [
+        2375
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-off",
+      "name": "typescript",
+      "status": 2,
+      "output": "extra.d.ts(1,41): error TS2717: Subsequent property declarations must have the same type.  Property 'x' must be of type 'string', but here has type 'number'.",
+      "codes": [
+        2717
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-off",
+      "name": "tsrs",
+      "status": 2,
+      "output": "extra.d.ts(1,41): error TS2717: Subsequent property declarations must have the same type.  Property 'x' must be of type 'string', but here has type 'number'.",
+      "codes": [
+        2717
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-off",
+      "name": "tsc-rs",
+      "status": 2,
+      "output": "extra.d.ts(1,41): error TS2717: Subsequent property declarations must have the same type.  Property 'x' must be of type 'string', but here has type 'number'.",
+      "codes": [
+        2717
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-off",
+      "name": "tsc-ts",
+      "status": 2,
+      "output": "extra.d.ts(1,41): error TS2717: Subsequent property declarations must have the same type.  Property 'x' must be of type 'string', but here has type 'number'.",
+      "codes": [
+        2717
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-off",
+      "name": "ts70",
+      "status": 1,
+      "output": "extra.d.ts(1,41): error TS2717: Subsequent property declarations must have the same type.  Property 'x' must be of type 'string', but here has type 'number'.",
+      "codes": [
+        2717
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-on",
+      "name": "typescript",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-on",
+      "name": "tsrs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-on",
+      "name": "tsc-rs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-on",
+      "name": "tsc-ts",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "skip-lib-on",
+      "name": "ts70",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-off",
+      "name": "typescript",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-off",
+      "name": "tsrs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-off",
+      "name": "tsc-rs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-off",
+      "name": "tsc-ts",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-off",
+      "name": "ts70",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-on",
+      "name": "typescript",
+      "status": 2,
+      "output": "input.js(1,29): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-on",
+      "name": "tsrs",
+      "status": 2,
+      "output": "input.js(1,29): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-on",
+      "name": "tsc-rs",
+      "status": 2,
+      "output": "input.js(1,29): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-on",
+      "name": "tsc-ts",
+      "status": 2,
+      "output": "input.js(1,29): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "check-js-on",
+      "name": "ts70",
+      "status": 1,
+      "output": "input.js(1,29): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "paths",
+      "name": "typescript",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "paths",
+      "name": "tsrs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "paths",
+      "name": "tsc-rs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "paths",
+      "name": "tsc-ts",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "paths",
+      "name": "ts70",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "nodenext-extension",
+      "name": "typescript",
+      "status": 2,
+      "output": "input.mts(1,23): error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean './dep.js'?",
+      "codes": [
+        2835
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "nodenext-extension",
+      "name": "tsrs",
+      "status": 2,
+      "output": "input.mts(1,23): error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean './dep.js'?",
+      "codes": [
+        2835
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "nodenext-extension",
+      "name": "tsc-rs",
+      "status": 2,
+      "output": "input.mts(1,23): error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean './dep.js'?",
+      "codes": [
+        2835
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "nodenext-extension",
+      "name": "tsc-ts",
+      "status": 2,
+      "output": "input.mts(1,23): error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean './dep.js'?",
+      "codes": [
+        2835
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "nodenext-extension",
+      "name": "ts70",
+      "status": 1,
+      "output": "input.mts(1,23): error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean './dep.js'?",
+      "codes": [
+        2835
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "json",
+      "name": "typescript",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "json",
+      "name": "tsrs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "json",
+      "name": "tsc-rs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "json",
+      "name": "tsc-ts",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "json",
+      "name": "ts70",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {}
+    },
+    {
+      "fixture": "declarations",
+      "name": "typescript",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {
+        "input.d.ts": "export declare const value: number;\n"
+      }
+    },
+    {
+      "fixture": "declarations",
+      "name": "tsrs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {
+        "input.d.ts": "export declare const value: number;\n"
+      }
+    },
+    {
+      "fixture": "declarations",
+      "name": "tsc-rs",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {
+        "input.d.ts": "export declare const value: number;\n"
+      }
+    },
+    {
+      "fixture": "declarations",
+      "name": "tsc-ts",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {
+        "input.d.ts": "export declare const value: number;\n"
+      }
+    },
+    {
+      "fixture": "declarations",
+      "name": "ts70",
+      "status": 0,
+      "output": "",
+      "codes": [],
+      "emitted": {
+        "input.d.ts": "export declare const value: number;\n"
+      }
+    },
+    {
+      "fixture": "declaration-error",
+      "name": "typescript",
+      "status": 1,
+      "output": "input.ts(1,34): error TS9013: Expression type can't be inferred with --isolatedDeclarations.",
+      "codes": [
+        9013
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "declaration-error",
+      "name": "tsrs",
+      "status": 1,
+      "output": "input.ts(1,34): error TS9013: Expression type can't be inferred with --isolatedDeclarations.",
+      "codes": [
+        9013
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "declaration-error",
+      "name": "tsc-rs",
+      "status": 1,
+      "output": "input.ts(1,34): error TS9013: Expression type can't be inferred with --isolatedDeclarations.",
+      "codes": [
+        9013
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "declaration-error",
+      "name": "tsc-ts",
+      "status": 1,
+      "output": "input.ts(1,34): error TS9013: Expression type can't be inferred with --isolatedDeclarations.",
+      "codes": [
+        9013
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "declaration-error",
+      "name": "ts70",
+      "status": 1,
+      "output": "input.ts(1,34): error TS9013: Expression type can't be inferred with --isolatedDeclarations.",
+      "codes": [
+        9013
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "no-emit-error",
+      "name": "typescript",
+      "status": 1,
+      "output": "input.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "no-emit-error",
+      "name": "tsrs",
+      "status": 1,
+      "output": "input.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "no-emit-error",
+      "name": "tsc-rs",
+      "status": 1,
+      "output": "input.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "no-emit-error",
+      "name": "tsc-ts",
+      "status": 1,
+      "output": "input.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "no-emit-error",
+      "name": "ts70",
+      "status": 1,
+      "output": "input.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "codes": [
+        2322
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-es5",
+      "name": "typescript",
+      "status": 2,
+      "output": "tsconfig.json(1,51): error TS5108: Option 'target=ES5' has been removed. Please remove it from your configuration.",
+      "codes": [
+        5108
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-es5",
+      "name": "tsrs",
+      "status": 2,
+      "output": "tsconfig.json(1,51): error TS5108: Option 'target=ES5' has been removed. Please remove it from your configuration.",
+      "codes": [
+        5108
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-es5",
+      "name": "tsc-rs",
+      "status": 2,
+      "output": "tsconfig.json(1,51): error TS5108: Option 'target=ES5' has been removed. Please remove it from your configuration.",
+      "codes": [
+        5108
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-es5",
+      "name": "tsc-ts",
+      "status": 2,
+      "output": "error TS2318: Cannot find global type 'Array'.\nerror TS2318: Cannot find global type 'Boolean'.\nerror TS2318: Cannot find global type 'Function'.\nerror TS2318: Cannot find global type 'IArguments'.\nerror TS2318: Cannot find global type 'Number'.\nerror TS2318: Cannot find global type 'Object'.\nerror TS2318: Cannot find global type 'RegExp'.\nerror TS2318: Cannot find global type 'String'.\ntsconfig.json(1,51): error TS5108: Option 'target=ES5' has been removed. Please remove it from your configuration.",
+      "codes": [
+        2318,
+        2318,
+        2318,
+        2318,
+        2318,
+        2318,
+        2318,
+        2318,
+        5108
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-es5",
+      "name": "ts70",
+      "status": 1,
+      "output": "tsconfig.json(1,51): error TS5108: Option 'target=ES5' has been removed. Please remove it from your configuration.",
+      "codes": [
+        5108
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-amd",
+      "name": "typescript",
+      "status": 2,
+      "output": "tsconfig.json(1,69): error TS5108: Option 'module=AMD' has been removed. Please remove it from your configuration.\ntsconfig.json(1,94): error TS5095: Option 'bundler' can only be used when 'module' is set to 'preserve', 'commonjs', or 'es2015' or later.",
+      "codes": [
+        5108,
+        5095
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-amd",
+      "name": "tsrs",
+      "status": 2,
+      "output": "tsconfig.json(1,69): error TS5108: Option 'module=AMD' has been removed. Please remove it from your configuration.\ntsconfig.json(1,94): error TS5095: Option 'bundler' can only be used when 'module' is set to 'preserve', 'commonjs', or 'es2015' or later.",
+      "codes": [
+        5108,
+        5095
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-amd",
+      "name": "tsc-rs",
+      "status": 2,
+      "output": "tsconfig.json(1,69): error TS5108: Option 'module=AMD' has been removed. Please remove it from your configuration.\ntsconfig.json(1,94): error TS5095: Option 'bundler' can only be used when 'module' is set to 'preserve', 'commonjs', or 'es2015' or later.",
+      "codes": [
+        5108,
+        5095
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-amd",
+      "name": "tsc-ts",
+      "status": 2,
+      "output": "tsconfig.json(1,69): error TS5108: Option 'module=AMD' has been removed. Please remove it from your configuration.\ntsconfig.json(1,94): error TS5095: Option 'bundler' can only be used when 'module' is set to 'preserve', 'commonjs', or 'es2015' or later.",
+      "codes": [
+        5108,
+        5095
+      ],
+      "emitted": {}
+    },
+    {
+      "fixture": "removed-amd",
+      "name": "ts70",
+      "status": 1,
+      "output": "tsconfig.json(1,69): error TS5108: Option 'module=AMD' has been removed. Please remove it from your configuration.\ntsconfig.json(1,94): error TS5095: Option 'bundler' can only be used when 'module' is set to 'preserve', 'commonjs', or 'es2015' or later.",
+      "codes": [
+        5108,
+        5095
+      ],
+      "emitted": {}
+    }
+  ]
+}

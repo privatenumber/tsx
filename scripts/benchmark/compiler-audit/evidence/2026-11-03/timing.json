@@ -1,0 +1,1145 @@
+{
+  "node": "v24.15.0",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "cpu": "Apple M2 Max",
+  "logicalCpus": 12,
+  "totalMemoryGiB": 64,
+  "mode": "timing",
+  "results": [
+    {
+      "repetition": 0,
+      "processMilliseconds": 1003.5492920000002,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 95.243208,
+      "samples": [
+        1.8074591700000002,
+        1.6790520899999997,
+        1.77108542,
+        1.7635566700000005,
+        1.7154208299999993
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 1100.279667,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 39.84845800000001,
+      "samples": [
+        2.0854524999999997,
+        2.0647425,
+        2.03534458,
+        2.0602437499999997,
+        2.03790083
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 478.80158299999994,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 72.940583,
+      "samples": [
+        0.76213084,
+        0.7383283399999999,
+        0.7359129199999999,
+        0.7344554099999999,
+        0.7703775000000002
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 499.140625,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.728125,
+      "samples": [
+        0.86035583,
+        0.8064795799999999,
+        0.8200245799999999,
+        0.8219108299999999,
+        0.8949658299999999
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 1353.320542,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 104.061959,
+      "samples": [
+        2.5008979200000003,
+        2.3859595800000006,
+        2.41216917,
+        2.4267504099999995,
+        2.3750758300000006
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 1548.3177909999995,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.126125,
+      "samples": [
+        3.0772979200000004,
+        2.93962208,
+        2.8900524999999995,
+        2.8798587499999995,
+        2.9285229200000003
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 778.237083,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 54.121125,
+      "samples": [
+        1.26841458,
+        1.3381870800000002,
+        1.4155341700000001,
+        1.4425295900000004,
+        1.4169408399999996
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 794.3762079999997,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 34.597958,
+      "samples": [
+        1.47008083,
+        1.4396312500000001,
+        1.40024292,
+        1.4403204099999993,
+        1.47146709
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 113.47429099999954,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 10.822084,
+      "samples": [
+        0.14535125000000002,
+        0.14233333,
+        0.13633833000000004,
+        0.13116624999999998,
+        0.13174750000000002
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 451.75345800000014,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 37.079791,
+      "samples": [
+        0.76268958,
+        0.7619037500000002,
+        0.7630345900000001,
+        0.7530074999999999,
+        0.7523812500000002
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 485.38266700000077,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 37.144916,
+      "samples": [
+        0.83417541,
+        0.81586208,
+        0.8161404100000001,
+        0.8177554199999997,
+        0.8552779099999998
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 1278.515542000001,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 38.836209,
+      "samples": [
+        2.4257245899999997,
+        2.3841649999999994,
+        2.36640542,
+        2.4680616699999995,
+        2.38214333
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 1576.1063749999994,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 38.447832999999996,
+      "samples": [
+        2.93507583,
+        2.9259779200000002,
+        3.120472500000001,
+        3.041437910000001,
+        2.9533999999999994
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 750.7167919999993,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 33.247083,
+      "samples": [
+        1.3853308399999997,
+        1.3629250000000002,
+        1.3502541700000001,
+        1.3525412499999994,
+        1.3465149999999995
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 841.4611249999998,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 33.784209000000004,
+      "samples": [
+        1.4906183400000002,
+        1.4922595799999998,
+        1.4499724999999994,
+        1.5173691700000007,
+        1.6887295899999992
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 109.10366599999907,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 3.8237500000000004,
+      "samples": [
+        0.14201374999999994,
+        0.14056125000000003,
+        0.13552292000000002,
+        0.13386667000000002,
+        0.13387208
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 984.2859169999992,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 102.21458299999999,
+      "samples": [
+        1.7782229200000002,
+        1.68370042,
+        1.6600374999999996,
+        1.6973341700000004,
+        1.6520220900000004
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 1139.3047079999997,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.25066699999999,
+      "samples": [
+        2.1074712499999997,
+        2.17263041,
+        2.2419987499999996,
+        2.09272375,
+        2.03989417
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 1282.581709,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 36.281709000000006,
+      "samples": [
+        2.3957975,
+        2.44642583,
+        2.403951249999999,
+        2.40684125,
+        2.4462200000000007
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 1556.7870829999993,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 41.939916,
+      "samples": [
+        2.97996334,
+        2.9203995799999998,
+        2.96694208,
+        2.9560570800000003,
+        2.9284570800000007
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 765.7612499999996,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 31.681041,
+      "samples": [
+        1.38828083,
+        1.3523929200000004,
+        1.3987608299999998,
+        1.44994875,
+        1.3916904099999998
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 799.8265840000022,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 34.83425,
+      "samples": [
+        1.50681375,
+        1.4962941699999999,
+        1.4277012500000001,
+        1.42227625,
+        1.43357167
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 103.78429200000028,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 3.388209,
+      "samples": [
+        0.13574416999999997,
+        0.13154958,
+        0.12992915999999993,
+        0.13077125000000003,
+        0.12999375000000002
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 912.9263329999994,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 39.687541,
+      "samples": [
+        1.6483675,
+        1.6805970800000003,
+        1.6329820800000006,
+        1.67290667,
+        1.7776187500000002
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 1110.1788750000014,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 44.051875,
+      "samples": [
+        2.1141616699999997,
+        2.0191649999999997,
+        2.06369208,
+        2.0530279199999995,
+        2.0559858299999996
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 448.684666000001,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 35.902167,
+      "samples": [
+        0.766055,
+        0.7513695899999999,
+        0.74945292,
+        0.7536562500000002,
+        0.7613237500000003
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 491.1785839999975,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 37.089167,
+      "samples": [
+        0.83832333,
+        0.8221424999999999,
+        0.8478212500000001,
+        0.8716541700000005,
+        0.8382454200000001
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 741.382834,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 31.723583,
+      "samples": [
+        1.3883637500000001,
+        1.3730295900000002,
+        1.32120542,
+        1.2799775,
+        1.3480616699999997
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 786.5709590000006,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 31.763209000000003,
+      "samples": [
+        1.43415875,
+        1.36835875,
+        1.4547504099999997,
+        1.4842370799999998,
+        1.4429266600000006
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 102.43458399999872,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 3.4360830000000018,
+      "samples": [
+        0.13647416,
+        0.13147292,
+        0.13082834,
+        0.13082249999999995,
+        0.1306387500000001
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 921.1622920000009,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.446458,
+      "samples": [
+        1.7216999999999998,
+        1.7169524999999997,
+        1.6906916699999994,
+        1.67635542,
+        1.66101041
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 1109.4464999999982,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.722709,
+      "samples": [
+        2.08048167,
+        2.05062083,
+        2.1195941700000005,
+        2.06553542,
+        2.0480224999999996
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 456.81920799999716,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 38.137875,
+      "samples": [
+        0.78682459,
+        0.78352541,
+        0.76598084,
+        0.75909917,
+        0.7435129100000001
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 483.4982909999999,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 36.934833,
+      "samples": [
+        0.8423595799999998,
+        0.82331875,
+        0.82214417,
+        0.8234887500000002,
+        0.8215895799999998
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 1311.8637500000004,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 36.898333,
+      "samples": [
+        2.57054792,
+        2.4184924999999997,
+        2.3714754199999994,
+        2.432205,
+        2.611206669999999
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 1543.9831669999985,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.476292,
+      "samples": [
+        2.97746666,
+        2.9092400000000005,
+        2.9230575,
+        2.9288566700000014,
+        2.90423
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 103.80687500000204,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 3.390208000000001,
+      "samples": [
+        0.13860250000000002,
+        0.13302208000000001,
+        0.13175207999999997,
+        0.13041332999999994,
+        0.13000916000000004
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 917.8269170000021,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.657791,
+      "samples": [
+        1.6318691699999999,
+        1.7827545900000001,
+        1.6734737500000005,
+        1.6777191700000003,
+        1.6605091600000004
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 1107.7939159999987,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.257292,
+      "samples": [
+        2.0775354100000003,
+        2.06234083,
+        2.0791250000000003,
+        2.0850970900000005,
+        2.046327079999999
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 463.7012919999979,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 37.477083,
+      "samples": [
+        0.7650116700000001,
+        0.7484870900000001,
+        0.8216595899999999,
+        0.7987900000000002,
+        0.7989674999999999
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 506.92120799999975,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 39.763792,
+      "samples": [
+        0.8911404199999999,
+        0.8339137499999998,
+        0.9009620899999998,
+        0.84875833,
+        0.8349391700000001
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 1284.385417000005,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 35.481583,
+      "samples": [
+        2.38939792,
+        2.51086792,
+        2.4276045799999997,
+        2.38018958,
+        2.4115929199999995
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 1553.8524160000015,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 39.068375,
+      "samples": [
+        3.0311620799999996,
+        2.9590758300000006,
+        2.9088612499999997,
+        2.92706,
+        2.9477312499999995
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 775.2638339999976,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 46.83270900000001,
+      "samples": [
+        1.33809708,
+        1.37253875,
+        1.42183041,
+        1.38515375,
+        1.3974870799999997
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 798.0960839999971,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 30.793833,
+      "samples": [
+        1.46184125,
+        1.4482475000000001,
+        1.43803833,
+        1.4380616700000002,
+        1.5242091599999992
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 939.1500000000015,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 44.183167,
+      "samples": [
+        1.7040754199999997,
+        1.6815674999999999,
+        1.6917649999999997,
+        1.71880625,
+        1.7502866699999993
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 1111.3586670000004,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 41.588667,
+      "samples": [
+        2.11962084,
+        2.07566458,
+        2.068955,
+        2.0464875000000005,
+        2.03231583
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 447.57337499999994,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 35.903459,
+      "samples": [
+        0.7733045799999999,
+        0.75372375,
+        0.7509620800000002,
+        0.7472187500000002,
+        0.7566916700000001
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 491.9175000000032,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 37.44645799999999,
+      "samples": [
+        0.8420450000000003,
+        0.82454208,
+        0.81973792,
+        0.8591441600000002,
+        0.8579216699999995
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 1290.1735419999968,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 39.017250000000004,
+      "samples": [
+        2.6128783300000005,
+        2.3838900000000005,
+        2.4075083400000006,
+        2.3840924999999995,
+        2.3744329100000003
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 1580.3913749999992,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 37.166292,
+      "samples": [
+        2.92251416,
+        3.00245041,
+        2.9820491700000002,
+        3.044017080000001,
+        3.104464580000001
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 773.3119579999984,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 32.32625,
+      "samples": [
+        1.35850833,
+        1.3688733299999998,
+        1.4844516699999997,
+        1.3921454199999994,
+        1.4101649999999994
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 802.8207919999986,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 32.251583,
+      "samples": [
+        1.43928083,
+        1.5375870799999998,
+        1.48418167,
+        1.4280137499999994,
+        1.4651874999999996
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 112.03204199999891,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 10.939708000000003,
+      "samples": [
+        0.13668375000000005,
+        0.13203457999999998,
+        0.13036749999999997,
+        0.13075500000000007,
+        0.13053332999999995
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 447.33000000000175,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 38.61916600000001,
+      "samples": [
+        0.76387,
+        0.7614870800000003,
+        0.7508987500000001,
+        0.7475695899999999,
+        0.74807708
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 487.3367090000029,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 37.396083000000004,
+      "samples": [
+        0.8400429199999999,
+        0.82213875,
+        0.8277845799999998,
+        0.8365941599999996,
+        0.8262437499999998
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 1289.5507500000022,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 37.099417,
+      "samples": [
+        2.41189417,
+        2.49989917,
+        2.4105887499999996,
+        2.4239654099999997,
+        2.425804999999998
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 1573.9337920000035,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 38.18070900000001,
+      "samples": [
+        2.96951334,
+        2.99736166,
+        2.9390883299999997,
+        3.0619124999999996,
+        3.0298849999999993
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 761.6430000000037,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 32.2305,
+      "samples": [
+        1.39505875,
+        1.3933324999999999,
+        1.3414650000000001,
+        1.3679625000000004,
+        1.4321229099999995
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 792.1474159999998,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 31.263334,
+      "samples": [
+        1.44201417,
+        1.44964625,
+        1.4023837500000003,
+        1.44179667,
+        1.5112970899999993
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 107.71779199999582,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 3.6999169999999992,
+      "samples": [
+        0.14279624999999999,
+        0.13528374999999998,
+        0.13479792000000004,
+        0.13985166999999998,
+        0.13412333000000004
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 919.3964169999963,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 42.915167,
+      "samples": [
+        1.68279375,
+        1.6956550000000001,
+        1.6962658300000004,
+        1.6817087500000003,
+        1.6679487499999994
+      ],
+      "memory": []
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 1121.834041999995,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "timing",
+      "bytes": 8379,
+      "firstMilliseconds": 40.170042,
+      "samples": [
+        2.09359583,
+        2.0781887500000007,
+        2.0708041699999997,
+        2.0715429199999993,
+        2.165380409999999
+      ],
+      "memory": []
+    }
+  ]
+}

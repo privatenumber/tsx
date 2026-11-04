@@ -1,5 +1,7 @@
 # Native programmatic API
 
+Version scope: August 2026 source audit at `8ac035a394c79e693a3a7d74cb170448503ee894`. For the October beta's entry points and rechecked ownership boundaries, see [TypeScript 7.1 beta](./v7.1.md). The `unstable/` imports below describe this older snapshot, not the beta package.
+
 TypeScript 7's JavaScript API is a client for a separate native compiler process, not an in-process binding. The Go API server creates a session over JSON-RPC in async mode or a synchronous MessagePack protocol in sync mode ([server selection](https://github.com/microsoft/TypeScript/blob/8ac035a394c79e693a3a7d74cb170448503ee894/tsc/internal/api/server.go#L18-L37), [session setup](https://github.com/microsoft/TypeScript/blob/8ac035a394c79e693a3a7d74cb170448503ee894/tsc/internal/api/server.go#L70-L126)).
 
 The npm package root exports only version information. Programmatic APIs are under `typescript/unstable/sync`, `typescript/unstable/async`, `typescript/unstable/fs`, `typescript/unstable/proto`, and `typescript/unstable/ast` subpaths ([package exports](https://github.com/microsoft/TypeScript/blob/8ac035a394c79e693a3a7d74cb170448503ee894/packages/typescript/package.json#L29-L67)). The sync implementation and types are generated from the async API, so the object models are parallel while operations that can cross the process boundary return promises only in the async variant ([generated sync types](https://github.com/microsoft/TypeScript/blob/8ac035a394c79e693a3a7d74cb170448503ee894/packages/typescript/src/api/sync/types.ts#L1-L8)).
