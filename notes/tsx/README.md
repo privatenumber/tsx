@@ -12,3 +12,5 @@ Cross-tool synthesis, tsx decisions, compatibility boundaries, and implementatio
 | [transform-backend.md](./transform-backend.md) | Per-file transform semantics and backend re-verification contract |
 | [typescript-tooling.md](./typescript-tooling.md) | Native compiler landscape, comparison boundaries, and integration assessment |
 | [compiler-measurements.md](./compiler-measurements.md) | Reproducible transform timing, memory, runtime semantics, and tsconfig probes |
+| [native-stripping-measurements.md](./native-stripping-measurements.md) | Native stripping API versus full-process startup, cache boundaries, and comparison limits |
+| [native-gate-evaluation.md](./native-gate-evaluation.md) | Native-strip eligibility counterexamples and cross-version measurement evidence |

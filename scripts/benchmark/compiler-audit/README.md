@@ -12,6 +12,10 @@ The timing configurations are not feature-equivalent: only esbuild uses `keepNam
 
 ## Reproduce
 
+For native Node stripping, use the separate [API comparison](./strip-api/README.md) and [cache-controlled startup comparison](./strip-startup/README.md). Their erasable inputs differ from the parameter-property fixture below; compare backends within each experiment, not across the two corpora. The API comparison measures compiler initialization and repeated source transforms. The startup comparison measures complete processes, including loader work and cache writes.
+
+The follow-up [native-gate controls](./native-gate/README.md) measure `sourceUrl`, pre-resolved eligibility and fallback, same-family size sweeps, and independent esbuild map/name settings. The [gate evaluation](../../../notes/tsx/native-gate-evaluation.md) records results on Node 24 and 26 plus the class-field configuration counterexample. This remains a per-file experiment, not an integrated loader fast path.
+
 Run from the repository root with Node 24.15.0 on macOS for the recorded environment. The memory mode uses `ps` resident-set sizes in KiB. Install dependencies outside the repository so the experiment does not change tsx's dependency graph:
 
 ```sh

@@ -90,6 +90,10 @@ tsx enables esbuild's `keepNames`, whose restoration calls depend on a module-sc
 
 A native-stripping path is eligible only through Node's public `stripTypeScriptTypes()` in explicit strip mode when the file needs no module conversion, the applicable tsconfig enables `verbatimModuleSyntax`, and the original URL is supplied as `sourceUrl`; every throw falls back to the configured transform backend ([Node contract](../node/type-stripping.md), [TypeScript contract](../typescript/type-stripping.md)). Qualified import-equals, TSX, and transform-required syntax are never native-fast-path eligible.
 
+These are necessary conditions, not a complete proof of equivalence. The effective class-field mode must also retain native define semantics. In particular, `useDefineForClassFields: false` must bypass stripping: stripping succeeds but does not perform the assignment-style lowering required by that configuration. The [gate evaluation](./native-gate-evaluation.md#class-field-correctness) reproduces inherited-setter and uninitialized-field differences on Node 24 and 26. Resolve effective compiler options before gating; an omitted raw option is not proof of its effective value when tsconfig defaults or inheritance apply. A speed/size policy cannot replace this semantic condition.
+
+Stripping success is not a JavaScript-runtime compatibility check. Standard decorators and auto-accessors survive stripping but fail to parse on Node 24.15.0 and 26.13.0; esbuild lowers them for those targets. Exclude transform-required JavaScript as well as non-erasable TypeScript. The [lowering probes](./native-gate-evaluation.md#additional-eligibility-gap-javascript-lowering) demonstrate why catching only `stripTypeScriptTypes()` errors is insufficient. Runtime parse/evaluation retries would require a separate design rather than an implicit exception to the no-second-parser invariant.
+
 ## Re-verification matrix
 
 | Contract | Required coverage | Reverify when |

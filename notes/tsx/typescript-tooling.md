@@ -1,6 +1,6 @@
 # TypeScript tooling landscape
 
-As of 2026-11-03, keep esbuild as tsx's backend. tsrs warrants an adapter feasibility experiment, not a replacement recommendation. Its lower repeated-transform cost and memory on one synthetic fixture do not include equivalent function-name guarantees or the work needed to preserve tsx's module semantics. First-call cost is higher. No runtime behavior changes follow from this research.
+As of 2026-11-04, keep esbuild as tsx's backend. SWC is the missing compatibility/performance control; Oxc leads measured API performance but remains blocked under the current contract. Deprioritize tsrs until its supported API and startup behavior meet the requirements below. No runtime behavior changes follow from this research.
 
 tsx needs source-to-JavaScript transformation inside Node's loading paths, including synchronous CommonJS loading, loader-selected output format, runtime semantics, source maps, and resource cleanup. Whole-project checking and compiling an application into a standalone binary solve different problems ([backend contract](./transform-backend.md)).
 
@@ -8,9 +8,10 @@ tsx needs source-to-JavaScript transformation inside Node's loading paths, inclu
 
 | Tool and inspected baseline | Relevant boundary | Assessment for tsx |
 | --- | --- | --- |
+| [SWC](https://swc.rs/docs/usage/core), not yet audited | Candidate per-file transformer | Distribution, runtime semantics, and performance remain unverified; evaluate under the existing tsx contract before ranking |
 | [TypeScript 7.1 beta](../typescript/v7.1.md) | Native server with sync/async transpilation API | Runtime/configuration probes pass within scope; filename-driven format, dynamic import, and CJS `import.meta` need adaptation |
 | [Oxc transform 0.157.0](../oxc-transform/release-status.md) | Native per-file transformer | General CJS output and self-contained helper gates remain unmet; newer WASI builds do not resolve these |
-| [tsrs 0.20.1](../tsrs/native-compiler.md) | TypeScript-beta-style native server; separate WASM host | Worth an adapter feasibility experiment; equivalent semantics and full loader costs remain untested |
+| [tsrs 0.20.1](../tsrs/native-compiler.md) | TypeScript-beta-style native server; separate WASM host | Deprioritized: observed module-output incompatibilities and higher first-call cost remain unresolved |
 | [tsc-rs 0.8.0](../tsc-rs/native-compiler.md) | Native compiler pinned to an earlier TypeScript development build | Slower local per-file transforms than esbuild and about 1.5 GiB RSS after 5,000 calls; investigate reclamation before integration |
 | [scriptc 0.4.7](../scriptc/native-compiler.md) | Whole-application native/WASM compilation | Different execution model, not a Node loader transform backend |
 | [tsc-ts 0.1.0](../tsc-ts/native-compiler.md) | Native server plus distinct local JavaScript API | CLI emission demonstrated; no public per-file transpile export established; native retained allocations and observed CLI differences need attention |
@@ -35,7 +36,36 @@ The [runtime and loader matrix](./compiler-measurements.md#runtime-configuration
 
 ## Recommendation and evidence limits
 
-Any backend change must satisfy the [existing semantic gates](./transform-backend.md#backend-migration-contracts), including import behavior, function identity, helper isolation, map composition, diagnostics, supported runtimes, and registration cleanup. The next useful integration would compare a semantics-correct tsrs/TypeScript adapter against esbuild on real module graphs, with both sync and async paths. Adapter cost must be included; the bare API numbers are not a production forecast.
+### Candidate selection decision, 2026-11-04
+
+Evaluate compiler replacements against today's module behavior. Changing per-file ESM-to-CJS conversion is a separate major-version product decision, not a prerequisite for measuring SWC and not a compatibility concession justified by Oxc's speed. Node's `require(esm)` does not preserve tsx's hybrid import/require behavior, CommonJS globals, or export interop. Oxc's observed mutable-namespace issue remains independent of that decision.
+
+SWC's audit must establish distribution suitability before timing: supported Node versions and platforms, installed/native binary size, and behavior without a prebuilt binary. The existing runtime and loader probes must then verify caller-selected output format across extensions, preservation of dynamic imports in CJS, valid CJS handling of `import.meta`, function/class names, fresh-realm serialization, and [default-import interop](./cjs-default-import-interop.md). Reported options such as `ignoreDynamic`, `keepClassNames`, and inline-helper settings are hypotheses to verify against a pinned release, not proof of compatibility.
+
+Generate helper inventories from emitted SWC and Oxc output across the tested syntax/configuration corpus and every supported Node target. Record helper definitions, free references, and external imports, then execute the relevant outputs. Such an inventory is complete only for those inputs, options, and versions; it does not establish coverage of every construct the compiler accepts. Auto-accessors, both decorator styles, and other lowering cases belong in the coverage description. Decorator metadata is an existing esbuild feature boundary, not a preservation requirement.
+
+Hook/CLI startup profiling is independent of the SWC audit. Populated-cache timings alone neither establish cache-hit counts nor identify the source of residual overhead. Claims about benefit to most users require workload evidence; compiler API timings cannot supply it.
+
+The [native-stripping experiment](./native-stripping-measurements.md) adds 126 API measurements and 360 complete-process observations. Bare Node stripping beats the configured esbuild adapter on small and medium erasable inputs, but loses on the large type-heavy input (2.371 versus 1.619 ms warmed). Maps and name-preservation costs are not isolated. Native startup wins in the synthetic module graphs, especially with populated caches, but cached loader execution can bypass stripping. The relevant integration is the [existing native-strip gate](./transform-backend.md#native-strip-gate): these results justify evaluating that eligible-file fast path alongside general-backend candidates. They do not measure its required `sourceUrl`, eligibility, or fallback work, and do not establish a size threshold or older-Node performance.
+
+Oxc is the fastest API in all three new workloads, but an adapter-only integration is rejected at the inspected 0.157.0 boundary. Its public API has no general ESM-to-CJS emitter and exposes only runtime-import or global-object helper modes, not self-contained inline helpers ([release audit](../oxc-transform/release-status.md), [module output](../oxc-transform/commonjs-output.md), [helper ownership](../oxc-transform/generated-helpers.md)). These are missing compiler capabilities, not option-mapping tasks. Supplying another parser/compiler pass or rewriting generated helper code would violate the [backend invariants](./transform-backend.md#invariants); it must not be introduced as routine adapter plumbing. Upstream CJS and inline-helper support would justify reevaluation. A separate approval would be needed to evaluate a multi-compiler architecture.
+
+#### Revisit tsrs when
+
+- The supported API lets the caller choose output format independently of the source extension.
+- Dynamic `import()` is preserved in CJS output.
+- `import.meta` is handled in CJS output according to tsx's contract.
+- First-call and complete-process startup costs are competitive with esbuild under equivalent semantics.
+
+The existing tsrs probes show filename-controlled output, dynamic-import rewriting, and invalid preserved `import.meta` in CJS. A synthetic filename only addresses the first issue. No supported option resolving the other two boundaries has been established. Targeted open/closed GitHub issue searches in `oxc-project/tsrs` for `dynamic import`, `import.meta`, and `transpileModule` on 2026-11-04 found no relevant report; this does not establish that none exists. Reevaluate any supported candidate configuration through the existing [loader probes](../../scripts/benchmark/compiler-audit/loader.mjs). No upstream report has been filed. Do not assume source rewriting or a second parser is an acceptable fix. The presence of a CJS emitter and lower warmed API timings are insufficient reasons to prioritize adapter work while these requirements remain unmet.
+
+#### Integration evidence requirements
+
+Any viable adapter must then demonstrate names, source locations, lazy startup, cleanup, and both sync/async loading through the existing tsx suites. Measure the complete adapter only after those gates pass. No such adapter has been implemented or validated by the current measurements.
+
+The [follow-up native-gate controls](./native-gate-evaluation.md) establish a narrower experiment for eligible ESM files. Native gains persist on function-shaped inputs even against esbuild without maps or name preservation, but large type-heavy input and failed-strip initialization remain costs on both Node 24 and 26. Assignment-style class fields must bypass the gate. These pre-resolved per-file measurements do not enable a production fast path or establish a byte cutoff.
+
+Any backend change must satisfy the [existing semantic gates](./transform-backend.md#backend-migration-contracts), including import behavior, function identity, helper isolation, map composition, diagnostics, supported runtimes, and registration cleanup. A candidate that clears the distribution and semantic checks can then be compared with esbuild on actual module graphs through both sync and async paths. Adapter cost must be included; the bare API numbers are not a production forecast.
 
 This assessment combines release-pinned source and upstream benchmark/conformance reports with the local probes. It does not rerun the complete upstream suites, install across platforms, or integrate an alternate backend into tsx. The detailed August TypeScript audit and older Oxc suites remain version-scoped. Revisit when the identified module/helper capabilities, API ownership, memory reclamation, or supported runtime constraints change.
 

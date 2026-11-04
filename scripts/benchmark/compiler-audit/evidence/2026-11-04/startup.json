@@ -1,0 +1,6320 @@
+{
+  "metadata": {
+    "node": "v26.13.0",
+    "versions": {
+      "node": "26.13.0",
+      "acorn": "8.19.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "libffi": "3.8.0",
+      "lief": "1.0.0",
+      "llhttp": "9.4.3",
+      "merve": "1.2.2",
+      "modules": "147",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "3.5.9",
+      "simdjson": "5.0.3",
+      "simdutf": "7.7.0",
+      "sqlite": "3.54.0",
+      "tz": "2026e",
+      "undici": "8.12.2",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "14.6.202.34-node.40",
+      "zlib": "1.3.2.1-motley-456ae73",
+      "zstd": "1.5.7"
+    },
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M2 Max",
+    "logicalCpus": 12,
+    "tsx": "0.0.0-semantic-release",
+    "esbuild": "0.28.0",
+    "artifactHashes": {
+      "dist/loader.mjs": "c9193203d998843a6e71c7139ceafdbfa6b90cbe62d7296877b68400f52d3cfc",
+      "dist/cli.mjs": "44c2c824e3f6d9eec6eeeb31fe8bbda4e188d9612b13542a18627fe35a1ebf40"
+    },
+    "loader": "dist/loader.mjs",
+    "cli": "dist/cli.mjs",
+    "timestamp": "2026-11-04T04:46:25.549Z",
+    "samples": 10,
+    "smoke": false,
+    "timeoutMilliseconds": 30000,
+    "runner": "sequential spawnSync wall-clock through process exit"
+  },
+  "fixtures": [
+    {
+      "name": "tiny",
+      "modules": 2,
+      "declarations": 1,
+      "sourceBytes": 185,
+      "stdout": "{\"result\":1}\n"
+    },
+    {
+      "name": "many-small-modules",
+      "modules": 101,
+      "declarations": 400,
+      "sourceBytes": 25390,
+      "stdout": "{\"result\":20800}\n"
+    },
+    {
+      "name": "larger-modules",
+      "modules": 9,
+      "declarations": 8000,
+      "sourceBytes": 318396,
+      "stdout": "{\"result\":4032000}\n"
+    }
+  ],
+  "results": [
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 0,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.718,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 0,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 53.76675,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 97.40537499999999,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 119.15458300000003,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 0,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 34.56929199999996,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 0,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 53.26737499999996,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 83.50462500000003,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 124.02974999999992,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 0,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.159625000000005,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 0,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.892292,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 10,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 47.9615,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 11,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 91.54541700000004,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 1,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 53.06758300000001,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 75.4503749999999,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 118.31233300000008,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 1,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.73608300000001,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 1,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 56.11737500000004,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 79.95995800000014,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 127.31183299999998,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 1,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.215165999999954,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 1,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 31.96050000000014,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 46.69554199999993,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 10,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 90.78170799999998,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 1,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.831125000000156,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 75.50883299999987,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 122.79787499999975,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 2,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.47641599999997,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 2,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 55.61220899999989,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 81.8332919999998,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 128.56383400000004,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 2,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.12008300000025,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 2,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 34.35525000000007,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 47.64979200000016,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 93.001667,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 2,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 30.64904099999967,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 2,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 53.48558300000013,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 120.2383749999999,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 3,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.190916000000016,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 3,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 58.78170900000032,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 80.10024999999996,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 135.76137500000004,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 3,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.748333,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 3,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.284000000000106,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 47.90062500000022,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 91.68104099999982,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 3,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.85833299999922,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 3,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 54.182583000000704,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 73.49712499999987,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 4,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.30854199999976,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 4,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 55.043666999999914,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 82.47112500000003,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 137.59295800000018,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 4,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 29.981959000000643,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 4,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.18804199999977,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 48.69808400000056,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 86.57266700000037,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 4,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 30.565208999999413,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 4,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 51.58399999999983,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 71.93966700000055,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 114.93754100000024,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 5,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 54.50141699999949,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 78.32116699999915,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 124.47237500000028,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 5,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.07737499999985,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 5,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.23020799999995,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 48.60499999999956,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 89.63525000000027,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 5,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.80208300000049,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 5,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 51.9857090000005,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 69.9999170000001,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 115.76641699999982,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 5,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 31.5532919999996,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 77.63791700000002,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 125.53141599999981,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 6,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 31.601166000000376,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 6,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 31.639000000000124,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 46.9512909999994,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 87.1088749999999,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 6,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.31850000000031,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 6,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 51.183374999999614,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 72.07600000000002,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 130.93308400000024,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 6,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 34.12983399999939,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 6,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 54.332290999999714,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 125.08508400000028,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 7,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.5848330000008,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 7,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 31.3793340000002,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 47.966207999999824,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 86.95133299999907,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 7,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 30.263667000001078,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 7,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 51.27229199999965,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 71.35533399999986,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 114.1711669999986,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 7,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.35399999999936,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 7,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 53.1267080000016,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 78.67720799999915,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 8,
+      "position": 0,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 31.52587500000118,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 8,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 30.881459000000177,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 47.59387500000048,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 85.03650000000016,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 8,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 30.712750000000597,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 8,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 51.661292000000685,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 72.41216600000007,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 114.70270900000105,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 8,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 31.276832999999897,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 8,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 54.13795800000116,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 78.32875000000058,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 124.19158400000015,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 9,
+      "position": 0,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 4,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 30.70091599999978,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 15,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 46.60775000000103,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 20,
+          "tsx": 2
+        },
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 87.39308299999902,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 9,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 30.420374999999694,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 9,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 54.48112500000025,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 72.5875419999993,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 115.4017500000009,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 9,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 31.040999999999258,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 9,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 4,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 53.478790999999546,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 15,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 78.05633299999863,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 20,
+          "tsx": 2
+        }
+      },
+      "milliseconds": 123.24358299999949,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "tiny",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 9,
+      "position": 11,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 2,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 2,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.28383399999984,
+      "stdout": "{\"result\":1}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 0,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.888999999999214,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 0,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 77.65770899999916,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 130.33629199999996,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 173.24545899999976,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 0,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 56.810083999998824,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 0,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 100.26608300000044,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 155.49695800000154,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 202.28291699999863,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 0,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.383458999998766,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 0,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 44.06245800000033,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 10,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 62.57170799999949,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 11,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 104.47020800000064,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 1,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 77.03166700000111,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 129.77487499999916,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 170.85154200000034,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 1,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 56.32250000000022,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 1,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 100.30783399999927,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 156.6662090000009,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 197.45749999999862,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 1,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.571874999999636,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 1,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 48.74958299999889,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 65.10624999999891,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 10,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 102.67658300000039,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 1,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.340541999999914,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 129.23833299999933,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 174.26112499999908,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 2,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 57.116125000000466,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 2,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 100.56962500000009,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 156.45695800000067,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 200.6357079999998,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 2,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 43.59700000000157,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 2,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 44.51208299999962,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 63.29437499999949,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 103.36579200000051,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 2,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.0974159999987,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 2,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 77.53608399999939,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 179.9771669999991,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 3,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 59.06883300000118,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 3,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 101.03354200000103,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 157.66741700000057,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 198.83245899999747,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 3,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 39.97345900000073,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 3,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 44.40629199999967,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 61.63762499999939,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 102.8449159999982,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 3,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.33795799999643,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 3,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 79.16775000000052,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 130.72254199999952,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 4,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 57.1884579999969,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 4,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 102.83937499999956,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 156.29312500000015,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 202.7694589999992,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 4,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 42.12195799999972,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 4,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 46.08562499999971,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 61.0456660000018,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 105.12533299999996,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 4,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 42.16337500000009,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 4,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 79.4073750000025,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 130.48099999999977,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 176.44700000000012,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 5,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 103.98358299999745,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 153.8988750000026,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 200.79433300000164,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 5,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.98345899999913,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 5,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 44.72137500000099,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 62.434832999999344,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 103.06266599999799,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 5,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.67949999999837,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 5,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 76.93891700000313,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 126.23425000000134,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 175.00108399999954,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 5,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 58.159624999996595,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 157.21412500000224,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 201.22729199999958,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 6,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.293666999998095,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 6,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 44.362082999999984,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 61.94704100000308,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 101.6001249999972,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 6,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.21479199999885,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 6,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 82.69462500000009,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 133.7049999999981,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 175.22216599999956,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 6,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 57.696083000002545,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 6,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 108.30983399999968,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 202.05062499999985,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 7,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 39.97479099999691,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 7,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 45.56424999999945,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 61.92987500000163,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 105.171875,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 7,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 42.25654199999917,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 7,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 76.97070900000108,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 126.14879099999962,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 181.6304170000003,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 7,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 59.128082999999606,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 7,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 99.96708399999989,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 153.48675000000003,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 8,
+      "position": 0,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 39.77595800000199,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 8,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 43.75008399999933,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 61.327000000001135,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 103.1371250000011,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 8,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.82012499999837,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 8,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 76.07408300000316,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 126.73745800000324,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 172.9609580000033,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 8,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 56.62529200000063,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 8,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 101.7857499999991,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 153.2198329999992,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 201.70262499999808,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 9,
+      "position": 0,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 202,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 45.449500000002445,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 114,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 60.00816599999962,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 119,
+          "tsx": 101
+        },
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 102.60041699999783,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 9,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 42.570583999997325,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 9,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 80.17695900000035,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 130.6620839999996,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 171.81633299999885,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 9,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 57.83354200000031,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 9,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 202,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 102.50604200000089,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 114,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 156.7727500000001,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 119,
+          "tsx": 101
+        }
+      },
+      "milliseconds": 201.14945799999987,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "many-small-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 9,
+      "position": 11,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 101,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 101,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.4398340000007,
+      "stdout": "{\"result\":20800}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 0,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.44391600000017,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 0,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 73.48787500000253,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 101.65399999999863,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 149.66795799999818,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 0,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.26195800000278,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 0,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 78.1070839999993,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 112.43183299999873,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 156.14208299999882,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 0,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.577500000003056,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 0,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.134791000000405,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 0,
+      "position": 10,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 49.05408399999942,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 0,
+      "position": 11,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 87.79829199999949,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 1,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 74.7632080000003,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 102.62562500000058,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 146.0634170000012,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 1,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 37.627042000000074,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 1,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 76.82529100000102,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 109.88533400000233,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 156.1295829999981,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 1,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.040499999999156,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 1,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.93566600000122,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 1,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 52.25745800000004,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 1,
+      "position": 10,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 96.09637500000099,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 1,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 38.03595899999709,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 109.69833300000028,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 152.77950000000055,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 2,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.91029199999684,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 2,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 80.98862500000178,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 113.22516600000017,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 160.48145899999872,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 2,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 37.23804200000086,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 2,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.11054099999819,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 2,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 49.8012920000001,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 2,
+      "position": 9,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 93.87516700000197,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 2,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 37.83416699999725,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 2,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 74.0034999999989,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 149.10395900000003,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 3,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.08574999999837,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 3,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 80.08291699999972,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 111.20866599999863,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 161.0702919999967,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 3,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.86424999999872,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 3,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 32.84304200000042,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 53.54233400000521,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 3,
+      "position": 8,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 96.62245899999834,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 3,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 36.64220799999748,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 3,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 74.8054159999956,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 3,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 102.03033300000243,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 4,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 39.55366700000013,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 4,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 78.40187499999593,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 111.12145900000178,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 158.78791700000147,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 4,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 34.226208999993105,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 4,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 34.33024999999907,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 50.59937499999796,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 7,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 92.89912500000355,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 4,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 36.371541000000434,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 4,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 71.9575829999958,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 4,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 105.13175000000047,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 4,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 147.7872919999936,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 5,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 77.294624999995,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 113.12833300000057,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 2,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 159.8225409999941,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 5,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 36.068624999999884,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 5,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.11145899999974,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 50.99662499999977,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 6,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 91.9101659999942,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 5,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 39.30870899999718,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 5,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 75.49666699999943,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 5,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 106.26837499999965,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 5,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 148.07791700000234,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 5,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.93675000000076,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 113.93295899999794,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 1,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 168.02283300000272,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 6,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 34.41858299999876,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 6,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.54966699999932,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 52.16599999999744,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 5,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 94.00529200000165,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 6,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 36.23079200000211,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 6,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 73.45820800000365,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 6,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 110.28000000000611,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 6,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 179.4519999999975,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 6,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 40.727083999998285,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 6,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 77.78091600000334,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 0,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 160.7860409999994,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 7,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.04212499999994,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 7,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 34.88879099999758,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 50.466709000000264,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 4,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 100.67345799999748,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 7,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 88.63954099999683,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 7,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 339.6982500000013,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 111.6342500000028,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 7,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 156.3741250000021,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 7,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 41.5457499999975,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 7,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 79.06112500000017,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 7,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 118.62683300000208,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 8,
+      "position": 0,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 35.201374999996915,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 8,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 37.23033399999986,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 54.17879199999879,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 3,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 98.90412500000093,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 8,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 38.14058299999306,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 8,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 75.0411660000027,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 105.080667000002,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 149.2572499999951,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 8,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 38.626250000001164,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 8,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 80.49425000000338,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 8,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 114.06300000000192,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 8,
+      "position": 11,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 160.00733300000138,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-native",
+      "sample": 9,
+      "position": 0,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 18,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 34.23637500000041,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 1,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 22,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 53.67175000000134,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 2,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 27,
+          "tsx": 9
+        },
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 90.60833399999683,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-js",
+      "sample": 9,
+      "position": 3,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 37.511834000004455,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "node-native",
+      "sample": 9,
+      "position": 4,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 75.11729200000264,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 5,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 104.74150000000373,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "disabled",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 6,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 0,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 148.94741599999543,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-js",
+      "sample": 9,
+      "position": 7,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 38.11658300000272,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "node-native",
+      "sample": 9,
+      "position": 8,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 18,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 78.1065829999934,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-import",
+      "sample": 9,
+      "position": 9,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 22,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 111.22908299999835,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "empty",
+      "case": "tsx-cli",
+      "sample": 9,
+      "position": 10,
+      "cacheFiles": {
+        "afterMeasured": {
+          "node": 27,
+          "tsx": 9
+        }
+      },
+      "milliseconds": 157.24795799999993,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "larger-modules",
+      "state": "populated",
+      "case": "node-js",
+      "sample": 9,
+      "position": 11,
+      "cacheFiles": {
+        "afterSeed": {
+          "node": 9,
+          "tsx": 0
+        },
+        "afterMeasured": {
+          "node": 9,
+          "tsx": 0
+        }
+      },
+      "milliseconds": 33.54525000000285,
+      "stdout": "{\"result\":4032000}\n",
+      "stderr": ""
+    }
+  ]
+}

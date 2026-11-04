@@ -1,0 +1,31 @@
+# Type-stripping process startup
+
+Compare equivalent synthetic ESM programs using JavaScript, Node's native erasable TypeScript support, the tsx import hook, and the tsx CLI. Use a Node version with native `.mts` execution and `NODE_COMPILE_CACHE` support. Recorded runs cover [Node 26.13.0](../../../../notes/tsx/native-stripping-measurements.md#process-results) and [Node 24.15.0](../../../../notes/tsx/native-gate-evaluation.md#node-24-startup-baseline). The benchmark has no additional dependencies. Output creation is exclusive: an existing output file causes an error and is never overwritten.
+
+```sh
+node scripts/benchmark/compiler-audit/strip-startup/run.mjs --dependency-directory /path/to/dependencies --output startup.json
+```
+
+`--dependency-directory` is a directory from which `createRequire` can resolve an installed `tsx`. Alternatively, add `--tsx-root /path/to/built/tsx` to select a built package root explicitly. The loader and CLI are resolved through that package's exports, not through PATH, npx, or a package-manager shim. Every command uses the current `process.execPath`. Read the selected package's README before interpreting results. Build it separately before running; the harness never installs or builds packages.
+
+Add `--smoke` for one sample of only the tiny fixture across all four commands and three cache states. Otherwise, `--samples 10` controls the number of observations per combination. Use `--samples 1` for a correctness check of all 36 combinations. The other fixtures import 100 small modules with four declarations each, or eight larger modules with 1,000 declarations each. These are synthetic star-shaped graphs: the entry imports every leaf, and leaves contain straight-line constant calculations. They do not represent dependency resolution, mixed module formats, or application workloads. Each JavaScript/TypeScript pair has identical value calculations, imports with the corresponding explicit extension, and deterministic JSON output. TypeScript adds only erasable type aliases and annotations. Every measured and seeding process must print exactly the independently calculated expected result and exit successfully.
+
+## Cache states
+
+Each observation gets a fresh isolated temporary directory. All three of `TMPDIR`, `TMP`, and `TEMP` point there. Node's persistent compile cache uses `NODE_COMPILE_CACHE=<isolated>/node`. This checkout's `src/utils/temporary-directory.ts` derives tsx's directory from `os.tmpdir()` plus `tsx-<user-id>`; `src/utils/transform/cache.ts` uses that directory unless `TSX_DISABLE_CACHE` is truthy. Setting the temporary environment also confines tsx CLI IPC files and legacy cache cleanup. Recheck these sources when benchmarking a different tsx implementation.
+
+- **disabled:** `NODE_DISABLE_COMPILE_CACHE=1` and `TSX_DISABLE_CACHE=1`. This disables persistent caches, not per-process memory caches or OS filesystem caches.
+- **empty:** both disable variables are absent. The measured process starts with fresh cache paths, and includes cache creation and writes through exit.
+- **populated:** one untimed process executes the exact same command, fixture paths, and environment first. A new measured process reuses those paths. This is a seeded-cache scenario, not a guarantee that every module is cacheable or every cache lookup hits.
+
+After each seed and measured process exits, the report records recursive regular-file counts separately under Node's cache root and tsx's transform cache directory. Enabled cases must have nonzero Node cache counts; enabled tsx cases must also have nonzero tsx transform cache counts. Node uses version-specific subdirectories, so the harness does not assume their names. Cache checks are outside measured intervals. These assertions prove that seeding produced cache files, not that the subsequent process used every file or achieved any particular hit rate.
+
+Ambient `NODE_OPTIONS`, `NODE_COMPILE_CACHE`, `NODE_DISABLE_COMPILE_CACHE`, `NODE_COMPILE_CACHE_PORTABLE`, `NODE_V8_COVERAGE`, `TSX_DISABLE_CACHE`, and `TSX_TSCONFIG_PATH` are removed before applying the selected cache state. Fixture directories have no tsconfig and live outside the repository. Each observation's own temporary resources are removed afterward, including on failure; no shared cache is cleared.
+
+## Measurement and limitations
+
+The JSON retains every raw duration, stdout, stderr, sample index and execution position, cache file counts, fixture dimensions, Node component versions, CPU model, platform, selected tsx and esbuild versions, and SHA256 hashes of the built loader and CLI entry artifacts. Hashes distinguish checkout builds whose package version is `0.0.0-semantic-release`; they are not hashes of every transitive chunk or dependency. Loader and CLI paths are package-relative, and the executable path is omitted. Known home, dependency, package, and temporary prefixes are replaced with placeholders in stderr. Review reports before sharing them; package versions or CPU metadata can still identify an environment.
+
+A sequential `spawnSync` runner measures immediately before launch until the process exits and output is collected. No shell is involved. The tsx CLI includes its own orchestration and child-process costs. Each child has a 30-second timeout and a 1 MiB output limit. The full set of 12 command/cache combinations rotates by one position per sample to reduce fixed-order bias. Fixtures run sequentially; this is not randomized or balanced for all thermal and time trends.
+
+Hyperfine was not available in the development environment. The custom runner keeps per-invocation cache preparation and exact stdout assertions outside the timer while retaining per-sample durations, without installing dependencies or introducing shell wrappers. Timing includes synchronous spawn, pipe collection, and parent scheduling overhead; it does not isolate CPU time or transformation time. There is no overhead subtraction. Setup, fixture generation, seed processes, and cleanup are excluded. OS page caches remain uncontrolled, even in the empty and disabled states. Run on an otherwise idle machine, repeat runs, and inspect raw distributions rather than treating a smoke run or a single median as a performance conclusion.

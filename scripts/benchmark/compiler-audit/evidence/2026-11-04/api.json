@@ -1,0 +1,3644 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "strip-api",
+  "mode": "timing",
+  "settings": {
+    "repetitions": 7,
+    "warmup": 30,
+    "batches": 5,
+    "batchSize": 100
+  },
+  "createdAt": "2026-11-04T04:47:53.747Z",
+  "node": "v26.13.0",
+  "versions": {
+    "node": "26.13.0",
+    "acorn": "8.19.0",
+    "ada": "4.0.0",
+    "amaro": "1.1.11",
+    "ares": "1.34.9",
+    "brotli": "1.2.0",
+    "cldr": "48.0",
+    "icu": "78.3",
+    "libffi": "3.8.0",
+    "lief": "1.0.0",
+    "llhttp": "9.4.3",
+    "merve": "1.2.2",
+    "modules": "147",
+    "napi": "10",
+    "nbytes": "0.1.4",
+    "ncrypto": "0.0.1",
+    "nghttp2": "1.70.0",
+    "nghttp3": "",
+    "ngtcp2": "",
+    "openssl": "3.5.9",
+    "simdjson": "5.0.3",
+    "simdutf": "7.7.0",
+    "sqlite": "3.54.0",
+    "tz": "2026e",
+    "undici": "8.12.2",
+    "unicode": "17.0",
+    "uv": "1.52.1",
+    "uvwasi": "0.0.23",
+    "v8": "14.6.202.34-node.40",
+    "zlib": "1.3.2.1-motley-456ae73",
+    "zstd": "1.5.7"
+  },
+  "platform": "darwin",
+  "architecture": "arm64",
+  "cpu": "Apple M2 Max",
+  "logicalCpus": 12,
+  "totalMemoryGiB": 64,
+  "results": [
+    {
+      "repetition": 0,
+      "processMilliseconds": 82.810416,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 21.488625,
+      "samples": [
+        0.046187080000000054,
+        0.028389999999999985,
+        0.030790000000000005,
+        0.030557090000000002,
+        0.03072749999999999
+      ],
+      "consumed": 155004
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 158.699208,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 22.08475,
+      "samples": [
+        0.20549374999999998,
+        0.16583790999999992,
+        0.15836541999999995,
+        0.15740167,
+        0.15635082999999994
+      ],
+      "consumed": 3500762
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 1354.9335,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 28.550541999999997,
+      "samples": [
+        2.4090391700000002,
+        2.49619,
+        2.38777916,
+        2.3742483300000004,
+        2.38301917
+      ],
+      "consumed": 54137453
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 200.56191599999988,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 85.310917,
+      "samples": [
+        0.1473487499999999,
+        0.1352387499999999,
+        0.13774833,
+        0.15109916999999995,
+        0.14571624999999983
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 501.661292,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 38.511750000000006,
+      "samples": [
+        0.8328804200000001,
+        0.80232292,
+        0.7876799999999997,
+        0.79716791,
+        0.7840754100000004
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 2157.939541,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 41.533666,
+      "samples": [
+        3.91982875,
+        3.863524580000001,
+        4.00537,
+        3.928700839999999,
+        3.8915658399999984
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 140.2522080000008,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 72.88291699999999,
+      "samples": [
+        0.045833750000000034,
+        0.059589579999999955,
+        0.04683166,
+        0.054253750000000024,
+        0.05543875
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 277.33899999999994,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.295834,
+      "samples": [
+        0.39188165999999997,
+        0.37673417000000015,
+        0.3867804099999998,
+        0.3737900000000002,
+        0.3832304200000001
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 824.8817090000002,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 38.421458,
+      "samples": [
+        1.4852925,
+        1.41694416,
+        1.3860725000000003,
+        1.3715762500000006,
+        1.3886037499999997
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 406.00424999999996,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 85.087459,
+      "samples": [
+        0.54703667,
+        0.5479416700000002,
+        0.5264779199999998,
+        0.5410399999999999,
+        0.53604875
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 689.5061249999999,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.735,
+      "samples": [
+        1.12098416,
+        1.0744562500000001,
+        1.08677416,
+        1.3468416699999994,
+        1.1744025
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 1943.576082999999,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 38.556583,
+      "samples": [
+        3.5239549999999995,
+        3.4134112499999993,
+        3.3997275,
+        3.4141791699999997,
+        3.4262350000000015
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 247.10150000000067,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 45.71341700000001,
+      "samples": [
+        0.28538416999999994,
+        0.31420125000000015,
+        0.31187792000000003,
+        0.29288250000000005,
+        0.31890208000000003
+      ],
+      "consumed": 139653
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 510.5890419999996,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.410041999999997,
+      "samples": [
+        0.85978667,
+        0.83413916,
+        0.8332570799999999,
+        0.8385679099999999,
+        0.8301091699999995
+      ],
+      "consumed": 3441942
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 929.0474589999994,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 26.026458,
+      "samples": [
+        1.6051329199999997,
+        1.6197779100000003,
+        1.60341208,
+        1.64756209,
+        1.6090720899999997
+      ],
+      "consumed": 278244
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 53.584875000000466,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 11.269292,
+      "samples": [
+        0.015294589999999992,
+        0.011931660000000016,
+        0.013238750000000011,
+        0.011215410000000006,
+        0.013824160000000063
+      ],
+      "consumed": 121219
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 85.9838749999999,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 3.903834,
+      "samples": [
+        0.08514833,
+        0.08856749999999998,
+        0.08478250000000002,
+        0.08273167000000001,
+        0.08088749999999997
+      ],
+      "consumed": 2419917
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 420.1595840000009,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 5.080542000000001,
+      "samples": [
+        0.71667542,
+        0.7090474999999999,
+        0.7084504100000001,
+        0.70742416,
+        0.7164562499999999
+      ],
+      "consumed": 179152
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 159.2671250000003,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 38.696916,
+      "samples": [
+        0.15753,
+        0.15298500000000004,
+        0.14914625,
+        0.15349332999999987,
+        0.14881332999999997
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 498.052334,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.813708000000005,
+      "samples": [
+        0.79648208,
+        0.8044,
+        0.8017358400000001,
+        0.7828395799999999,
+        0.8019800000000004
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 2151.7845829999987,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 41.309292,
+      "samples": [
+        4.01035958,
+        3.8674929199999997,
+        3.8822362499999987,
+        3.8915808300000005,
+        3.884050830000001
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 102.10033399999884,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 34.374708,
+      "samples": [
+        0.05996125000000006,
+        0.05629833000000005,
+        0.05336291000000003,
+        0.05557083999999989,
+        0.053549579999999965
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 274.56458399999974,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 35.576458,
+      "samples": [
+        0.39370333,
+        0.38172625,
+        0.37750124999999995,
+        0.36742458,
+        0.3790033299999999
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 834.5264580000003,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 35.816582999999994,
+      "samples": [
+        1.4337158399999999,
+        1.4275987500000002,
+        1.46053791,
+        1.4293754200000002,
+        1.4111808400000008
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 352.61199999999917,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 33.429666,
+      "samples": [
+        0.56134,
+        0.52198458,
+        0.5186358400000001,
+        0.5106629099999997,
+        0.5266670800000003
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 636.838749999999,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 33.59925,
+      "samples": [
+        1.0756945800000002,
+        1.1052450000000003,
+        1.0579287499999999,
+        1.0443458299999997,
+        1.0392712500000005
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 1839.599166,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.544042000000005,
+      "samples": [
+        3.21965584,
+        3.2913554100000004,
+        3.257446249999999,
+        3.416379589999999,
+        3.2529575
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 229.41366600000038,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 24.467458999999998,
+      "samples": [
+        0.31692333,
+        0.30575708000000007,
+        0.309015,
+        0.31594042,
+        0.31325584000000023
+      ],
+      "consumed": 139653
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 507.31725000000006,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.384083,
+      "samples": [
+        0.83397542,
+        0.8250341600000002,
+        0.8288975,
+        0.8406887500000004,
+        0.85922166
+      ],
+      "consumed": 3441942
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 928.2451250000013,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.775125,
+      "samples": [
+        1.6167449999999999,
+        1.6144008399999996,
+        1.6162550000000004,
+        1.6623954200000002,
+        1.6055220800000007
+      ],
+      "consumed": 278244
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 48.07854100000259,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 3.776374999999998,
+      "samples": [
+        0.015771249999999987,
+        0.011619579999999985,
+        0.01153500000000001,
+        0.011479579999999991,
+        0.01405624999999997
+      ],
+      "consumed": 121219
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 84.30308299999888,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 3.679084000000003,
+      "samples": [
+        0.08322416999999999,
+        0.08180833,
+        0.08223042,
+        0.08074708999999998,
+        0.08392541999999999
+      ],
+      "consumed": 2419917
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 417.65583400000105,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 4.811,
+      "samples": [
+        0.7049449999999999,
+        0.7131324999999998,
+        0.7103070799999998,
+        0.7035025000000001,
+        0.7146054200000003
+      ],
+      "consumed": 179152
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 79.38095799999792,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 21.132709,
+      "samples": [
+        0.04265000000000001,
+        0.02620666,
+        0.025752920000000047,
+        0.026715839999999956,
+        0.028405419999999994
+      ],
+      "consumed": 155004
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 158.26175000000148,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 21.975042000000002,
+      "samples": [
+        0.20756291999999996,
+        0.16261042000000003,
+        0.16105874999999997,
+        0.15682666999999995,
+        0.15934249999999991
+      ],
+      "consumed": 3500762
+    },
+    {
+      "repetition": 1,
+      "processMilliseconds": 1338.5830830000014,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 29.629,
+      "samples": [
+        2.38087709,
+        2.36182417,
+        2.35705834,
+        2.34152333,
+        2.3474204199999984
+      ],
+      "consumed": 54137453
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 100.3383329999997,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 34.099417,
+      "samples": [
+        0.05651541999999999,
+        0.05391791000000005,
+        0.051189169999999964,
+        0.05035208999999995,
+        0.04966832999999994
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 275.85620800000106,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.183042,
+      "samples": [
+        0.38777917,
+        0.3872804099999999,
+        0.38098957999999983,
+        0.3723066700000001,
+        0.38233542000000026
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 819.3865420000002,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.692666,
+      "samples": [
+        1.4297458399999998,
+        1.4191645899999998,
+        1.3816824999999995,
+        1.3783933300000002,
+        1.3905962499999998
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 348.7366669999974,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 33.218582999999995,
+      "samples": [
+        0.52395166,
+        0.5295958399999999,
+        0.53453917,
+        0.5194270799999998,
+        0.5194524999999999
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 623.132916999999,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 33.73375,
+      "samples": [
+        1.04160709,
+        1.0451354099999997,
+        1.02034333,
+        1.0334566700000005,
+        1.0367904200000004
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 1802.0470829999977,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.550958,
+      "samples": [
+        3.2088874999999994,
+        3.20263084,
+        3.225896250000001,
+        3.23362167,
+        3.220331249999999
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 228.5136249999996,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 24.506625,
+      "samples": [
+        0.31854584,
+        0.3036341599999999,
+        0.3076233400000001,
+        0.3073816699999998,
+        0.3258379099999999
+      ],
+      "consumed": 139653
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 512.2867909999986,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 24.488042,
+      "samples": [
+        0.8561558400000001,
+        0.8420029099999999,
+        0.8489683400000001,
+        0.8461004200000002,
+        0.8443441600000006
+      ],
+      "consumed": 3441942
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 926.2692080000015,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.633333,
+      "samples": [
+        1.6338666599999998,
+        1.6034554099999996,
+        1.6080833299999995,
+        1.5873270800000001,
+        1.6302529199999993
+      ],
+      "consumed": 278244
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 45.660750000002736,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 3.9050839999999987,
+      "samples": [
+        0.014289999999999985,
+        0.011887079999999984,
+        0.012417080000000026,
+        0.012040419999999975,
+        0.013791249999999984
+      ],
+      "consumed": 121219
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 83.40920899999765,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 3.833124999999999,
+      "samples": [
+        0.08210708000000004,
+        0.08469208000000002,
+        0.08245207999999998,
+        0.08161625,
+        0.08101750000000002
+      ],
+      "consumed": 2419917
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 412.3356249999997,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 4.599667,
+      "samples": [
+        0.6917516699999999,
+        0.6933845799999999,
+        0.7088599999999999,
+        0.6978387500000003,
+        0.7045045799999997
+      ],
+      "consumed": 179152
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 76.34654200000296,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 21.139624999999995,
+      "samples": [
+        0.04299291999999994,
+        0.030811660000000032,
+        0.02835250000000002,
+        0.02785499999999999,
+        0.03236959000000006
+      ],
+      "consumed": 155004
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 155.17341699999815,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 22.478583000000004,
+      "samples": [
+        0.19987083000000005,
+        0.16744083000000004,
+        0.15803208999999996,
+        0.15718915999999994,
+        0.15512833
+      ],
+      "consumed": 3500762
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 1338.0901250000024,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 29.355833,
+      "samples": [
+        2.40584542,
+        2.42912417,
+        2.345978749999999,
+        2.3383033399999986,
+        2.338334160000002
+      ],
+      "consumed": 54137453
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 156.39524999999776,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 37.919542,
+      "samples": [
+        0.15673625000000002,
+        0.14791250000000006,
+        0.14746624999999994,
+        0.15153125000000003,
+        0.14888458999999984
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 501.6435410000013,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 37.630624999999995,
+      "samples": [
+        0.7943254199999998,
+        0.7832275000000002,
+        0.7917762500000003,
+        0.8344374999999996,
+        0.8109112499999998
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 2,
+      "processMilliseconds": 2150.178082999999,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 41.851041,
+      "samples": [
+        3.9373754199999995,
+        3.8896349999999997,
+        3.80089375,
+        3.928773330000001,
+        3.924368330000002
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 353.96250000000146,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 34.67775,
+      "samples": [
+        0.53729583,
+        0.5154491600000002,
+        0.5449991699999999,
+        0.5430375000000001,
+        0.5224058300000002
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 639.0709999999999,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 34.637958000000005,
+      "samples": [
+        1.0619329199999998,
+        1.11073291,
+        1.0458512500000001,
+        1.0434050000000001,
+        1.055127080000001
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 1798.4417079999985,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.875958,
+      "samples": [
+        3.2293395899999995,
+        3.2108408300000004,
+        3.33267708,
+        3.164565419999999,
+        3.1377970800000003
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 224.46458399999392,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.044207999999998,
+      "samples": [
+        0.31060999999999994,
+        0.29901250000000007,
+        0.2985887500000001,
+        0.2965379200000001,
+        0.3125387499999999
+      ],
+      "consumed": 139653
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 520.2841659999976,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 23.879375,
+      "samples": [
+        0.97054375,
+        0.8294708300000002,
+        0.8359408400000004,
+        0.8388366700000001,
+        0.8498366700000003
+      ],
+      "consumed": 3441942
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 990.0530409999992,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 24.873583,
+      "samples": [
+        1.6376291599999997,
+        1.81669083,
+        1.83097375,
+        1.7540812500000005,
+        1.6902999999999997
+      ],
+      "consumed": 278244
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 46.98033299999952,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 3.7372499999999995,
+      "samples": [
+        0.015072909999999986,
+        0.012101660000000009,
+        0.01215291999999998,
+        0.013331669999999995,
+        0.013619579999999978
+      ],
+      "consumed": 121219
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 85.98279100000218,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 4.3274170000000005,
+      "samples": [
+        0.08511583000000002,
+        0.08444000000000003,
+        0.08085084000000002,
+        0.08172665999999999,
+        0.08063707999999999
+      ],
+      "consumed": 2419917
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 447.1422920000041,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 4.903750000000002,
+      "samples": [
+        0.8484612500000001,
+        0.7359066599999999,
+        0.7147766700000002,
+        0.7264325000000003,
+        0.7130545799999999
+      ],
+      "consumed": 179152
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 79.87708399999974,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 21.898667,
+      "samples": [
+        0.04144207999999999,
+        0.033627079999999976,
+        0.029481249999999973,
+        0.02759416999999999,
+        0.03308166999999997
+      ],
+      "consumed": 155004
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 161.67208400000527,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 24.108791,
+      "samples": [
+        0.20818458000000006,
+        0.16833375000000003,
+        0.16163291000000002,
+        0.1588187500000001,
+        0.16143124999999997
+      ],
+      "consumed": 3500762
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 1344.3123750000013,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 31.589709,
+      "samples": [
+        2.4060587499999997,
+        2.3646541599999993,
+        2.35492208,
+        2.3894112499999993,
+        2.404110840000001
+      ],
+      "consumed": 54137453
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 156.7070409999942,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 38.476583,
+      "samples": [
+        0.15986666,
+        0.14766292000000006,
+        0.1542408300000001,
+        0.14121167,
+        0.14171082999999995
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 505.0008749999979,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 37.821792,
+      "samples": [
+        0.8252316599999999,
+        0.8287362500000001,
+        0.8008349999999999,
+        0.7890883300000001,
+        0.79
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 2166.6637090000004,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 42.587125,
+      "samples": [
+        3.93011166,
+        3.92840834,
+        3.938582919999999,
+        3.9823558400000003,
+        3.917547499999998
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 103.82912500000384,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.458667000000005,
+      "samples": [
+        0.05617332999999995,
+        0.05676375000000007,
+        0.05641666999999998,
+        0.05367999999999995,
+        0.05588750000000005
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 279.03912500000297,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 35.870000000000005,
+      "samples": [
+        0.39765917,
+        0.37299291999999995,
+        0.39323542000000006,
+        0.3888108399999999,
+        0.37896582999999995
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 3,
+      "processMilliseconds": 1362.4117079999996,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 97.54525,
+      "samples": [
+        2.1008074999999997,
+        1.5946862499999996,
+        1.70207584,
+        1.597599170000001,
+        1.60856041
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 276.6392500000002,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 26.656041999999996,
+      "samples": [
+        0.41316083,
+        0.39305959,
+        0.38204083,
+        0.37284375000000014,
+        0.38416540999999993
+      ],
+      "consumed": 139653
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 550.028833999997,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 27.874209,
+      "samples": [
+        0.9260845800000002,
+        0.90309959,
+        0.8742974999999995,
+        0.8688545800000003,
+        0.93082042
+      ],
+      "consumed": 3441942
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 969.2100000000064,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 27.291959,
+      "samples": [
+        1.7347758400000004,
+        1.6694725,
+        1.6839841700000004,
+        1.6882279100000006,
+        1.6653366700000003
+      ],
+      "consumed": 278244
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 48.00458400000207,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 4.179165999999999,
+      "samples": [
+        0.014692079999999982,
+        0.011518750000000005,
+        0.012013749999999988,
+        0.012222080000000019,
+        0.013737090000000016
+      ],
+      "consumed": 121219
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 83.20637500000157,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 4.049457999999998,
+      "samples": [
+        0.08127374999999998,
+        0.08254916999999999,
+        0.08120624999999997,
+        0.08245291000000002,
+        0.08020000000000004
+      ],
+      "consumed": 2419917
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 428.9284170000028,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 5.016417000000001,
+      "samples": [
+        0.70918541,
+        0.7049325000000001,
+        0.7065183300000004,
+        0.7108699999999999,
+        0.7203095899999999
+      ],
+      "consumed": 179152
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 76.72099999999773,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 21.510375,
+      "samples": [
+        0.04249667000000002,
+        0.027172920000000003,
+        0.026782080000000052,
+        0.02678291999999999,
+        0.03141708999999999
+      ],
+      "consumed": 155004
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 157.38529199999903,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 22.162375,
+      "samples": [
+        0.19649583,
+        0.16381541999999996,
+        0.16247708000000002,
+        0.16144207999999993,
+        0.15907832999999982
+      ],
+      "consumed": 3500762
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 1342.0217090000006,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 29.435042,
+      "samples": [
+        2.4312016599999997,
+        2.3840749999999997,
+        2.3698,
+        2.3704795799999987,
+        2.371004579999999
+      ],
+      "consumed": 54137453
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 158.31962499999645,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 38.308583,
+      "samples": [
+        0.15060291000000006,
+        0.14645957999999992,
+        0.15161665999999996,
+        0.15712917000000004,
+        0.1553554199999999
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 500.7398749999993,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 39.407875000000004,
+      "samples": [
+        0.79006375,
+        0.7884625,
+        0.7911383400000003,
+        0.8078258399999999,
+        0.8113529199999999
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 2332.9312500000015,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 43.446792,
+      "samples": [
+        4.2342445799999995,
+        4.19999125,
+        4.0278675,
+        4.15372875,
+        4.56315
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 107.38375000000087,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 37.772625,
+      "samples": [
+        0.06359957999999992,
+        0.05563666999999995,
+        0.05766750000000002,
+        0.056015000000000016,
+        0.0561783299999999
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 283.94974999999977,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.899667,
+      "samples": [
+        0.40248209,
+        0.3860974999999999,
+        0.38662082999999997,
+        0.39295792000000007,
+        0.39704375000000025
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 900.6445829999939,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 38.717709,
+      "samples": [
+        1.5419520799999997,
+        1.54659042,
+        1.4871158300000002,
+        1.6250799999999992,
+        1.4779233299999999
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 374.68587500000285,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 35.097042,
+      "samples": [
+        0.54655708,
+        0.5749554100000002,
+        0.5785291699999999,
+        0.55747333,
+        0.57933042
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 651.716124999999,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 34.10225,
+      "samples": [
+        1.09069875,
+        1.04412333,
+        1.0645254199999998,
+        1.12393959,
+        1.07731667
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 4,
+      "processMilliseconds": 1951.8085839999985,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 37.047958,
+      "samples": [
+        3.4023637499999997,
+        3.8569616699999996,
+        3.54209333,
+        3.3361266599999997,
+        3.3414041700000006
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 50.240708000004815,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 3.8186670000000014,
+      "samples": [
+        0.01456707999999999,
+        0.011793750000000002,
+        0.011867909999999995,
+        0.011430000000000006,
+        0.012710410000000004
+      ],
+      "consumed": 121219
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 85.28283299999748,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 4.176375,
+      "samples": [
+        0.08238625,
+        0.08404624999999996,
+        0.08191833000000003,
+        0.08087333000000001,
+        0.08219625000000008
+      ],
+      "consumed": 2419917
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 417.74383300000045,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 4.861875000000001,
+      "samples": [
+        0.70557333,
+        0.7072941699999998,
+        0.70356292,
+        0.6988025000000004,
+        0.7014612499999998
+      ],
+      "consumed": 179152
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 74.0813330000019,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 20.775458999999998,
+      "samples": [
+        0.04163042000000004,
+        0.028932079999999943,
+        0.029220410000000002,
+        0.027822090000000018,
+        0.03147540999999997
+      ],
+      "consumed": 155004
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 159.3242920000048,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 22.511874999999996,
+      "samples": [
+        0.2043779099999999,
+        0.16518333,
+        0.16246832999999994,
+        0.15822040999999998,
+        0.15903625000000005
+      ],
+      "consumed": 3500762
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 1356.9625830000004,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 29.738042000000004,
+      "samples": [
+        2.44289125,
+        2.4121270800000003,
+        2.4009466699999997,
+        2.4024670800000014,
+        2.3923354199999993
+      ],
+      "consumed": 54137453
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 173.3995419999992,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 39.407417,
+      "samples": [
+        0.15488582999999992,
+        0.15091916999999996,
+        0.23913415999999998,
+        0.1897658299999999,
+        0.16005708
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 505.5341250000056,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 39.878958999999995,
+      "samples": [
+        0.8139816700000001,
+        0.79380584,
+        0.79378916,
+        0.7949866699999996,
+        0.8017283299999997
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 2172.5996670000022,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 41.023375,
+      "samples": [
+        4.08643333,
+        3.9144679199999994,
+        3.9178483299999995,
+        3.8970441700000014,
+        3.8627695900000005
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 105.40429200000654,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 35.88675,
+      "samples": [
+        0.052043330000000054,
+        0.05543166999999997,
+        0.05608541000000002,
+        0.05088417000000007,
+        0.05256208000000001
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 281.9682499999981,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.350417,
+      "samples": [
+        0.37744416999999997,
+        0.39622374999999993,
+        0.3892987500000001,
+        0.39489125,
+        0.38942666000000004
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 831.7549169999984,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 37.173125,
+      "samples": [
+        1.39652208,
+        1.3956824999999997,
+        1.3893516600000004,
+        1.4774199999999995,
+        1.44685209
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 358.1934170000022,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 34.295125,
+      "samples": [
+        0.53330208,
+        0.5600466599999998,
+        0.52927334,
+        0.5312020900000002,
+        0.5367654199999998
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 638.2505410000012,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 34.881375,
+      "samples": [
+        1.1027300000000002,
+        1.0808012500000004,
+        1.0333579199999996,
+        1.0419970800000005,
+        1.0447412500000006
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 1838.0190000000002,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.5595,
+      "samples": [
+        3.2186237500000003,
+        3.28282417,
+        3.2585191699999982,
+        3.314504999999999,
+        3.2579945899999982
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 232.9520410000041,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.603209000000003,
+      "samples": [
+        0.31315334000000006,
+        0.31146791000000007,
+        0.30722207999999995,
+        0.29869749999999984,
+        0.32015040999999994
+      ],
+      "consumed": 139653
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 507.72054200000275,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 24.603292,
+      "samples": [
+        0.84973125,
+        0.83926209,
+        0.8333691600000003,
+        0.8214629200000002,
+        0.8188395800000001
+      ],
+      "consumed": 3441942
+    },
+    {
+      "repetition": 5,
+      "processMilliseconds": 928.6421249999985,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.454792,
+      "samples": [
+        1.6375754099999997,
+        1.6187066700000003,
+        1.6144004099999996,
+        1.6519779200000004,
+        1.6042433299999994
+      ],
+      "consumed": 278244
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 76.98150000000169,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 20.913750000000004,
+      "samples": [
+        0.0397925,
+        0.027394999999999996,
+        0.03128415999999994,
+        0.03412958999999994,
+        0.03222166999999999
+      ],
+      "consumed": 155004
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 157.17062499999884,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 21.861709,
+      "samples": [
+        0.20135416000000006,
+        0.16318667000000006,
+        0.16172375000000003,
+        0.1582291699999999,
+        0.16181916000000002
+      ],
+      "consumed": 3500762
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 1338.8795419999951,
+      "name": "node-strip",
+      "version": "v26.13.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "mode": "strip"
+      },
+      "adapter": {
+        "sourceMaps": false,
+        "preservePositions": true,
+        "keepNames": "unchanged"
+      },
+      "firstMilliseconds": 28.553499999999996,
+      "samples": [
+        2.416395,
+        2.3857775000000006,
+        2.3698266599999998,
+        2.3533233400000007,
+        2.359663330000001
+      ],
+      "consumed": 54137453
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 155.82191599998623,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.91475,
+      "samples": [
+        0.15812082999999993,
+        0.1573670899999999,
+        0.14783500000000005,
+        0.14732833,
+        0.16037541000000005
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 528.4739999999874,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 50.74700000000001,
+      "samples": [
+        0.8520733300000001,
+        0.8233745899999997,
+        0.8323399999999999,
+        0.7951762500000001,
+        0.8020900000000001
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 2192.1179580000025,
+      "name": "typescript",
+      "version": "7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 42.52716699999999,
+      "samples": [
+        3.9336933399999996,
+        3.9453487500000004,
+        3.99765125,
+        4.091808329999999,
+        3.9109737500000006
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 106.51829199999338,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.621292,
+      "samples": [
+        0.052055000000000004,
+        0.05154666999999996,
+        0.05760541000000004,
+        0.053930000000000006,
+        0.07393457999999996
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 278.484666999997,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 36.352667,
+      "samples": [
+        0.39070208000000006,
+        0.38422167,
+        0.38234791,
+        0.37486084000000003,
+        0.37647583999999995
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 844.1126660000009,
+      "name": "tsrs",
+      "version": "0.20.1-ts7.1.0-beta",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 37.343208000000004,
+      "samples": [
+        1.51352417,
+        1.4391854099999997,
+        1.4175004200000005,
+        1.4221608300000002,
+        1.4301929200000005
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 356.29725000000326,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 34.17125,
+      "samples": [
+        0.53821792,
+        0.53193292,
+        0.5438737499999999,
+        0.52607875,
+        0.5238354099999998
+      ],
+      "consumed": 152037
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 643.2362500000017,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 35.024,
+      "samples": [
+        1.0823904199999999,
+        1.06782334,
+        1.0566466599999995,
+        1.0710470799999996,
+        1.0704508299999997
+      ],
+      "consumed": 2352680
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 1854.4777500000055,
+      "name": "tsc-rs",
+      "version": "0.8.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": true,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 37.43475,
+      "samples": [
+        3.26406833,
+        3.3903558300000003,
+        3.26278875,
+        3.3029679199999986,
+        3.35318708
+      ],
+      "consumed": 193162
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 235.77383299999929,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.543582999999998,
+      "samples": [
+        0.31318667,
+        0.31459999999999994,
+        0.3250570900000001,
+        0.3121487500000001,
+        0.31732292
+      ],
+      "consumed": 139653
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 512.7186670000083,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 25.607875,
+      "samples": [
+        0.8545129199999999,
+        0.8335079100000001,
+        0.8452954200000002,
+        0.8356858399999999,
+        0.8409004099999998
+      ],
+      "consumed": 3441942
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 931.2419590000063,
+      "name": "esbuild",
+      "version": "0.28.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": true
+      },
+      "firstMilliseconds": 26.092583,
+      "samples": [
+        1.64018917,
+        1.6425349999999996,
+        1.6130395799999997,
+        1.64344375,
+        1.5971120799999994
+      ],
+      "consumed": 278244
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 52.71975000000384,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "small-expressions",
+      "bytes": 247,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 10.486417,
+      "samples": [
+        0.017038750000000002,
+        0.011379579999999976,
+        0.011573749999999983,
+        0.011454999999999984,
+        0.014437920000000019
+      ],
+      "consumed": 121219
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 85.03229100001045,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "medium-functions",
+      "bytes": 6548,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 3.9110000000000014,
+      "samples": [
+        0.08064334000000002,
+        0.08275209000000004,
+        0.07892916,
+        0.08103416000000002,
+        0.08470958000000003
+      ],
+      "consumed": 2419917
+    },
+    {
+      "repetition": 6,
+      "processMilliseconds": 416.1568330000009,
+      "name": "oxc-transform",
+      "version": "0.157.0",
+      "corpus": "large-type-heavy",
+      "bytes": 101909,
+      "correctness": "passed",
+      "options": {
+        "module": "esnext",
+        "target": "es2022",
+        "useDefineForClassFields": true,
+        "verbatimModuleSyntax": true
+      },
+      "adapter": {
+        "sourceMaps": true,
+        "inlineSources": false,
+        "keepNames": "not explicitly enabled"
+      },
+      "firstMilliseconds": 5.082625,
+      "samples": [
+        0.70052459,
+        0.7054479200000001,
+        0.70691,
+        0.7012774999999999,
+        0.7028845899999999
+      ],
+      "consumed": 179152
+    }
+  ]
+}
