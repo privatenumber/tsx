@@ -11,6 +11,10 @@ Cross-tool synthesis, tsx decisions, compatibility boundaries, and implementatio
 | [performance.md](./performance.md) | Hot paths, per-call work rules, and how regressions are checked without CI timing thresholds |
 | [transform-backend.md](./transform-backend.md) | Per-file transform semantics and backend re-verification contract |
 | [typescript-tooling.md](./typescript-tooling.md) | Native compiler landscape, comparison boundaries, and integration assessment |
+| [swc-acceptance-criteria.md](./swc-acceptance-criteria.md) | Preregistered distribution, compatibility, map, helper, timing, and memory gates |
+| [platform-policy.md](./platform-policy.md) | Native-required and fallback-capable platform tiers, evidence standards, and size rule |
+| [platform-policy-evidence.md](./platform-policy-evidence.md) | npm platform-package counts, issue/discussion searches, and actual CI coverage |
+| [node-support-policy.md](./node-support-policy.md) | Next-major Node 22 minimum chosen independently of compiler selection |
 | [compiler-measurements.md](./compiler-measurements.md) | Reproducible transform timing, memory, runtime semantics, and tsconfig probes |
 | [native-stripping-measurements.md](./native-stripping-measurements.md) | Native stripping API versus full-process startup, cache boundaries, and comparison limits |
 | [native-gate-evaluation.md](./native-gate-evaluation.md) | Native-strip eligibility counterexamples and cross-version measurement evidence |

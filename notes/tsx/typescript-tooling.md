@@ -1,6 +1,6 @@
 # TypeScript tooling landscape
 
-As of 2026-11-04, keep esbuild as tsx's backend. SWC is the missing compatibility/performance control; Oxc leads measured API performance but remains blocked under the current contract. Deprioritize tsrs until its supported API and startup behavior meet the requirements below. No runtime behavior changes follow from this research.
+As of 2026-11-04, keep esbuild as tsx's backend. SWC failed the proposed v1 distribution rule; that rule also rejects esbuild's existing WASM targets. Revised checks use the [tiered platform policy](./platform-policy.md) and [independent next-major Node floor](./node-support-policy.md). SWC semantics and performance remain unmeasured. Oxc leads measured API performance but remains blocked under the current contract. Deprioritize tsrs until its supported API and startup behavior meet the requirements below. No runtime behavior changes follow from this research.
 
 tsx needs source-to-JavaScript transformation inside Node's loading paths, including synchronous CommonJS loading, loader-selected output format, runtime semantics, source maps, and resource cleanup. Whole-project checking and compiling an application into a standalone binary solve different problems ([backend contract](./transform-backend.md)).
 
@@ -8,7 +8,7 @@ tsx needs source-to-JavaScript transformation inside Node's loading paths, inclu
 
 | Tool and inspected baseline | Relevant boundary | Assessment for tsx |
 | --- | --- | --- |
-| [SWC](https://swc.rs/docs/usage/core), not yet audited | Candidate per-file transformer | Distribution, runtime semantics, and performance remain unverified; evaluate under the existing tsx contract before ranking |
+| [SWC criteria](./swc-acceptance-criteria.md), distribution pin 1.16.21 | Candidate per-file transformer | V1 distribution failure preserved; revision 3 requires incumbent/Oxc paper checks first; semantics and performance unmeasured |
 | [TypeScript 7.1 beta](../typescript/v7.1.md) | Native server with sync/async transpilation API | Runtime/configuration probes pass within scope; filename-driven format, dynamic import, and CJS `import.meta` need adaptation |
 | [Oxc transform 0.157.0](../oxc-transform/release-status.md) | Native per-file transformer | General CJS output and self-contained helper gates remain unmet; newer WASI builds do not resolve these |
 | [tsrs 0.20.1](../tsrs/native-compiler.md) | TypeScript-beta-style native server; separate WASM host | Deprioritized: observed module-output incompatibilities and higher first-call cost remain unresolved |
@@ -37,6 +37,8 @@ The [runtime and loader matrix](./compiler-measurements.md#runtime-configuration
 ## Recommendation and evidence limits
 
 ### Candidate selection decision, 2026-11-04
+
+The [SWC acceptance criteria](./swc-acceptance-criteria.md) define ordered gates, source-map checks, memory limits, and numerical performance budgets. Revision 3 separates exact Tier 1 ABI/CI checks from published Tier 2 artifacts, representative fallback tests, and documented runtime prerequisites. The Node 22 floor is a separate next-major decision; it does not alter today's runtime support. Passing the standalone audit means promising for integration, not ready to replace esbuild. The option names below came from review discussion, not a release-verified SWC API.
 
 Evaluate compiler replacements against today's module behavior. Changing per-file ESM-to-CJS conversion is a separate major-version product decision, not a prerequisite for measuring SWC and not a compatibility concession justified by Oxc's speed. Node's `require(esm)` does not preserve tsx's hybrid import/require behavior, CommonJS globals, or export interop. Oxc's observed mutable-namespace issue remains independent of that decision.
 
@@ -69,6 +71,6 @@ Any backend change must satisfy the [existing semantic gates](./transform-backen
 
 This assessment combines release-pinned source and upstream benchmark/conformance reports with the local probes. It does not rerun the complete upstream suites, install across platforms, or integrate an alternate backend into tsx. The detailed August TypeScript audit and older Oxc suites remain version-scoped. Revisit when the identified module/helper capabilities, API ownership, memory reclamation, or supported runtime constraints change.
 
-An adapter may need a synthetic filename to override `.mts`/`.cts` format selection. That is an untested approach, not a minor adjustment: maps, diagnostics, module identity, and dynamic-import lowering require independent validation. Renaming alone does not preserve dynamic imports in CJS. No equivalent-functionality adapter timing or acceptable startup regression budget has been established. Measure complete short-lived CLI invocations against esbuild before choosing that budget; the first-call numbers exclude Node launch. Async transport behavior and memory are also unmeasured.
+An adapter may need a synthetic filename to override `.mts`/`.cts` format selection. That is an untested approach, not a minor adjustment: maps, diagnostics, module identity, and dynamic-import lowering require independent validation. Renaming alone does not preserve dynamic imports in CJS. No equivalent-functionality adapter timing has been established. The proposed acceptance criteria fix startup budgets before new measurements; complete short-lived CLI invocations must still be measured because API first-call numbers exclude Node launch. Async transport behavior and memory are also unmeasured.
 
 Recheck the affected evidence when TypeScript 7.1 stabilizes or changes its API, tsrs changes module-format controls or transpilation ownership, Oxc adds CJS/self-contained helpers, or tsc-rs changes request-memory reclamation. A version milestone alone does not establish that a blocker is fixed. The harness is a manually invoked research tool, not a CI performance gate.
