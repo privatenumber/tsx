@@ -1,0 +1,1081 @@
+{
+  "node": "v26.13.0",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "results": [
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "format",
+      "expected": 1,
+      "code": "const value = 1;\nglobalThis.audit = value;\nexport {\n  value\n};\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\"],\n  \"sourcesContent\": [\"export const value: number = 1; globalThis.audit = value;\"],\n  \"mappings\": \"AAAO,MAAM,QAAgB;AAAG,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "globalThis.done = import(\"data:text/javascript,export default 7\").then((m) => {\n  globalThis.audit = m.default;\n});\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\"],\n  \"sourcesContent\": [\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\n  \"mappings\": \"AAAA,WAAW,OAAO,OAAO,uCAAuC,EAAE,KAAK,OAAK;AAAE,aAAW,QAAQ,EAAE;AAAS,CAAC;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.ts",
+        "url": "file:///audit/entry.ts?audit=1"
+      },
+      "code": "globalThis.audit = import.meta;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\"],\n  \"sourcesContent\": [\"globalThis.audit = import.meta;\"],\n  \"mappings\": \"AAAA,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.ts",
+        "url": "file:///audit/entry.ts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1",
+        "/audit/entry.ts",
+        "/audit"
+      ],
+      "code": "const key = \"url\";\nglobalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\"],\n  \"sourcesContent\": [\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\n  \"mappings\": \"AAAA,MAAM,MAAM;AAAO,WAAW,QAAQ,CAAC,YAAY,KAAK,YAAY,GAAG,GAAG,YAAY,UAAU,YAAY,OAAO;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1",
+        "/audit/entry.ts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "globalThis.audit = import.meta === import.meta;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\"],\n  \"sourcesContent\": [\"globalThis.audit = import.meta === import.meta;\"],\n  \"mappings\": \"AAAA,WAAW,QAAQ,gBAAgB;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "const meta = import.meta;\nmeta.audit = 3;\nglobalThis.audit = import.meta.audit;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\"],\n  \"sourcesContent\": [\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\n  \"mappings\": \"AAAA,MAAM,OAAO;AAAa,KAAK,QAAQ;AAAG,WAAW,QAAQ,YAAY;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "format",
+      "expected": 1,
+      "code": "const value = 1;\nglobalThis.audit = value;\nexport {\n  value\n};\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.mts\"],\n  \"sourcesContent\": [\"export const value: number = 1; globalThis.audit = value;\"],\n  \"mappings\": \"AAAO,MAAM,QAAgB;AAAG,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "globalThis.done = import(\"data:text/javascript,export default 7\").then((m) => {\n  globalThis.audit = m.default;\n});\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.mts\"],\n  \"sourcesContent\": [\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\n  \"mappings\": \"AAAA,WAAW,OAAO,OAAO,uCAAuC,EAAE,KAAK,OAAK;AAAE,aAAW,QAAQ,EAAE;AAAS,CAAC;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.mts",
+        "url": "file:///audit/entry.mts?audit=1"
+      },
+      "code": "globalThis.audit = import.meta;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.mts\"],\n  \"sourcesContent\": [\"globalThis.audit = import.meta;\"],\n  \"mappings\": \"AAAA,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.mts",
+        "url": "file:///audit/entry.mts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.mts?audit=1",
+        "file:///audit/entry.mts?audit=1",
+        "/audit/entry.mts",
+        "/audit"
+      ],
+      "code": "const key = \"url\";\nglobalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.mts\"],\n  \"sourcesContent\": [\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\n  \"mappings\": \"AAAA,MAAM,MAAM;AAAO,WAAW,QAAQ,CAAC,YAAY,KAAK,YAAY,GAAG,GAAG,YAAY,UAAU,YAAY,OAAO;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.mts?audit=1",
+        "file:///audit/entry.mts?audit=1",
+        "/audit/entry.mts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "globalThis.audit = import.meta === import.meta;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.mts\"],\n  \"sourcesContent\": [\"globalThis.audit = import.meta === import.meta;\"],\n  \"mappings\": \"AAAA,WAAW,QAAQ,gBAAgB;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "const meta = import.meta;\nmeta.audit = 3;\nglobalThis.audit = import.meta.audit;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.mts\"],\n  \"sourcesContent\": [\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\n  \"mappings\": \"AAAA,MAAM,OAAO;AAAa,KAAK,QAAQ;AAAG,WAAW,QAAQ,YAAY;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "format",
+      "expected": 1,
+      "code": "const value = 1;\nglobalThis.audit = value;\nexport {\n  value\n};\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"export const value: number = 1; globalThis.audit = value;\"],\n  \"mappings\": \"AAAO,MAAM,QAAgB;AAAG,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "var __getOwnPropNames = Object.getOwnPropertyNames;\nvar __commonJS = (cb, mod) => function __require() {\n  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;\n};\nvar require_entry = __commonJS({\n  \"/audit/entry.cts\"() {\n    globalThis.done = import(\"data:text/javascript,export default 7\").then((m) => {\n      globalThis.audit = m.default;\n    });\n  }\n});\nexport default require_entry();\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\n  \"mappings\": \";;;;AAAA;AAAA;AAAA,eAAW,OAAO,OAAO,uCAAuC,EAAE,KAAK,OAAK;AAAE,iBAAW,QAAQ,EAAE;AAAA,IAAS,CAAC;AAAA;AAAA;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.cts",
+        "url": "file:///audit/entry.cts?audit=1"
+      },
+      "code": "globalThis.audit = import.meta;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"globalThis.audit = import.meta;\"],\n  \"mappings\": \"AAAA,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.cts",
+        "url": "file:///audit/entry.cts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.cts?audit=1",
+        "file:///audit/entry.cts?audit=1",
+        "/audit/entry.cts",
+        "/audit"
+      ],
+      "code": "const key = \"url\";\nglobalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\n  \"mappings\": \"AAAA,MAAM,MAAM;AAAO,WAAW,QAAQ,CAAC,YAAY,KAAK,YAAY,GAAG,GAAG,YAAY,UAAU,YAAY,OAAO;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.cts?audit=1",
+        "file:///audit/entry.cts?audit=1",
+        "/audit/entry.cts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "globalThis.audit = import.meta === import.meta;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"globalThis.audit = import.meta === import.meta;\"],\n  \"mappings\": \"AAAA,WAAW,QAAQ,gBAAgB;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "const meta = import.meta;\nmeta.audit = 3;\nglobalThis.audit = import.meta.audit;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\n  \"mappings\": \"AAAA,MAAM,OAAO;AAAa,KAAK,QAAQ;AAAG,WAAW,QAAQ,YAAY;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "format",
+      "expected": 1,
+      "code": "var __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  value: () => value\n});\nmodule.exports = __toCommonJS(entry_exports);\nconst value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\"],\n  \"sourcesContent\": [\"export const value: number = 1; globalThis.audit = value;\"],\n  \"mappings\": \";;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAO,MAAM,QAAgB;AAAG,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "var __create = Object.create;\nvar __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __getProtoOf = Object.getPrototypeOf;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(\n  // If the importer is in node compatibility mode or this is not an ESM\n  // file that has been converted to a CommonJS file using a Babel-\n  // compatible transform (i.e. \"__esModule\" has not been set), then set\n  // \"default\" to the CommonJS \"module.exports\" for node compatibility.\n  isNodeMode || !mod || !mod.__esModule ? __defProp(target, \"default\", { value: mod, enumerable: true }) : target,\n  mod\n));\nglobalThis.done = import(\"data:text/javascript,export default 7\").then((m) => {\n  globalThis.audit = m.default;\n});\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\"],\n  \"sourcesContent\": [\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\n  \"mappings\": \";;;;;;;;;;;;;;;;;;;;;;AAAA,WAAW,OAAO,OAAO,uCAAuC,EAAE,KAAK,OAAK;AAAE,aAAW,QAAQ,EAAE;AAAS,CAAC;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.ts",
+        "url": "file:///audit/entry.ts?audit=1"
+      },
+      "code": "var define_import_meta_default = { dirname: \"/audit\", filename: \"/audit/entry.ts\", url: \"file:///audit/entry.ts?audit=1\" };\nglobalThis.audit = define_import_meta_default;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.ts\"],\n  \"sourcesContent\": [\"{\\\"dirname\\\":\\\"/audit\\\",\\\"filename\\\":\\\"/audit/entry.ts\\\",\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\", \"globalThis.audit = import.meta;\"],\n  \"mappings\": \"AAAA,mCAAC,SAAU,UAAS,UAAW,mBAAkB,KAAM,iCAAgC;ACAvF,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.ts",
+        "url": "file:///audit/entry.ts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1",
+        "/audit/entry.ts",
+        "/audit"
+      ],
+      "code": "var define_import_meta_default = { dirname: \"/audit\", filename: \"/audit/entry.ts\", url: \"file:///audit/entry.ts?audit=1\" };\nconst key = \"url\";\nglobalThis.audit = [define_import_meta_default.url, define_import_meta_default[key], define_import_meta_default.filename, define_import_meta_default.dirname];\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.ts\"],\n  \"sourcesContent\": [\"{\\\"dirname\\\":\\\"/audit\\\",\\\"filename\\\":\\\"/audit/entry.ts\\\",\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\", \"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\n  \"mappings\": \"AAAA,mCAAC,SAAU,UAAS,UAAW,mBAAkB,KAAM,iCAAgC;ACAvF,MAAM,MAAM;AAAO,WAAW,QAAQ,CAAC,2BAAY,KAAK,2BAAY,GAAG,GAAG,2BAAY,UAAU,2BAAY,OAAO;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1",
+        "/audit/entry.ts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "var define_import_meta_default = { dirname: \"/audit\", filename: \"/audit/entry.ts\", url: \"file:///audit/entry.ts?audit=1\" };\nglobalThis.audit = define_import_meta_default === define_import_meta_default;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.ts\"],\n  \"sourcesContent\": [\"{\\\"dirname\\\":\\\"/audit\\\",\\\"filename\\\":\\\"/audit/entry.ts\\\",\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\", \"globalThis.audit = import.meta === import.meta;\"],\n  \"mappings\": \"AAAA,mCAAC,SAAU,UAAS,UAAW,mBAAkB,KAAM,iCAAgC;ACAvF,WAAW,QAAQ,+BAAgB;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "var define_import_meta_default = { dirname: \"/audit\", filename: \"/audit/entry.ts\", url: \"file:///audit/entry.ts?audit=1\" };\nconst meta = define_import_meta_default;\nmeta.audit = 3;\nglobalThis.audit = define_import_meta_default.audit;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.ts\"],\n  \"sourcesContent\": [\"{\\\"dirname\\\":\\\"/audit\\\",\\\"filename\\\":\\\"/audit/entry.ts\\\",\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\", \"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\n  \"mappings\": \"AAAA,mCAAC,SAAU,UAAS,UAAW,mBAAkB,KAAM,iCAAgC;ACAvF,MAAM,OAAO;AAAa,KAAK,QAAQ;AAAG,WAAW,QAAQ,2BAAY;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "format",
+      "expected": 1,
+      "code": "var __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  value: () => value\n});\nmodule.exports = __toCommonJS(entry_exports);\nconst value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.mts\"],\n  \"sourcesContent\": [\"export const value: number = 1; globalThis.audit = value;\"],\n  \"mappings\": \";;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAO,MAAM,QAAgB;AAAG,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "var __create = Object.create;\nvar __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __getProtoOf = Object.getPrototypeOf;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(\n  // If the importer is in node compatibility mode or this is not an ESM\n  // file that has been converted to a CommonJS file using a Babel-\n  // compatible transform (i.e. \"__esModule\" has not been set), then set\n  // \"default\" to the CommonJS \"module.exports\" for node compatibility.\n  isNodeMode || !mod || !mod.__esModule ? __defProp(target, \"default\", { value: mod, enumerable: true }) : target,\n  mod\n));\nglobalThis.done = import(\"data:text/javascript,export default 7\").then((m) => {\n  globalThis.audit = m.default;\n});\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.mts\"],\n  \"sourcesContent\": [\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\n  \"mappings\": \";;;;;;;;;;;;;;;;;;;;;;AAAA,WAAW,OAAO,OAAO,uCAAuC,EAAE,KAAK,OAAK;AAAE,aAAW,QAAQ,EAAE;AAAS,CAAC;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.mts",
+        "url": "file:///audit/entry.mts?audit=1"
+      },
+      "code": "var define_import_meta_default = { dirname: \"/audit\", filename: \"/audit/entry.mts\", url: \"file:///audit/entry.mts?audit=1\" };\nglobalThis.audit = define_import_meta_default;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.mts\"],\n  \"sourcesContent\": [\"{\\\"dirname\\\":\\\"/audit\\\",\\\"filename\\\":\\\"/audit/entry.mts\\\",\\\"url\\\":\\\"file:///audit/entry.mts?audit=1\\\"}\", \"globalThis.audit = import.meta;\"],\n  \"mappings\": \"AAAA,mCAAC,SAAU,UAAS,UAAW,oBAAmB,KAAM,kCAAiC;ACAzF,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.mts",
+        "url": "file:///audit/entry.mts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.mts?audit=1",
+        "file:///audit/entry.mts?audit=1",
+        "/audit/entry.mts",
+        "/audit"
+      ],
+      "code": "var define_import_meta_default = { dirname: \"/audit\", filename: \"/audit/entry.mts\", url: \"file:///audit/entry.mts?audit=1\" };\nconst key = \"url\";\nglobalThis.audit = [define_import_meta_default.url, define_import_meta_default[key], define_import_meta_default.filename, define_import_meta_default.dirname];\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.mts\"],\n  \"sourcesContent\": [\"{\\\"dirname\\\":\\\"/audit\\\",\\\"filename\\\":\\\"/audit/entry.mts\\\",\\\"url\\\":\\\"file:///audit/entry.mts?audit=1\\\"}\", \"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\n  \"mappings\": \"AAAA,mCAAC,SAAU,UAAS,UAAW,oBAAmB,KAAM,kCAAiC;ACAzF,MAAM,MAAM;AAAO,WAAW,QAAQ,CAAC,2BAAY,KAAK,2BAAY,GAAG,GAAG,2BAAY,UAAU,2BAAY,OAAO;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.mts?audit=1",
+        "file:///audit/entry.mts?audit=1",
+        "/audit/entry.mts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "var define_import_meta_default = { dirname: \"/audit\", filename: \"/audit/entry.mts\", url: \"file:///audit/entry.mts?audit=1\" };\nglobalThis.audit = define_import_meta_default === define_import_meta_default;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.mts\"],\n  \"sourcesContent\": [\"{\\\"dirname\\\":\\\"/audit\\\",\\\"filename\\\":\\\"/audit/entry.mts\\\",\\\"url\\\":\\\"file:///audit/entry.mts?audit=1\\\"}\", \"globalThis.audit = import.meta === import.meta;\"],\n  \"mappings\": \"AAAA,mCAAC,SAAU,UAAS,UAAW,oBAAmB,KAAM,kCAAiC;ACAzF,WAAW,QAAQ,+BAAgB;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "var define_import_meta_default = { dirname: \"/audit\", filename: \"/audit/entry.mts\", url: \"file:///audit/entry.mts?audit=1\" };\nconst meta = define_import_meta_default;\nmeta.audit = 3;\nglobalThis.audit = define_import_meta_default.audit;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.mts\"],\n  \"sourcesContent\": [\"{\\\"dirname\\\":\\\"/audit\\\",\\\"filename\\\":\\\"/audit/entry.mts\\\",\\\"url\\\":\\\"file:///audit/entry.mts?audit=1\\\"}\", \"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\n  \"mappings\": \"AAAA,mCAAC,SAAU,UAAS,UAAW,oBAAmB,KAAM,kCAAiC;ACAzF,MAAM,OAAO;AAAa,KAAK,QAAQ;AAAG,WAAW,QAAQ,2BAAY;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "format",
+      "expected": 1,
+      "code": "var __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  value: () => value\n});\nmodule.exports = __toCommonJS(entry_exports);\nconst value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"export const value: number = 1; globalThis.audit = value;\"],\n  \"mappings\": \";;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAO,MAAM,QAAgB;AAAG,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "var __create = Object.create;\nvar __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __getProtoOf = Object.getPrototypeOf;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(\n  // If the importer is in node compatibility mode or this is not an ESM\n  // file that has been converted to a CommonJS file using a Babel-\n  // compatible transform (i.e. \"__esModule\" has not been set), then set\n  // \"default\" to the CommonJS \"module.exports\" for node compatibility.\n  isNodeMode || !mod || !mod.__esModule ? __defProp(target, \"default\", { value: mod, enumerable: true }) : target,\n  mod\n));\nglobalThis.done = import(\"data:text/javascript,export default 7\").then((m) => {\n  globalThis.audit = m.default;\n});\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\n  \"mappings\": \";;;;;;;;;;;;;;;;;;;;;;AAAA,WAAW,OAAO,OAAO,uCAAuC,EAAE,KAAK,OAAK;AAAE,aAAW,QAAQ,EAAE;AAAS,CAAC;\",\n  \"names\": []\n}\n",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "meta-object",
+      "expected": {},
+      "code": "const import_meta = {};\nglobalThis.audit = import_meta;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"globalThis.audit = import.meta;\"],\n  \"mappings\": \"AAAA;AAAA,WAAW,QAAQ;\",\n  \"names\": []\n}\n",
+      "diagnostics": [
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty"
+      ],
+      "value": {},
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "meta-properties",
+      "expected": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "const import_meta = {};\nconst key = \"url\";\nglobalThis.audit = [import_meta.url, import_meta[key], import_meta.filename, import_meta.dirname];\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\n  \"mappings\": \"AAAA;AAAA,MAAM,MAAM;AAAO,WAAW,QAAQ,CAAC,YAAY,KAAK,YAAY,GAAG,GAAG,YAAY,UAAU,YAAY,OAAO;\",\n  \"names\": []\n}\n",
+      "diagnostics": [
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty",
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty",
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty",
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty"
+      ],
+      "value": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "const import_meta = {};\nglobalThis.audit = import_meta === import_meta;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"globalThis.audit = import.meta === import.meta;\"],\n  \"mappings\": \"AAAA;AAAA,WAAW,QAAQ,gBAAgB;\",\n  \"names\": []\n}\n",
+      "diagnostics": [
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty",
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty"
+      ],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "const import_meta = {};\nconst meta = import_meta;\nmeta.audit = 3;\nglobalThis.audit = import_meta.audit;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.cts\"],\n  \"sourcesContent\": [\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\n  \"mappings\": \"AAAA;AAAA,MAAM,OAAO;AAAa,KAAK,QAAQ;AAAG,WAAW,QAAQ,YAAY;\",\n  \"names\": []\n}\n",
+      "diagnostics": [
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty",
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty"
+      ],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "format",
+      "expected": 1,
+      "code": "export const value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"export const value: number = 1; globalThis.audit = value;\"],\"names\":[\"value\",\"globalThis\",\"audit\"],\"mappings\":\"AAAA,OAAO,MAAMA,QAAgB,EAAE;AAACC,WAAWC,KAAK,GAAGF\"}",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "globalThis.done = import(\"data:text/javascript,export default 7\").then((m)=>{\n    globalThis.audit = m.default;\n});\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\"names\":[\"globalThis\",\"done\",\"then\",\"m\",\"audit\",\"default\"],\"mappings\":\"AAAAA,WAAWC,IAAI,GAAG,MAAM,CAAC,yCAAyCC,IAAI,CAACC,CAAAA;IAAOH,WAAWI,KAAK,GAAGD,EAAEE,OAAO;AAAE\"}",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.ts",
+        "url": "file:///audit/entry.ts?audit=1"
+      },
+      "code": "globalThis.audit = import.meta;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.audit = import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\"AAAAA,WAAWC,KAAK,GAAG\"}",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.ts",
+        "url": "file:///audit/entry.ts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1",
+        "/audit/entry.ts",
+        "/audit"
+      ],
+      "code": "const key = \"url\";\nglobalThis.audit = [\n    import.meta.url,\n    import.meta[key],\n    import.meta.filename,\n    import.meta.dirname\n];\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\"names\":[\"key\",\"globalThis\",\"audit\",\"url\",\"filename\",\"dirname\"],\"mappings\":\"AAAA,MAAMA,MAAM;AAAOC,WAAWC,KAAK,GAAG;IAAC,YAAYC,GAAG;IAAE,WAAW,CAACH,IAAI;IAAE,YAAYI,QAAQ;IAAE,YAAYC,OAAO;CAAC\"}",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1",
+        "/audit/entry.ts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "globalThis.audit = import.meta === import.meta;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.audit = import.meta === import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\"AAAAA,WAAWC,KAAK,GAAG,gBAAgB\"}",
+      "diagnostics": [],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "ts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "const meta = import.meta;\nmeta.audit = 3;\nglobalThis.audit = import.meta.audit;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\"names\":[\"meta\",\"audit\",\"globalThis\"],\"mappings\":\"AAAA,MAAMA,OAAO;AAAaA,KAAKC,KAAK,GAAG;AAAGC,WAAWD,KAAK,GAAG,YAAYA,KAAK\"}",
+      "diagnostics": [],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "format",
+      "expected": 1,
+      "code": "export const value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"export const value: number = 1; globalThis.audit = value;\"],\"names\":[\"value\",\"globalThis\",\"audit\"],\"mappings\":\"AAAA,OAAO,MAAMA,QAAgB,EAAE;AAACC,WAAWC,KAAK,GAAGF\"}",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "globalThis.done = import(\"data:text/javascript,export default 7\").then((m)=>{\n    globalThis.audit = m.default;\n});\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\"names\":[\"globalThis\",\"done\",\"then\",\"m\",\"audit\",\"default\"],\"mappings\":\"AAAAA,WAAWC,IAAI,GAAG,MAAM,CAAC,yCAAyCC,IAAI,CAACC,CAAAA;IAAOH,WAAWI,KAAK,GAAGD,EAAEE,OAAO;AAAE\"}",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.mts",
+        "url": "file:///audit/entry.mts?audit=1"
+      },
+      "code": "globalThis.audit = import.meta;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"globalThis.audit = import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\"AAAAA,WAAWC,KAAK,GAAG\"}",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.mts",
+        "url": "file:///audit/entry.mts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.mts?audit=1",
+        "file:///audit/entry.mts?audit=1",
+        "/audit/entry.mts",
+        "/audit"
+      ],
+      "code": "const key = \"url\";\nglobalThis.audit = [\n    import.meta.url,\n    import.meta[key],\n    import.meta.filename,\n    import.meta.dirname\n];\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\"names\":[\"key\",\"globalThis\",\"audit\",\"url\",\"filename\",\"dirname\"],\"mappings\":\"AAAA,MAAMA,MAAM;AAAOC,WAAWC,KAAK,GAAG;IAAC,YAAYC,GAAG;IAAE,WAAW,CAACH,IAAI;IAAE,YAAYI,QAAQ;IAAE,YAAYC,OAAO;CAAC\"}",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.mts?audit=1",
+        "file:///audit/entry.mts?audit=1",
+        "/audit/entry.mts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "globalThis.audit = import.meta === import.meta;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"globalThis.audit = import.meta === import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\"AAAAA,WAAWC,KAAK,GAAG,gBAAgB\"}",
+      "diagnostics": [],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "mts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "const meta = import.meta;\nmeta.audit = 3;\nglobalThis.audit = import.meta.audit;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\"names\":[\"meta\",\"audit\",\"globalThis\"],\"mappings\":\"AAAA,MAAMA,OAAO;AAAaA,KAAKC,KAAK,GAAG;AAAGC,WAAWD,KAAK,GAAG,YAAYA,KAAK\"}",
+      "diagnostics": [],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "format",
+      "expected": 1,
+      "code": "export const value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"export const value: number = 1; globalThis.audit = value;\"],\"names\":[\"value\",\"globalThis\",\"audit\"],\"mappings\":\"AAAA,OAAO,MAAMA,QAAgB,EAAE;AAACC,WAAWC,KAAK,GAAGF\"}",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "globalThis.done = import(\"data:text/javascript,export default 7\").then((m)=>{\n    globalThis.audit = m.default;\n});\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\"names\":[\"globalThis\",\"done\",\"then\",\"m\",\"audit\",\"default\"],\"mappings\":\"AAAAA,WAAWC,IAAI,GAAG,MAAM,CAAC,yCAAyCC,IAAI,CAACC,CAAAA;IAAOH,WAAWI,KAAK,GAAGD,EAAEE,OAAO;AAAE\"}",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.cts",
+        "url": "file:///audit/entry.cts?audit=1"
+      },
+      "code": "globalThis.audit = import.meta;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"globalThis.audit = import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\"AAAAA,WAAWC,KAAK,GAAG\"}",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.cts",
+        "url": "file:///audit/entry.cts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.cts?audit=1",
+        "file:///audit/entry.cts?audit=1",
+        "/audit/entry.cts",
+        "/audit"
+      ],
+      "code": "const key = \"url\";\nglobalThis.audit = [\n    import.meta.url,\n    import.meta[key],\n    import.meta.filename,\n    import.meta.dirname\n];\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\"names\":[\"key\",\"globalThis\",\"audit\",\"url\",\"filename\",\"dirname\"],\"mappings\":\"AAAA,MAAMA,MAAM;AAAOC,WAAWC,KAAK,GAAG;IAAC,YAAYC,GAAG;IAAE,WAAW,CAACH,IAAI;IAAE,YAAYI,QAAQ;IAAE,YAAYC,OAAO;CAAC\"}",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.cts?audit=1",
+        "file:///audit/entry.cts?audit=1",
+        "/audit/entry.cts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "globalThis.audit = import.meta === import.meta;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"globalThis.audit = import.meta === import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\"AAAAA,WAAWC,KAAK,GAAG,gBAAgB\"}",
+      "diagnostics": [],
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "esm",
+      "extension": "cts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "const meta = import.meta;\nmeta.audit = 3;\nglobalThis.audit = import.meta.audit;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\"names\":[\"meta\",\"audit\",\"globalThis\"],\"mappings\":\"AAAA,MAAMA,OAAO;AAAaA,KAAKC,KAAK,GAAG;AAAGC,WAAWD,KAAK,GAAG,YAAYA,KAAK\"}",
+      "diagnostics": [],
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "format",
+      "expected": 1,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", {\n    value: true\n});\nObject.defineProperty(exports, \"value\", {\n    enumerable: true,\n    get: function() {\n        return value;\n    }\n});\nconst value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"export const value: number = 1; globalThis.audit = value;\"],\"names\":[\"value\",\"globalThis\",\"audit\"],\"mappings\":\";;;;+BAAaA;;;eAAAA;;;AAAN,MAAMA,QAAgB;AAAGC,WAAWC,KAAK,GAAGF\"}",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "\"use strict\";\nglobalThis.done = import(\"data:text/javascript,export default 7\").then((m)=>{\n    globalThis.audit = m.default;\n});\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\"names\":[\"globalThis\",\"done\",\"then\",\"m\",\"audit\",\"default\"],\"mappings\":\";AAAAA,WAAWC,IAAI,GAAG,MAAM,CAAC,yCAAyCC,IAAI,CAACC,CAAAA;IAAOH,WAAWI,KAAK,GAAGD,EAAEE,OAAO;AAAE\"}",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.ts",
+        "url": "file:///audit/entry.ts?audit=1"
+      },
+      "code": "\"use strict\";\nglobalThis.audit = {\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.ts\",\n    \"url\": \"file:///audit/entry.ts?audit=1\"\n};\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.audit = import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\";AAAAA,WAAWC,KAAK\"}",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.ts",
+        "url": "file:///audit/entry.ts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1",
+        "/audit/entry.ts",
+        "/audit"
+      ],
+      "code": "\"use strict\";\nconst key = \"url\";\nglobalThis.audit = [\n    {\n        \"dirname\": \"/audit\",\n        \"filename\": \"/audit/entry.ts\",\n        \"url\": \"file:///audit/entry.ts?audit=1\"\n    }.url,\n    {\n        \"dirname\": \"/audit\",\n        \"filename\": \"/audit/entry.ts\",\n        \"url\": \"file:///audit/entry.ts?audit=1\"\n    }[key],\n    {\n        \"dirname\": \"/audit\",\n        \"filename\": \"/audit/entry.ts\",\n        \"url\": \"file:///audit/entry.ts?audit=1\"\n    }.filename,\n    {\n        \"dirname\": \"/audit\",\n        \"filename\": \"/audit/entry.ts\",\n        \"url\": \"file:///audit/entry.ts?audit=1\"\n    }.dirname\n];\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\"names\":[\"key\",\"globalThis\",\"audit\",\"url\",\"filename\",\"dirname\"],\"mappings\":\";AAAA,MAAMA,MAAM;AAAOC,WAAWC,KAAK,GAAG;IAAC;;;;MAAYC,GAAG;IAAE;;;;KAAW,CAACH,IAAI;IAAE;;;;MAAYI,QAAQ;IAAE;;;;MAAYC,OAAO;CAAC\"}",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1",
+        "/audit/entry.ts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "\"use strict\";\nglobalThis.audit = ({\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.ts\",\n    \"url\": \"file:///audit/entry.ts?audit=1\"\n}) === {\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.ts\",\n    \"url\": \"file:///audit/entry.ts?audit=1\"\n};\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.audit = import.meta === import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\";AAAAA,WAAWC,KAAK,GAAG\"}",
+      "diagnostics": [],
+      "value": false,
+      "pass": false,
+      "error": "Expected values to be strictly deep-equal:\n\nfalse !== true\n"
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "ts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "\"use strict\";\nconst meta = {\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.ts\",\n    \"url\": \"file:///audit/entry.ts?audit=1\"\n};\nmeta.audit = 3;\nglobalThis.audit = ({\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.ts\",\n    \"url\": \"file:///audit/entry.ts?audit=1\"\n}).audit;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\"names\":[\"meta\",\"audit\",\"globalThis\"],\"mappings\":\";AAAA,MAAMA;;;;;AAAoBA,KAAKC,KAAK,GAAG;AAAGC,WAAWD,KAAK,GAAG;;;;GAAYA,KAAK\"}",
+      "diagnostics": [],
+      "pass": false,
+      "error": "Expected values to be strictly deep-equal:\n\nundefined !== 3\n"
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "format",
+      "expected": 1,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", {\n    value: true\n});\nObject.defineProperty(exports, \"value\", {\n    enumerable: true,\n    get: function() {\n        return value;\n    }\n});\nconst value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"export const value: number = 1; globalThis.audit = value;\"],\"names\":[\"value\",\"globalThis\",\"audit\"],\"mappings\":\";;;;+BAAaA;;;eAAAA;;;AAAN,MAAMA,QAAgB;AAAGC,WAAWC,KAAK,GAAGF\"}",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "\"use strict\";\nglobalThis.done = import(\"data:text/javascript,export default 7\").then((m)=>{\n    globalThis.audit = m.default;\n});\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\"names\":[\"globalThis\",\"done\",\"then\",\"m\",\"audit\",\"default\"],\"mappings\":\";AAAAA,WAAWC,IAAI,GAAG,MAAM,CAAC,yCAAyCC,IAAI,CAACC,CAAAA;IAAOH,WAAWI,KAAK,GAAGD,EAAEE,OAAO;AAAE\"}",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "meta-object",
+      "expected": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.mts",
+        "url": "file:///audit/entry.mts?audit=1"
+      },
+      "code": "\"use strict\";\nglobalThis.audit = {\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.mts\",\n    \"url\": \"file:///audit/entry.mts?audit=1\"\n};\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"globalThis.audit = import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\";AAAAA,WAAWC,KAAK\"}",
+      "diagnostics": [],
+      "value": {
+        "dirname": "/audit",
+        "filename": "/audit/entry.mts",
+        "url": "file:///audit/entry.mts?audit=1"
+      },
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "meta-properties",
+      "expected": [
+        "file:///audit/entry.mts?audit=1",
+        "file:///audit/entry.mts?audit=1",
+        "/audit/entry.mts",
+        "/audit"
+      ],
+      "code": "\"use strict\";\nconst key = \"url\";\nglobalThis.audit = [\n    {\n        \"dirname\": \"/audit\",\n        \"filename\": \"/audit/entry.mts\",\n        \"url\": \"file:///audit/entry.mts?audit=1\"\n    }.url,\n    {\n        \"dirname\": \"/audit\",\n        \"filename\": \"/audit/entry.mts\",\n        \"url\": \"file:///audit/entry.mts?audit=1\"\n    }[key],\n    {\n        \"dirname\": \"/audit\",\n        \"filename\": \"/audit/entry.mts\",\n        \"url\": \"file:///audit/entry.mts?audit=1\"\n    }.filename,\n    {\n        \"dirname\": \"/audit\",\n        \"filename\": \"/audit/entry.mts\",\n        \"url\": \"file:///audit/entry.mts?audit=1\"\n    }.dirname\n];\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\"names\":[\"key\",\"globalThis\",\"audit\",\"url\",\"filename\",\"dirname\"],\"mappings\":\";AAAA,MAAMA,MAAM;AAAOC,WAAWC,KAAK,GAAG;IAAC;;;;MAAYC,GAAG;IAAE;;;;KAAW,CAACH,IAAI;IAAE;;;;MAAYI,QAAQ;IAAE;;;;MAAYC,OAAO;CAAC\"}",
+      "diagnostics": [],
+      "value": [
+        "file:///audit/entry.mts?audit=1",
+        "file:///audit/entry.mts?audit=1",
+        "/audit/entry.mts",
+        "/audit"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "\"use strict\";\nglobalThis.audit = ({\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.mts\",\n    \"url\": \"file:///audit/entry.mts?audit=1\"\n}) === {\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.mts\",\n    \"url\": \"file:///audit/entry.mts?audit=1\"\n};\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"globalThis.audit = import.meta === import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\";AAAAA,WAAWC,KAAK,GAAG\"}",
+      "diagnostics": [],
+      "value": false,
+      "pass": false,
+      "error": "Expected values to be strictly deep-equal:\n\nfalse !== true\n"
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "mts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "\"use strict\";\nconst meta = {\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.mts\",\n    \"url\": \"file:///audit/entry.mts?audit=1\"\n};\nmeta.audit = 3;\nglobalThis.audit = ({\n    \"dirname\": \"/audit\",\n    \"filename\": \"/audit/entry.mts\",\n    \"url\": \"file:///audit/entry.mts?audit=1\"\n}).audit;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.mts\"],\"sourcesContent\":[\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\"names\":[\"meta\",\"audit\",\"globalThis\"],\"mappings\":\";AAAA,MAAMA;;;;;AAAoBA,KAAKC,KAAK,GAAG;AAAGC,WAAWD,KAAK,GAAG;;;;GAAYA,KAAK\"}",
+      "diagnostics": [],
+      "pass": false,
+      "error": "Expected values to be strictly deep-equal:\n\nundefined !== 3\n"
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "format",
+      "expected": 1,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", {\n    value: true\n});\nObject.defineProperty(exports, \"value\", {\n    enumerable: true,\n    get: function() {\n        return value;\n    }\n});\nconst value = 1;\nglobalThis.audit = value;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"export const value: number = 1; globalThis.audit = value;\"],\"names\":[\"value\",\"globalThis\",\"audit\"],\"mappings\":\";;;;+BAAaA;;;eAAAA;;;AAAN,MAAMA,QAAgB;AAAGC,WAAWC,KAAK,GAAGF\"}",
+      "diagnostics": [],
+      "value": 1,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "dynamic-import",
+      "expected": 7,
+      "code": "\"use strict\";\nglobalThis.done = import(\"data:text/javascript,export default 7\").then((m)=>{\n    globalThis.audit = m.default;\n});\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"globalThis.done = import(\\\"data:text/javascript,export default 7\\\").then(m => { globalThis.audit = m.default; });\"],\"names\":[\"globalThis\",\"done\",\"then\",\"m\",\"audit\",\"default\"],\"mappings\":\";AAAAA,WAAWC,IAAI,GAAG,MAAM,CAAC,yCAAyCC,IAAI,CAACC,CAAAA;IAAOH,WAAWI,KAAK,GAAGD,EAAEE,OAAO;AAAE\"}",
+      "diagnostics": [],
+      "value": 7,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "meta-object",
+      "expected": {},
+      "code": "\"use strict\";\nglobalThis.audit = import.meta;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"globalThis.audit = import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\";AAAAA,WAAWC,KAAK,GAAG\"}",
+      "diagnostics": [],
+      "pass": false,
+      "error": "Cannot use 'import.meta' outside a module"
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "meta-properties",
+      "expected": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "\"use strict\";\nconst key = \"url\";\nglobalThis.audit = [\n    import.meta.url,\n    import.meta[key],\n    import.meta.filename,\n    import.meta.dirname\n];\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"const key = \\\"url\\\"; globalThis.audit = [import.meta.url, import.meta[key], import.meta.filename, import.meta.dirname];\"],\"names\":[\"key\",\"globalThis\",\"audit\",\"url\",\"filename\",\"dirname\"],\"mappings\":\";AAAA,MAAMA,MAAM;AAAOC,WAAWC,KAAK,GAAG;IAAC,YAAYC,GAAG;IAAE,WAAW,CAACH,IAAI;IAAE,YAAYI,QAAQ;IAAE,YAAYC,OAAO;CAAC\"}",
+      "diagnostics": [],
+      "pass": false,
+      "error": "Cannot use 'import.meta' outside a module"
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "meta-identity",
+      "expected": true,
+      "code": "\"use strict\";\nglobalThis.audit = import.meta === import.meta;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"globalThis.audit = import.meta === import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\";AAAAA,WAAWC,KAAK,GAAG,gBAAgB\"}",
+      "diagnostics": [],
+      "pass": false,
+      "error": "Cannot use 'import.meta' outside a module"
+    },
+    {
+      "backend": "@swc/core",
+      "format": "cjs",
+      "extension": "cts",
+      "probe": "meta-mutation",
+      "expected": 3,
+      "code": "\"use strict\";\nconst meta = import.meta;\nmeta.audit = 3;\nglobalThis.audit = import.meta.audit;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.cts\"],\"sourcesContent\":[\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\"names\":[\"meta\",\"audit\",\"globalThis\"],\"mappings\":\";AAAA,MAAMA,OAAO;AAAaA,KAAKC,KAAK,GAAG;AAAGC,WAAWD,KAAK,GAAG,YAAYA,KAAK\"}",
+      "diagnostics": [],
+      "pass": false,
+      "error": "Cannot use 'import.meta' outside a module"
+    }
+  ]
+}

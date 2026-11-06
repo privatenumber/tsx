@@ -28,6 +28,7 @@ Create a tool folder when the repository makes independent, reusable claims abou
 | [enhanced-resolve/](./enhanced-resolve/README.md) | webpack enhanced-resolve configuration behavior |
 | [oxc-resolver/](./oxc-resolver/README.md) | oxc-resolver configuration behavior |
 | [oxc-transform/](./oxc-transform/README.md) | Oxc TypeScript transformation and generated-helper behavior |
+| [swc/](./swc/README.md) | SWC module transformations and expression substitution |
 | [tsx/](./tsx/README.md) | tsx policy, integration, and cross-tool synthesis |
 
 ## Evidence

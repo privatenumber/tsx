@@ -17,12 +17,57 @@ export const loadBackend = async (name, directory) => {
 					target: options.target,
 					sourcemap: 'external',
 					keepNames: true,
+					define: options.importMeta ? { 'import.meta': JSON.stringify(options.importMeta) } : undefined,
 					tsconfigRaw: { compilerOptions: options },
 				});
 				return {
 					code: result.code,
 					map: result.map,
 					diagnostics: result.warnings.map(warning => warning.text),
+				};
+			},
+		};
+	}
+	if (name === '@swc/core') {
+		const backend = await load(name);
+		return {
+			close: () => {},
+			transform: (source, fileName, options) => {
+				const result = backend.transformSync(source, {
+					filename: fileName,
+					swcrc: false,
+					configFile: false,
+					sourceMaps: true,
+					inlineSourcesContent: true,
+					jsc: {
+						parser: {
+							syntax: 'typescript',
+							tsx: fileName.endsWith('.tsx'),
+						},
+						target: options.target,
+						keepClassNames: true,
+						externalHelpers: false,
+						transform: {
+							optimizer: options.importMeta
+								? {
+									globals: {
+										vars: { 'import.meta': options.importMetaBinding ?? JSON.stringify(options.importMeta) },
+										envs: {},
+									},
+								}
+								: undefined,
+						},
+					},
+					module: {
+						type: options.module === 'commonjs' ? 'commonjs' : 'es6',
+						ignoreDynamic: true,
+						preserveImportMeta: true,
+					},
+				});
+				return {
+					code: result.code,
+					map: result.map,
+					diagnostics: [],
 				};
 			},
 		};

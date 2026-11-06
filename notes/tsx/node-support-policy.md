@@ -12,6 +12,8 @@ Use the major's initial version, `22.0.0`, as the compatibility floor. No tsx AP
 
 ## Timing and release boundary
 
+Revisited after Oxc's revision 3 failure on 2026-11-04: retain `>=22.0.0`. Oxc's [engine-range change](https://github.com/oxc-project/oxc/pull/13879) explicitly targets synchronous `require(ESM)`. That is relevant to a possible ESM-first tsx design, but that design is not adopted and would change module behavior independently of compiler choice. No independent tsx requirement justifies raising the floor now. Earlier-minor ESM loading of Oxc is not established as supported merely because the stated rationale concerns synchronous loading.
+
 This decision is fixed before the esbuild, Oxc, and SWC paper checks under revision 3. It is a next-major product decision, not a retroactive reinterpretation of the current contract or the v1 SWC audit. Existing hybrid import/require behavior, CommonJS globals, and interop remain independent requirements.
 
 Before shipping that major, implement the manifest and CI change in a dedicated release-bound change, test the exact minimum plus maintained release lines, and publish the dropped-version notice. If release timing passes Node 22's EOL, explicitly review this decision before another audit round; do not silently advance the floor in response to a compiler failure.

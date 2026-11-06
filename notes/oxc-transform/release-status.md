@@ -2,6 +2,14 @@
 
 Verified 2026-11-03 against `crates_v0.157.0`, including selected runtime probes of the published `oxc-transform@0.157.0` package.
 
+## Node engine range
+
+Verified 2026-11-04: `^20.19.0 || >=22.12.0` is deliberate, not merely an unexplained convention. [Upstream #13879](https://github.com/oxc-project/oxc/pull/13879), merged as `b52389a5691e682aa198ba3b1aa27d75bee552f0`, says the range supports "require(ESM) for lazy-loading ESM modules without async". It changed eight manifests after [the transformer/minifier ESM conversion](https://github.com/oxc-project/oxc/pull/13349).
+
+The [release manifest](https://github.com/oxc-project/oxc/blob/crates_v0.157.0/napi/transform/package.json#L33-L35) declares `"type": "module"` and `"main": "index.js"`. The [generated entry](https://github.com/oxc-project/oxc/blob/crates_v0.157.0/napi/transform/index.js#L5-L8) imports `createRequire` and uses it for native/CommonJS loading. The [retained published manifest](../../scripts/benchmark/compiler-audit/evidence/2026-11-04/distribution-v3/oxc-transform.json) routes Node/import/default export conditions to the ESM entry. A synchronous CommonJS consumer therefore needs `require(ESM)` to load that entry; the internal `createRequire` does not convert the entry itself to CommonJS.
+
+Whether earlier 22.x ESM consumers face additional native/runtime requirements is not established. The rationale alone does not establish supported compatibility outside the declared range, and no earlier-minor runtime execution was performed for this inquiry.
+
 ## Public transform boundary
 
 The public API provides sync and async per-file transformation. `TransformOptions` controls parsing, TypeScript, JSX, target lowering, plugins, helpers, and source maps, but exposes no general ESM-to-CommonJS output selection. `sourceType` selects parsing mode, not an output module format ([declarations](https://github.com/oxc-project/oxc/blob/crates_v0.157.0/napi/transform/index.d.ts#L475-L650)). The separate module-runner API is explicitly deprecated with the warning "Only works for Vite"; it is not a Node CommonJS emitter ([declarations](https://github.com/oxc-project/oxc/blob/crates_v0.157.0/napi/transform/index.d.ts#L313-L370)).
@@ -19,6 +27,8 @@ The earlier [module-output](./commonjs-output.md) and [helper](./generated-helpe
 ## Local transform evidence
 
 The [reproducible 0.157.0 probes](../tsx/compiler-measurements.md) passed 10/16 TypeScript-style ESM expectations at ES2015 and 12/16 at ES2022/ESNext. All requested-CJS cases retain ESM syntax. Mutable namespace exports return 1 instead of 2 after an exported increment function runs. Standard decorator syntax remains. Legacy decorators and metadata introduce runtime helpers at every tested target; define-style public fields and private fields also require helpers at ES2015. These four fixtures fail with `Unexpected runtime dependency` because the self-contained-output harness deliberately does not supply helpers. These are distinct semantic, syntax, and helper-dependency failures, not interchangeable missing-feature counts.
+
+The [standalone namespace reproduction](../../scripts/benchmark/compiler-audit/evidence/2026-11-04/oxc-namespace/result.json), rerun on 2026-11-04 with native 0.157.0 and Node 26.13.0/macOS arm64, confirms `expected: 2`, `actual: 1`. The API also emits `Warning: Namespaces exporting non-const are not supported by Oxc`. Its linked [documentation](https://oxc.rs/docs/guide/usage/transformer/typescript.html#partial-namespace-support), accessed the same day, explicitly excludes exported `let`/`var`. This is a documented TypeScript compatibility gap. It is independent of CommonJS output and remains relevant under ESM-first loading.
 
 The adapter explicitly maps `useDefineForClassFields`, `verbatimModuleSyntax`, legacy decorators/metadata, and classic JSX factory options. Oxc is a transformer rather than a checker, so strict null checking, declaration diagnostics, and project-resolution parity do not follow from this API. One mapped throw resolves to original source line 3 under Node in ESM mode; this does not prove complete source-map composition.
 

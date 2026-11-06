@@ -1,5 +1,9 @@
 # Compiler audit experiments
 
+The [SWC loader probe](./swc-loader.mjs) compares esbuild and SWC format selection, dynamic imports, and whole-object `import.meta` behavior. Run `node --experimental-vm-modules scripts/benchmark/compiler-audit/swc-loader.mjs DEPENDENCIES OUTPUT_JSON`. Inspect `results[].pass`; the script records failures rather than exiting nonzero. [Pinned evidence and reproduction](./evidence/2026-11-04/swc-semantics/README.md) document the loader-stage stop. The SWC adapter is not validated for the later runtime or timing modes.
+
+The [banner probe](./swc-banner.mjs) tests shared-object identity and user-binding collisions using the same pinned dependencies. The [namespace probe](./oxc-namespace.mjs) reproduces Oxc 0.157.0's warned mutable-export limitation. [Usage collection and classification](./evidence/2026-11-04/usage-sample/README.md) inspect public project manifests and TypeScript syntax without executing project code. These are manually invoked research tools, not production paths.
+
 These probes compare compiler boundaries relevant to tsx. They do not replace tsx's loader suite or the upstream TypeScript conformance suite. Recorded results and interpretation are in [the tooling evaluation](../../../notes/tsx/typescript-tooling.md) and [local measurements](../../../notes/tsx/compiler-measurements.md).
 
 This is an experimental, manually invoked research harness, not a supported benchmark service or CI gate. The [2026-11-03 evidence directory](./evidence/2026-11-03/) contains the five original result JSON files, dependency manifest, installation lockfile, and installation policy file as plain, reviewable files. Their bytes match the original archive; per-file SHA-256 values are in [SHA256SUMS](./evidence/SHA256SUMS). There are no compiler binaries or node_modules. Paths in diagnostics were normalized by the harness; warning process IDs are retained.

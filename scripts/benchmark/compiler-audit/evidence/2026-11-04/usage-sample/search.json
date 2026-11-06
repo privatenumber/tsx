@@ -1,0 +1,607 @@
+{
+  "query": "\"tsx\" filename:package.json extension:json",
+  "total_count": 1765376,
+  "incomplete_results": false,
+  "items": [
+    {
+      "repository": "mattpocock/evalite",
+      "path": "package.json",
+      "sha": "f2e67aa50252b48cc3218e102715fb50fad2927d",
+      "url": "https://github.com/mattpocock/evalite/blob/e18a793789400b9292f92465d1084344340aef9b/package.json"
+    },
+    {
+      "repository": "argentlabs/argent-x",
+      "path": "package.json",
+      "sha": "d61e8155228695e7cfb91dbc5f404e3a17aab82f",
+      "url": "https://github.com/argentlabs/argent-x/blob/e3545daa417d6b60332b6112816d5e3b13c34358/package.json"
+    },
+    {
+      "repository": "mind-network/mind-lake-sdk-typescript",
+      "path": "package.json",
+      "sha": "af42d113b6b4961f8f2a844bec1a8f207b013c5a",
+      "url": "https://github.com/mind-network/mind-lake-sdk-typescript/blob/694eacad028d781032eef19cb6c9faaa204fa308/package.json"
+    },
+    {
+      "repository": "vikiboss/r2-web",
+      "path": "package.json",
+      "sha": "f526ffe8273d43685c7032ac44afdca395ba06b0",
+      "url": "https://github.com/vikiboss/r2-web/blob/be03a547dac0dfb1b53bc624cfd3625f4b0cd906/package.json"
+    },
+    {
+      "repository": "INP146/HomePage",
+      "path": "package.json",
+      "sha": "5b2b371b564b923fa716bd0952eb41a0f41cbbf9",
+      "url": "https://github.com/INP146/HomePage/blob/dcaf00dc4d4abe735385d5efb649d9d674ce5be4/package.json"
+    },
+    {
+      "repository": "janreges/siteone-crawler-gui",
+      "path": "package.json",
+      "sha": "6135d317fa8f0e4731bf06556fccb1732d8eda06",
+      "url": "https://github.com/janreges/siteone-crawler-gui/blob/6a71e91494840e78cbfc66dc8a20ed23213c61ec/package.json"
+    },
+    {
+      "repository": "micahriggan/poe2stash",
+      "path": "package.json",
+      "sha": "cbc09c42a66423ccc09344e1d471e22e72a0f38e",
+      "url": "https://github.com/micahriggan/poe2stash/blob/902f35f1c3b30b1da5c3db2b038a81a2d0236877/package.json"
+    },
+    {
+      "repository": "mitodl/ocw-studio",
+      "path": "package.json",
+      "sha": "5d013961631580a6e4d9fd6b3481aeda3822ce04",
+      "url": "https://github.com/mitodl/ocw-studio/blob/5049a769a712f6fde2f2212e90dc05608e526b74/package.json"
+    },
+    {
+      "repository": "react-zero-ui/core",
+      "path": "package.json",
+      "sha": "43c9ca55d80d0f74a398e9727d5d39e40411997f",
+      "url": "https://github.com/react-zero-ui/core/blob/7f1174584aba560a2f0b4152bd37c390498f4fa3/package.json"
+    },
+    {
+      "repository": "elixir-cloud-aai/krini",
+      "path": "package.json",
+      "sha": "59ea3c340cd0f555bcaa2f27a8be47bb9433d791",
+      "url": "https://github.com/elixir-cloud-aai/krini/blob/4e8062d1bae4aa52d9200b73b05ebf5bbf1c9508/package.json"
+    },
+    {
+      "repository": "aiji42/next-qs-props",
+      "path": "package.json",
+      "sha": "13dcdfa562faa452064b3cb1f10639a4f048f0f4",
+      "url": "https://github.com/aiji42/next-qs-props/blob/340fffa7b302ab33a8e91e51fe93c44add6d69c7/package.json"
+    },
+    {
+      "repository": "nandi95/vue-toastify",
+      "path": "package.json",
+      "sha": "d0dcf0a90beb36aef625e331386235db5022e91f",
+      "url": "https://github.com/nandi95/vue-toastify/blob/18c8daf2992c6b8f88f1a45a9f1f533573e562cf/package.json"
+    },
+    {
+      "repository": "rahul-jha98/sheets-database",
+      "path": "package.json",
+      "sha": "195981f4c426b8e3f02f78f2630708980e70d549",
+      "url": "https://github.com/rahul-jha98/sheets-database/blob/168ca2b543860bb4af727d46d7378065bd39243d/package.json"
+    },
+    {
+      "repository": "ethereum-boilerplate/web3-chat-app-react-native",
+      "path": "package.json",
+      "sha": "4f2f5d051c5b1f8d08ad26cbc3906c8bbc186973",
+      "url": "https://github.com/ethereum-boilerplate/web3-chat-app-react-native/blob/044dd05a24327da131ccbc33a0c1c61c175503ad/package.json"
+    },
+    {
+      "repository": "saitolume/liverty-studio",
+      "path": "package.json",
+      "sha": "2aa6a3f07dd3dee9aafbba994fb51a6c46c30642",
+      "url": "https://github.com/saitolume/liverty-studio/blob/b268b3815ffced558ee284caa9244078651b6fd5/package.json"
+    },
+    {
+      "repository": "ggascoigne/prettier-plugin-import-sort",
+      "path": "package.json",
+      "sha": "5eb852f0635544aac5f81adbd525e7d43b562379",
+      "url": "https://github.com/ggascoigne/prettier-plugin-import-sort/blob/cd7f3fc32369d3b275a5366f2f0717407d8e80c6/package.json"
+    },
+    {
+      "repository": "lxdao-official/img3",
+      "path": "package.json",
+      "sha": "b43b9d06ec798ae42b7d3f2d2e7c8d9debdca4ef",
+      "url": "https://github.com/lxdao-official/img3/blob/ebf79406515217856c0cc8a2c1e2d343a3421840/package.json"
+    },
+    {
+      "repository": "Nyaughh/t2chat",
+      "path": "package.json",
+      "sha": "a6ba2f8a6f37127f6e1dab664b4c18e17e97cada",
+      "url": "https://github.com/Nyaughh/t2chat/blob/be89816cd89b44d9ada5177135aff38e45a95aa7/package.json"
+    },
+    {
+      "repository": "Virtual-Protocol/dgclaw-skill",
+      "path": "package.json",
+      "sha": "ea10989cbf8a9ee448864f799abe0e9e84a80436",
+      "url": "https://github.com/Virtual-Protocol/dgclaw-skill/blob/2a8b79728c17c428421f30f5ed545ab5ff4f335c/package.json"
+    },
+    {
+      "repository": "gamedaoco/gamedao-protocol",
+      "path": "package.json",
+      "sha": "069d47cca349e49349b18664db1c2131c4647cda",
+      "url": "https://github.com/gamedaoco/gamedao-protocol/blob/7ed0ec51ebc2849c1796014034a7e4ee614be6c5/package.json"
+    },
+    {
+      "repository": "helium/wallet-app",
+      "path": "package.json",
+      "sha": "e356e17738237553db4fad2e4798e0ab05605d82",
+      "url": "https://github.com/helium/wallet-app/blob/dec2601dc04f84972bed6aab3ae8e985fac2842d/package.json"
+    },
+    {
+      "repository": "Treacherous/treacherous",
+      "path": "package.json",
+      "sha": "10851c4cdea5c9282ae7b7fb81950d425951f9db",
+      "url": "https://github.com/Treacherous/treacherous/blob/2f2cf0344e34def9af612646e3f79468bdda6d74/package.json"
+    },
+    {
+      "repository": "CannerCMS/canner-firestore-cms",
+      "path": "package.json",
+      "sha": "d8da9a8912c8516421cdfb26aa09793e9e261591",
+      "url": "https://github.com/CannerCMS/canner-firestore-cms/blob/b389ca63509f42cb9d5cb2b64b3f4320bde7b438/package.json"
+    },
+    {
+      "repository": "ameinhardt/unocss-preset-daisy",
+      "path": "package.json",
+      "sha": "138d0ad004a99e1fb256c54614fb78577e768b7a",
+      "url": "https://github.com/ameinhardt/unocss-preset-daisy/blob/52bf0c8d8b6c15108ab7c57c0620d7125154e6c4/package.json"
+    },
+    {
+      "repository": "dai-shi/excalidraw-layers",
+      "path": "package.json",
+      "sha": "7e1be2de92305564faa8d21db7fab448c3856d2b",
+      "url": "https://github.com/dai-shi/excalidraw-layers/blob/90e1f2330e0c229e042cbe9cbedd3132e4f56ed3/package.json"
+    },
+    {
+      "repository": "gamma-app/aijsx",
+      "path": "package.json",
+      "sha": "7091be3c3ba665256856219f3bcaf2417a45e15b",
+      "url": "https://github.com/gamma-app/aijsx/blob/2900075d8251b7a83c6b855fcf36e6df4c5d2539/package.json"
+    },
+    {
+      "repository": "hirosystems/rx",
+      "path": "package.json",
+      "sha": "20db75e0e8d7d83144d4071565ecb1fced91f9ea",
+      "url": "https://github.com/hirosystems/rx/blob/200f20a4c10235269f8e2aebf708eaa0f3e83dda/package.json"
+    },
+    {
+      "repository": "aqualinkorg/aqualink-app",
+      "path": "package.json",
+      "sha": "f2296dbc5531f97447d6685c1e7e4e1c21c13596",
+      "url": "https://github.com/aqualinkorg/aqualink-app/blob/99207da6e1590c1c10be5ce298e86e49a4aefe8b/package.json"
+    },
+    {
+      "repository": "graphile-contrib/pg-order-by-related",
+      "path": "package.json",
+      "sha": "2b3d4c3c431987688ed52ffefcff86edd2c1cf63",
+      "url": "https://github.com/graphile-contrib/pg-order-by-related/blob/9d138f72006ff4564cbc35d139c4e50d93830799/package.json"
+    },
+    {
+      "repository": "catppuccin/vscord",
+      "path": "package.json",
+      "sha": "2e8a7c392e4c7874d75852562966426e66f155d2",
+      "url": "https://github.com/catppuccin/vscord/blob/9188657d23a4874c7720be6a1165bbe0c08ea448/package.json"
+    },
+    {
+      "repository": "yunix-kyopro/visualizer-template-public",
+      "path": "package.json",
+      "sha": "bdff5e6e5589f2308245cb911cfe810bb10302bd",
+      "url": "https://github.com/yunix-kyopro/visualizer-template-public/blob/ee5172e9be51f8ce7f1bacb9069464a0aeae6259/package.json"
+    },
+    {
+      "repository": "zeforgezenica/busez",
+      "path": "package.json",
+      "sha": "a90d728098db180f76768d27c5e2450105ec2647",
+      "url": "https://github.com/zeforgezenica/busez/blob/9d7954329fb7d686ca6f82cf69f225cd213eb550/package.json"
+    },
+    {
+      "repository": "typeonce-dev/paddle-payments-full-stack-typescript-app",
+      "path": "package.json",
+      "sha": "6856ce94b2aac6cb3b7bc43f2bd621c17bc81ea7",
+      "url": "https://github.com/typeonce-dev/paddle-payments-full-stack-typescript-app/blob/4829ee5e0abf35d4b87a8763049a013b77c59221/package.json"
+    },
+    {
+      "repository": "ramiro-l/repo-downloader",
+      "path": "package.json",
+      "sha": "ff77a4be4c62e5b33a3229ec5dccf9c013cd0cfa",
+      "url": "https://github.com/ramiro-l/repo-downloader/blob/3d4447abe5fcf6daf14b618034fdf11f1a218b42/package.json"
+    },
+    {
+      "repository": "nerdgeschoss/redux-database",
+      "path": "package.json",
+      "sha": "fff9d30875d2a6b04ecfb01706b467b8dbad7cbf",
+      "url": "https://github.com/nerdgeschoss/redux-database/blob/53525abcd9b2a795bf8684641400a022dcb792a0/package.json"
+    },
+    {
+      "repository": "thekamalkashyap/blogging-website-template",
+      "path": "package.json",
+      "sha": "d947ce5b145629611810f68cf98faccab116ceb8",
+      "url": "https://github.com/thekamalkashyap/blogging-website-template/blob/2d5a38c260dbc69ef2dbee941633042bd6ad7a50/package.json"
+    },
+    {
+      "repository": "andersrex/kindllm",
+      "path": "package.json",
+      "sha": "86c4edce8fbd99e9cd3cec28e0e32548bff73038",
+      "url": "https://github.com/andersrex/kindllm/blob/1ada7196af56963082b379e867491eb91e84411c/package.json"
+    },
+    {
+      "repository": "lasselupe33/eslint-plugin-security-rules",
+      "path": "package.json",
+      "sha": "98064201caf2b920f9e5c705a47044fabaf8f630",
+      "url": "https://github.com/lasselupe33/eslint-plugin-security-rules/blob/b3d9cf5fd39fcea60548493ab0fa8e8527660854/package.json"
+    },
+    {
+      "repository": "Picrew/Daily-blog",
+      "path": "package.json",
+      "sha": "47318f806a915ebd7720f52e31c3dc58e56662c8",
+      "url": "https://github.com/Picrew/Daily-blog/blob/f633da848f6d713bd99229b95b296030f92792cf/package.json"
+    },
+    {
+      "repository": "lajavaness/annotto",
+      "path": "package.json",
+      "sha": "689083f194021155c5198745bba756b166d58765",
+      "url": "https://github.com/lajavaness/annotto/blob/e0f4baba3d136afc48f72e9b2994c40f766d3e61/package.json"
+    },
+    {
+      "repository": "natainditama/aadc-bambu",
+      "path": "package.json",
+      "sha": "b33036335bb8289d2e653411e67dcd295c9bf8e7",
+      "url": "https://github.com/natainditama/aadc-bambu/blob/afde3c52b16adc2b7c6e8e2586f6458687f425fa/package.json"
+    },
+    {
+      "repository": "CryptoTaxTools/crypto-tax-report",
+      "path": "package.json",
+      "sha": "3ef3f988be89bb01ec09fbbca7abc255ea100a74",
+      "url": "https://github.com/CryptoTaxTools/crypto-tax-report/blob/690809dae5b87fa80a44b6d2b7589a12a1b54ae9/package.json"
+    },
+    {
+      "repository": "mkgrow/szdt-admin-components",
+      "path": "package.json",
+      "sha": "7c8777ed9b6828b71657be9e4070e7e683654952",
+      "url": "https://github.com/mkgrow/szdt-admin-components/blob/690e7c1fb911be7970cfad22561f1cc1d9d7b957/package.json"
+    },
+    {
+      "repository": "namanbarkiya/niya-saas-template",
+      "path": "package.json",
+      "sha": "6148b6804fd37c43dfbb07f913ccc7144486b43d",
+      "url": "https://github.com/namanbarkiya/niya-saas-template/blob/caf606899374ff7b4909c28ca38def30d15a46f0/package.json"
+    },
+    {
+      "repository": "hiteshchoudhary/vibe-translator",
+      "path": "package.json",
+      "sha": "c4d13f906612e3f437e0388eac27d409f831e08c",
+      "url": "https://github.com/hiteshchoudhary/vibe-translator/blob/def891d2e16cf553546b64ac9134c97298ea5623/package.json"
+    },
+    {
+      "repository": "FirasLatrech/rmnode",
+      "path": "package.json",
+      "sha": "67c8e26ac8e1b4b70bad257cb7dfd72a86c3525c",
+      "url": "https://github.com/FirasLatrech/rmnode/blob/055c35460879b6efd544c3816818bb62304c87d2/package.json"
+    },
+    {
+      "repository": "mussonindustrial/pyro",
+      "path": "package.json",
+      "sha": "b53da43a8d6c324e57c7f29a342c5b5a10a92d63",
+      "url": "https://github.com/mussonindustrial/pyro/blob/81a20a296861c8e2adb71b950666ba876d6bc32b/package.json"
+    },
+    {
+      "repository": "opentutor/opentutor-web-client",
+      "path": "package.json",
+      "sha": "77a5d2bd551e950ca1e713d100956a1de573c3cd",
+      "url": "https://github.com/opentutor/opentutor-web-client/blob/6c750b3e497a3810236a4ebbbb7efe291902d1c8/package.json"
+    },
+    {
+      "repository": "garyb9/shatter",
+      "path": "package.json",
+      "sha": "a12c59cbc5480ce5255b31d4f371fec978924d87",
+      "url": "https://github.com/garyb9/shatter/blob/828a8da011bd952eef7bb39049a30e92dfd5ec6b/package.json"
+    },
+    {
+      "repository": "JuditKaramazov/NoWhyLogs",
+      "path": "package.json",
+      "sha": "4c2d16cf991fb16d34be2150161b4b5a4fab3896",
+      "url": "https://github.com/JuditKaramazov/NoWhyLogs/blob/f759b8997b3cf48076099833cf89e8c0b3989412/package.json"
+    },
+    {
+      "repository": "simsieg/sleepjs",
+      "path": "package.json",
+      "sha": "db8c832c2faecb581eba6ecf37499155b5f44eb8",
+      "url": "https://github.com/simsieg/sleepjs/blob/6b1c982222cb98d38bee6b4e0899d6fe74578a75/package.json"
+    },
+    {
+      "repository": "Crossmint/agent-commerce-sample-app",
+      "path": "package.json",
+      "sha": "b9fa0a5cc0a875eff195c40376da71f89d543bcd",
+      "url": "https://github.com/Crossmint/agent-commerce-sample-app/blob/dd04890944fa80484d02179cf2395bd89ff1ab74/package.json"
+    },
+    {
+      "repository": "ofuton/maimodorun",
+      "path": "package.json",
+      "sha": "66de339a11dafdd1afbd7f7613276f6f95a7e776",
+      "url": "https://github.com/ofuton/maimodorun/blob/eddfe3d4f13c45b16985fa0eb4b6988dbd0bafc9/package.json"
+    },
+    {
+      "repository": "niraj-khatiwada/ultimate-nestjs-client",
+      "path": "package.json",
+      "sha": "6738586835730b0497b354f615e15bd181d8f1f5",
+      "url": "https://github.com/niraj-khatiwada/ultimate-nestjs-client/blob/938273d0e48d48030c934679a52b3d1ffebfb80d/package.json"
+    },
+    {
+      "repository": "friendliai/friendlilink",
+      "path": "package.json",
+      "sha": "26f78f9a55aab5f005f3fb27e3a9a282a64a08a7",
+      "url": "https://github.com/friendliai/friendlilink/blob/4cf235034c89189442ee27599a9b297f5fdb7203/package.json"
+    },
+    {
+      "repository": "meabed/mongoosastic-ts",
+      "path": "package.json",
+      "sha": "972405dde59805188959bd777909798affc15e36",
+      "url": "https://github.com/meabed/mongoosastic-ts/blob/f7baa4a549ab0ed45039a5fdaae625f285977529/package.json"
+    },
+    {
+      "repository": "paramsiddharth/aksharamukha.js",
+      "path": "package.json",
+      "sha": "7c9e028ae1f5e5409ecd49df814060917c1b9c23",
+      "url": "https://github.com/paramsiddharth/aksharamukha.js/blob/219e7c2c8b3f25d307b9addf688efb013308c736/package.json"
+    },
+    {
+      "repository": "transitive-bullshit/github-scraper",
+      "path": "package.json",
+      "sha": "62b5803a9a28517bda81b3c2764b2fbd9525d482",
+      "url": "https://github.com/transitive-bullshit/github-scraper/blob/01a8d0551b48c7b6e3a0da43d0ce004519dbcced/package.json"
+    },
+    {
+      "repository": "ArjunCodess/storyblok-mcp",
+      "path": "package.json",
+      "sha": "007084109aa7761037ed910fc93e793f2a2498a0",
+      "url": "https://github.com/ArjunCodess/storyblok-mcp/blob/3d4af0e43024140130835eb656d4e45fce57b6e2/package.json"
+    },
+    {
+      "repository": "rguiu/ai-agent-profiler",
+      "path": "package.json",
+      "sha": "320b4901ed587281d9fda1b70887815c06a35d6e",
+      "url": "https://github.com/rguiu/ai-agent-profiler/blob/dd8e37b1418153949e284d1bd63657ec8b331388/package.json"
+    },
+    {
+      "repository": "moonrailgun/saucer",
+      "path": "package.json",
+      "sha": "70b0a4e1a72fba88969b2e0f8ac5360ed885738d",
+      "url": "https://github.com/moonrailgun/saucer/blob/5d89a769adf819ffd16c2602c841fa5c9d766a14/package.json"
+    },
+    {
+      "repository": "0xIntuition/intuition-contracts-v2",
+      "path": "package.json",
+      "sha": "c773077e3dd88794de8633f8634dfaca19f66737",
+      "url": "https://github.com/0xIntuition/intuition-contracts-v2/blob/94bddae0869f8fbf1cfb4a137aeb78b7fe302fcb/package.json"
+    },
+    {
+      "repository": "timoyan/nextjs_fastify_boilerplate",
+      "path": "package.json",
+      "sha": "1a097fa5a35a3c6b4e7d2816435119fa3c63d988",
+      "url": "https://github.com/timoyan/nextjs_fastify_boilerplate/blob/b0f2638daa9ee80e5fb3cb30089f4df4b0c1dc9d/package.json"
+    },
+    {
+      "repository": "AngularFirebase/131-rxfire-stencil-todos",
+      "path": "package.json",
+      "sha": "fbbc8f776fec42573cbd78e700ebc04e1f8233c3",
+      "url": "https://github.com/AngularFirebase/131-rxfire-stencil-todos/blob/19ef9dc659536ad604e3456111274441c06f5bd7/package.json"
+    },
+    {
+      "repository": "hz199/react-admin-ts",
+      "path": "package.json",
+      "sha": "08234b7bdc32813fa67407e6c456e6f67305a9d5",
+      "url": "https://github.com/hz199/react-admin-ts/blob/d95419295b1c50c2779ac7f669289fdf14dc8769/package.json"
+    },
+    {
+      "repository": "mgcrea/fastify-session-sodium-crypto",
+      "path": "package.json",
+      "sha": "86e5e8e66beb6770efcaa1b5dd27de48b8c69c47",
+      "url": "https://github.com/mgcrea/fastify-session-sodium-crypto/blob/5385c81a728717aa748c7e215038d0bb0d6df7a7/package.json"
+    },
+    {
+      "repository": "afrinxnahar/email-assistant",
+      "path": "package.json",
+      "sha": "4477d6cf8ee8871b5c7188869ca722e4e9eb2318",
+      "url": "https://github.com/afrinxnahar/email-assistant/blob/3e3dc27ba8ae57c560588c2bc06b8d94d9b2bad6/package.json"
+    },
+    {
+      "repository": "airopshq/airops-js",
+      "path": "package.json",
+      "sha": "bd7156a6e9f9cedf4d1d94d6eca6bd86bd81545a",
+      "url": "https://github.com/airopshq/airops-js/blob/b5f641e631ba8c57e02ed9b72614d8e427d89de0/package.json"
+    },
+    {
+      "repository": "yq612/astro-paper-plus",
+      "path": "package.json",
+      "sha": "4346682e49c263ed422cbc9dc8531a3d41d05df5",
+      "url": "https://github.com/yq612/astro-paper-plus/blob/aee6fec87432d52d0ef0b2eceaeeffe1469dc1da/package.json"
+    },
+    {
+      "repository": "Resgrid/Dispatch",
+      "path": "package.json",
+      "sha": "817f258d208ddf75a5269a4dde07112876f001b2",
+      "url": "https://github.com/Resgrid/Dispatch/blob/e4141223ac1c31e86abd8615f3fca98d1137d790/package.json"
+    },
+    {
+      "repository": "drosi94/forest-restoration-ui",
+      "path": "package.json",
+      "sha": "ff2cb9d7a5d5d191c0bd104a002494c1ca7ba61d",
+      "url": "https://github.com/drosi94/forest-restoration-ui/blob/23a9894ef00d9f44b78cdaec0090f6cba8abe89f/package.json"
+    },
+    {
+      "repository": "cyntler/next-locales",
+      "path": "package.json",
+      "sha": "e1581364bacf70f2cb32c7552f764807d536c574",
+      "url": "https://github.com/cyntler/next-locales/blob/08e71387a5c412254e58a421d5e5e6263e59ad15/package.json"
+    },
+    {
+      "repository": "Funfunz/lumina-next",
+      "path": "package.json",
+      "sha": "028b87de83beaa39adfd1d4e2834ef07630a2b0f",
+      "url": "https://github.com/Funfunz/lumina-next/blob/e3d72a11de6e4b8ec1e89bcf91a995bc37ca077b/package.json"
+    },
+    {
+      "repository": "nwnwl/lanshan-blog",
+      "path": "package.json",
+      "sha": "85c0ae94727b6bd39752eb20e3620790237a9ead",
+      "url": "https://github.com/nwnwl/lanshan-blog/blob/40a4e042fd1b794b22085ac379ef9f613e35d87d/package.json"
+    },
+    {
+      "repository": "Mito-Ya-Baraka-Church/church-management-system",
+      "path": "package.json",
+      "sha": "256accb33db6e6b7b07de57c655f4b8515f774dd",
+      "url": "https://github.com/Mito-Ya-Baraka-Church/church-management-system/blob/bb649887eea1fedf7ab3c9d1e485f2e196480c60/package.json"
+    },
+    {
+      "repository": "aglabsid/nextalism",
+      "path": "package.json",
+      "sha": "c8f10be8ca2452b03aa30631d77ad23bbd88c8c2",
+      "url": "https://github.com/aglabsid/nextalism/blob/32eac3a41b5eaa28d1cf97c2291730254407e7f7/package.json"
+    },
+    {
+      "repository": "m0hill/datastar-kit",
+      "path": "package.json",
+      "sha": "831e14470a64a70fcdb21fff461298413263fb5b",
+      "url": "https://github.com/m0hill/datastar-kit/blob/3140602b496424aa5832b3d661fd4422be4ecfe7/package.json"
+    },
+    {
+      "repository": "kms254/hidock-mcp",
+      "path": "package.json",
+      "sha": "97bd07b34caad578c597a4548745d51211f1569f",
+      "url": "https://github.com/kms254/hidock-mcp/blob/f5df1fee61b89608d2bc7e4e722119fb30f28ec1/package.json"
+    },
+    {
+      "repository": "xhuandy666/AlgoPractice",
+      "path": "package.json",
+      "sha": "b59948ba947132c4195fd1c7264d26fb660a178d",
+      "url": "https://github.com/xhuandy666/AlgoPractice/blob/55a75c899263ebeb96b128a774834c4af07aeed3/package.json"
+    },
+    {
+      "repository": "Longhorn-Developers/Mobilize",
+      "path": "package.json",
+      "sha": "a91302fabf00c62da4a2d5aa20656732ed19eec7",
+      "url": "https://github.com/Longhorn-Developers/Mobilize/blob/89b9d293cf8672082e2a6ce308da9eccc116dfde/package.json"
+    },
+    {
+      "repository": "KenKaiii/kens-chrome-extension",
+      "path": "package.json",
+      "sha": "6823289f1d8d16d3b0af92d4cf34807f03bd0bdc",
+      "url": "https://github.com/KenKaiii/kens-chrome-extension/blob/6f2a78ce75061cc6d61b1a93edc944442b45a291/package.json"
+    },
+    {
+      "repository": "jaredpalmer/deeptweet",
+      "path": "package.json",
+      "sha": "91ab4ba81439a35b5790a29adbd887559d9c05ab",
+      "url": "https://github.com/jaredpalmer/deeptweet/blob/f51ad6fa5ac44759728213794f1e0b5237974c48/package.json"
+    },
+    {
+      "repository": "bennycode/trading212-api",
+      "path": "package.json",
+      "sha": "8f7e0c6dc2e0d7f87076c178cb0ca121ea7647d7",
+      "url": "https://github.com/bennycode/trading212-api/blob/774ef21c2cc84e758442c7bc2d9be98cac9e7985/package.json"
+    },
+    {
+      "repository": "cnrkuo/nekohuan.cyou",
+      "path": "package.json",
+      "sha": "9098622104e89f52c3acc2446859346ab98718fc",
+      "url": "https://github.com/cnrkuo/nekohuan.cyou/blob/9aae34a91a57bec20562f39e1a3f1b0a9e9ec68f/package.json"
+    },
+    {
+      "repository": "Esri/explore-mars",
+      "path": "package.json",
+      "sha": "317fde20d01d40b7cdf5f65da55d0a235178c09d",
+      "url": "https://github.com/Esri/explore-mars/blob/e94c12b349e7e8bf40f577ed094a5fdf5e52c34d/package.json"
+    },
+    {
+      "repository": "seyicoded/react-native-universal-payment-gateway",
+      "path": "package.json",
+      "sha": "167b1f67b1c605c74c67bb905bf5dff8b4a9ffd7",
+      "url": "https://github.com/seyicoded/react-native-universal-payment-gateway/blob/9f36fc15fa67606340f89d2f59b6d3c78d1aca5d/package.json"
+    },
+    {
+      "repository": "JanStevens/monster-mirror",
+      "path": "package.json",
+      "sha": "43bd53bf40dc3ed8c7aa0b7119db0ee804885874",
+      "url": "https://github.com/JanStevens/monster-mirror/blob/5d097bb830820e3330f8f48f6a2cd221011ca9d1/package.json"
+    },
+    {
+      "repository": "uwdata/draco-tuner",
+      "path": "package.json",
+      "sha": "7d02e416691bfa704932a1cb0fd2072f3a36b259",
+      "url": "https://github.com/uwdata/draco-tuner/blob/14f724d780c5900e4f3c367fdc873d8623ed656a/package.json"
+    },
+    {
+      "repository": "agentforcezone/agentforce-adk",
+      "path": "package.json",
+      "sha": "53b5a773babfb6bc1c83291abab6181a3c56eda4",
+      "url": "https://github.com/agentforcezone/agentforce-adk/blob/c17765bfad9765ad47c62250dc74677dd0ae77c7/package.json"
+    },
+    {
+      "repository": "timhanlon/durable-graphql",
+      "path": "package.json",
+      "sha": "858f624a39ff81b1a48543d1c4fa6a1d247a58d9",
+      "url": "https://github.com/timhanlon/durable-graphql/blob/0a1f107778036dc3839632e2e67d6cf2f43ce6c5/package.json"
+    },
+    {
+      "repository": "thisdot/vue-workshop-v3",
+      "path": "package.json",
+      "sha": "cda3a32b09b259ed5682d0f73a43fbf71273ea0a",
+      "url": "https://github.com/thisdot/vue-workshop-v3/blob/3de2f76117afbe70b9b7100f6dd5caccb17ef6cd/package.json"
+    },
+    {
+      "repository": "anacarolinaarellano/help-women",
+      "path": "package.json",
+      "sha": "269a41bc5b42b340c2adbe2577563881568744e1",
+      "url": "https://github.com/anacarolinaarellano/help-women/blob/3a5c0dd21e95fd3925b2074acb511c16889f2dcf/package.json"
+    },
+    {
+      "repository": "RohanShrivastava08/GitSight-AI-Analyzer",
+      "path": "package.json",
+      "sha": "bb25f7ad5c5373dd1e462b4c4c01e94716df8d3b",
+      "url": "https://github.com/RohanShrivastava08/GitSight-AI-Analyzer/blob/f2e3a8113e36aead08d25d29d3884c6a266121ca/package.json"
+    },
+    {
+      "repository": "NextPhish/next-phish",
+      "path": "package.json",
+      "sha": "512bf056f3b25ee47b09ac4353f0005d52389d47",
+      "url": "https://github.com/NextPhish/next-phish/blob/490010430bf42a155e56189140b785c3b60fb7cf/package.json"
+    },
+    {
+      "repository": "chocofamilyme/choco-ui",
+      "path": "package.json",
+      "sha": "0bdfc8cce123d2b59aaba5d339c5e019b36e1bb8",
+      "url": "https://github.com/chocofamilyme/choco-ui/blob/5d706abe9a8af2593d1b43aa59affbc22d9540b4/package.json"
+    },
+    {
+      "repository": "hezhengxu2018/silver-formily",
+      "path": "package.json",
+      "sha": "b93d68d977ebbe7a9c4aa40bbe001bafa0e436f8",
+      "url": "https://github.com/hezhengxu2018/silver-formily/blob/60253a613ee9200e0f73b5c2bded0f8efd3c253b/package.json"
+    },
+    {
+      "repository": "NewEconoLab/NNSDEX-pc-react",
+      "path": "package.json",
+      "sha": "c71912a22d6ce4f2df00466de3cefcec5f16dc2a",
+      "url": "https://github.com/NewEconoLab/NNSDEX-pc-react/blob/0eee9b002e6153424255ebb81455b72d007d31f5/package.json"
+    },
+    {
+      "repository": "wangfenghuan/ai-draw-io-fronted",
+      "path": "package.json",
+      "sha": "df7529524ca78988da75787229fb208e91e699a8",
+      "url": "https://github.com/wangfenghuan/ai-draw-io-fronted/blob/03fbb52c51cdbec652651fb372d0a9ec18306c48/package.json"
+    },
+    {
+      "repository": "mgscreativa/react-native-code-push-expo-plugin-managed-workflow",
+      "path": "package.json",
+      "sha": "ec8eb8001b181403c8fbd34342d7e6bfc7c16ece",
+      "url": "https://github.com/mgscreativa/react-native-code-push-expo-plugin-managed-workflow/blob/b0f79d5bbc0018a53fddc0d19e5b277245ce5043/package.json"
+    },
+    {
+      "repository": "ReTable/forge",
+      "path": "package.json",
+      "sha": "00ea55227e581cc29b3dc82ac815c43b8303d681",
+      "url": "https://github.com/ReTable/forge/blob/92116e155678da32f8d739fbc51f9407d29a0e82/package.json"
+    }
+  ]
+}

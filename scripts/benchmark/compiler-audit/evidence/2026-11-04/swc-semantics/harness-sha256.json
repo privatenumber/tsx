@@ -1,0 +1,4 @@
+{
+  "scripts/benchmark/compiler-audit/transform.mjs": "d01276c2145e1e6adc71ea555bf514fdecacb554d1f7dde55bf5a1cdf161ca8b",
+  "scripts/benchmark/compiler-audit/swc-loader.mjs": "c6646a1737d541cf63afe5c1581bc6b06a99a6b80f4d2b249b0b77901d99f615"
+}

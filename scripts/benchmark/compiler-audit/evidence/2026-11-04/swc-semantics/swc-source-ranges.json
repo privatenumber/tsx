@@ -1,0 +1,66 @@
+[
+  {
+    "repository": "swc-project/swc",
+    "ref": "v1.16.21",
+    "path": "packages/types/index.ts",
+    "sourceSha256": "1e13ecb580c95aa7ace27526dc0f9d30b1c37bf4134f4660334e9ae846371a8f",
+    "excerpts": [
+      {
+        "firstLine": 628,
+        "lastLine": 645
+      },
+      {
+        "firstLine": 1148,
+        "lastLine": 1184
+      },
+      {
+        "firstLine": 1356,
+        "lastLine": 1383
+      }
+    ]
+  },
+  {
+    "repository": "swc-project/swc",
+    "ref": "v1.16.21",
+    "path": "crates/swc/src/config/mod.rs",
+    "sourceSha256": "0966ade5fbcb63618261527330f84ef042884ff68d2aba6303e4d35b0f37b41c",
+    "excerpts": [
+      {
+        "firstLine": 2258,
+        "lastLine": 2284
+      },
+      {
+        "firstLine": 2360,
+        "lastLine": 2389
+      }
+    ]
+  },
+  {
+    "repository": "swc-project/swc",
+    "ref": "v1.16.21",
+    "path": "crates/swc_ecma_transforms_optimization/src/inline_globals.rs",
+    "sourceSha256": "eccd4795e222ead8d84880435d74ca4047daa04e1ad3c8e79f4a4e7019a44ce2",
+    "excerpts": [
+      {
+        "firstLine": 59,
+        "lastLine": 81
+      }
+    ]
+  },
+  {
+    "repository": "swc-project/swc",
+    "ref": "v1.16.21",
+    "path": "crates/swc_ecma_transforms_module/src/common_js.rs",
+    "sourceSha256": "97494170812ac1494ba46f83ecde964314851331b36a1a6e48bef18f82017f27",
+    "excerpts": [
+      {
+        "firstLine": 146,
+        "lastLine": 153
+      },
+      {
+        "firstLine": 159,
+        "lastLine": 291
+      }
+    ]
+  }
+]

@@ -6,17 +6,16 @@ Collected 2026-11-04 for the [platform-policy proposal](../../../../../../notes/
 
 Every `esbuild__*.json` file is the raw response for one of `esbuild@0.28.0`'s 26 optional packages. Dates are fixed at 2026-10-01 through 2026-10-31 inclusive. Counts include all versions of that platform package. The collection used six concurrent requests. No package was installed.
 
-Reproduce in a new empty directory:
+Save as `reproduce.mjs` in a new empty directory and run `node reproduce.mjs` (Node 22+). Rerunning on 2026-11-06 reproduced all 26 retained files byte for byte:
 
-```python
-import json
-import urllib.request
-from pathlib import Path
+```js
+import fs from 'node:fs';
 
-manifest = json.loads(urllib.request.urlopen('https://registry.npmjs.org/esbuild/0.28.0').read())
-for name in manifest['optionalDependencies']:
-    data = urllib.request.urlopen('https://api.npmjs.org/downloads/point/2026-10-01:2026-10-31/' + name).read()
-    Path(name.replace('/', '__').lstrip('@') + '.json').write_bytes(data)
+const manifest = await (await fetch('https://registry.npmjs.org/esbuild/0.28.0')).json();
+for (const name of Object.keys(manifest.optionalDependencies)) {
+	const response = await fetch(`https://api.npmjs.org/downloads/point/2026-10-01:2026-10-31/${name}`);
+	fs.writeFileSync(`${name.replace('/', '__').replace(/^@/, '')}.json`, Buffer.from(await response.arrayBuffer()));
+}
 ```
 
 ## Issues and discussions
