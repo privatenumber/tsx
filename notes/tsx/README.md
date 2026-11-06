@@ -21,4 +21,5 @@ Cross-tool synthesis, tsx decisions, compatibility boundaries, and implementatio
 | [commonjs-usage-sample.md](./commonjs-usage-sample.md) | Public-project pilot, package scopes, ESM syntax, and sampling limitations |
 | [compiler-measurements.md](./compiler-measurements.md) | Reproducible transform timing, memory, runtime semantics, and tsconfig probes |
 | [native-stripping-measurements.md](./native-stripping-measurements.md) | Native stripping API versus full-process startup, cache boundaries, and comparison limits |
+| [esm-first-experiment.md](./esm-first-experiment.md) | Test breakage and startup timing with `require(esm)` instead of CommonJS conversion, with and without Oxc |
 | [native-gate-evaluation.md](./native-gate-evaluation.md) | Native-strip eligibility counterexamples and cross-version measurement evidence |

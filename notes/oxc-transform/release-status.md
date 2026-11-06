@@ -30,6 +30,11 @@ The [reproducible 0.157.0 probes](../tsx/compiler-measurements.md) passed 10/16 
 
 The [standalone namespace reproduction](../../scripts/benchmark/compiler-audit/evidence/2026-11-04/oxc-namespace/result.json), rerun on 2026-11-04 with native 0.157.0 and Node 26.13.0/macOS arm64, confirms `expected: 2`, `actual: 1`. The API also emits `Warning: Namespaces exporting non-const are not supported by Oxc`. Its linked [documentation](https://oxc.rs/docs/guide/usage/transformer/typescript.html#partial-namespace-support), accessed the same day, explicitly excludes exported `let`/`var`. This is a documented TypeScript compatibility gap. It is independent of CommonJS output and remains relevant under ESM-first loading.
 
+Two further 0.157.0 differences surfaced in the [ESM-first experiment](../tsx/esm-first-experiment.md), verified on 2026-11-06 with Node 24.15.0:
+
+- `jsx: { runtime: 'classic', pragma: 'h', pragmaFrag: 'null' }` on `<>hi</>` emits `h(React.Fragment, null, "hi")` with no diagnostic. Oxc silently replaces the `null` fragment factory with its default. With the same factory settings, TypeScript 5.5.2 `transpileModule` and esbuild 0.28.0 both emit `h(null, null, "hi")`.
+- With `sourcemap: true`, `export const named: string = (function named() {}).name;` produces a map whose `names` array is empty. esbuild 0.28.0 records `["named"]` for the same input.
+
 The adapter explicitly maps `useDefineForClassFields`, `verbatimModuleSyntax`, legacy decorators/metadata, and classic JSX factory options. Oxc is a transformer rather than a checker, so strict null checking, declaration diagnostics, and project-resolution parity do not follow from this API. One mapped throw resolves to original source line 3 under Node in ESM mode; this does not prove complete source-map composition.
 
 On the 8,379-byte ES2022 fixture, first/warmed ESM transformation measured 3.70/0.131 ms. Process RSS grew from 53.5 to 57.2 MiB between 1,000 and 5,000 transforms. These measurements cover only the exposed transform operation. See the [tsx assessment](../tsx/typescript-tooling.md) for integration conclusions.
