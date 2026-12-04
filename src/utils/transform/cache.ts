@@ -48,9 +48,35 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 		this.initialized = true;
 
 		setImmediate(() => {
-			this.expireDiskCache().catch(noop);
+			if (this.claimDiskCacheExpiry()) {
+				this.expireDiskCache().catch(noop);
+			}
 			this.removeOldCacheDirectory().catch(noop);
 		}).unref();
+	}
+
+	/**
+	 * Scanning the cache directory keeps the process alive until it finishes,
+	 * and the directory is shared by every tsx process of the user, so it can
+	 * be very large. Entries only expire when the time unit changes, so one
+	 * scan per time unit (across all processes) is enough.
+	 *
+	 * The stamp file sits next to the cache directory so it's never scanned.
+	 */
+	private claimDiskCacheExpiry() {
+		const stampPath = `${this.cacheDirectory}.expiry`;
+		const time = String(getTime());
+		try {
+			if (fs.readFileSync(stampPath, 'utf8') === time) {
+				return false;
+			}
+		} catch {}
+
+		try {
+			fs.writeFileSync(stampPath, time);
+		} catch {}
+
+		return true;
 	}
 
 	override get(key: string) {

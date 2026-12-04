@@ -192,6 +192,44 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		expect(await fixture.readdir('cache')).toStrictEqual([]);
 	});
 
+	await test('expires the disk cache once per time unit across instances', async () => {
+		const time = getTime();
+		const firstExpired = `${time - 8}-${getKey(0)}`;
+		const secondExpired = `${time - 8}-${getKey(1)}`;
+		await using fixture = await createFixture({
+			[`cache/${firstExpired}`]: '{}',
+		});
+		const cacheDirectory = fixture.getPath('cache');
+		const oldCacheDirectory = fixture.getPath('old-cache');
+		using expireDiskCache = spyOn(FileCache.prototype, 'expireDiskCache');
+		using dateNow = spyOn(Date, 'now');
+		dateNow.willCall(() => time * 1e8);
+
+		const writeWithNewInstance = async (index: number) => {
+			const cache = new FileCache<CacheValue>(cacheDirectory, oldCacheDirectory);
+			cache.set(getKey(index), { value: 'value' });
+			await waitForImmediate();
+			await Promise.all(expireDiskCache.returns);
+		};
+
+		await writeWithNewInstance(2);
+		expect(expireDiskCache.callCount).toBe(1);
+		expect(await fixture.exists(`cache/${firstExpired}`)).toBe(false);
+
+		// Later processes in the same time unit skip the scan
+		await fixture.writeFile(`cache/${secondExpired}`, '{}');
+		await writeWithNewInstance(3);
+		await writeWithNewInstance(4);
+		expect(expireDiskCache.callCount).toBe(1);
+		expect(await fixture.exists(`cache/${secondExpired}`)).toBe(true);
+
+		// The next time unit scans again
+		dateNow.willCall(() => (time + 1) * 1e8);
+		await writeWithNewInstance(5);
+		expect(expireDiskCache.callCount).toBe(2);
+		expect(await fixture.exists(`cache/${secondExpired}`)).toBe(false);
+	});
+
 	await test('preserves concurrent writes from separate cache instances', async () => {
 		await using fixture = await createFixture();
 		const cacheDirectory = fixture.getPath('cache');
