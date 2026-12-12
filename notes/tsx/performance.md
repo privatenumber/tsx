@@ -50,6 +50,12 @@ Benchmarks are for manual comparison. A pull request that changes a hot path run
 
 Repeat a run when the difference between builds is near the spread of one build's samples.
 
+## Watch restarts on macOS
+
+Count listeners and close callbacks per path when checking `tsx watch` with a fixed import graph. A stable native stream count can hide a leak: [chokidar 3.6.0 shares FSEvents streams but adds a listener for each registration](https://github.com/paulmillr/chokidar/blob/3.6.0/lib/fsevents-handler.js#L107-L177). Each child reports its imports again, so [the parent](../../src/watch/dependencies.ts) deduplicates paths for the lifetime of each FSEvents watcher.
+
+Check recovery with imports in two directories on the same watcher. Delete one file, recreate it, press Return, then edit it again. Repeat with both imports explicitly negated by `--include` to exercise the separate dependency watcher. [Chokidar closes removed files on fallback backends and can automatically watch the parent when only one directory is tracked](https://github.com/paulmillr/chokidar/blob/3.6.0/index.js#L841-L939). A single-directory test can therefore miss a lost watch if the parent suppresses repeated registrations on `fs.watch` or polling.
+
 ## Example: namespaced `tsx.require()` parent
 
 Making the ESM build of `tsx/cjs/api` work introduced a synthetic parent module for each call. Results stayed correct, so every existing test passed. Compared with the base build, builtin `tsx.require.resolve()` became about 4× slower and cached `tsx.require()` about 2× slower. Caching the parent per caller restored base-build timings. The work-counting test above now covers it ([decision](./module-resolution.md#namespaced-tsxrequire-parent)).

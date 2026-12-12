@@ -10,6 +10,7 @@ import { ptyShell, isWindows } from '../utils/pty-shell/index.js';
 import { processInteract } from '../utils/process-interact.js';
 import { createPackageJson } from '../fixtures.js';
 import { startChild } from '../../src/watch/child-process.js';
+import { createDependencyAdder } from '../../src/watch/dependencies.js';
 
 const clearScreenSequence = '\u001Bc';
 const quoteShellArgument = (
@@ -17,6 +18,30 @@ const quoteShellArgument = (
 ) => `'${argument.replaceAll("'", String.raw`'"'"'`)}'`;
 
 export const watch = ({ tsx, path: nodePath }: NodeApis) => describe('watch', async () => {
+	await test('registers each FSEvents dependency once per watcher but allows fallback recovery', () => {
+		const registrations: string[] = [];
+		const watcher = {
+			options: { useFsEvents: true },
+			add: (filePath: string) => {
+				registrations.push(filePath);
+			},
+		};
+		const add = createDependencyAdder(watcher, ['index.js']);
+		const override = createDependencyAdder({ ...watcher });
+		for (let boot = 0; boot < 3; boot += 1) {
+			add('index.js');
+			add('lib/a.js');
+			override('index.js');
+		}
+		expect(registrations).toStrictEqual(['lib/a.js', 'index.js']);
+
+		watcher.options.useFsEvents = false;
+		const fallback = createDependencyAdder(watcher);
+		fallback('lib/b.js');
+		fallback('lib/b.js');
+		expect(registrations.slice(2)).toStrictEqual(['lib/b.js', 'lib/b.js']);
+	});
+
 	await describe('child lifecycle', async () => {
 		await test('retains the spawn error instead of inventing an exit code', async () => {
 			const runner = startChild(() => spawn(`${nodePath}-missing-watch-test-executable`));

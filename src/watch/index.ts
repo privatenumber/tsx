@@ -13,6 +13,7 @@ import {
 } from '../remove-argv-flags.js';
 import { createIpcServer } from '../utils/ipc/server.js';
 import { startChild } from './child-process.js';
+import { createDependencyAdder } from './dependencies.js';
 import {
 	clearScreen,
 	debounce,
@@ -122,8 +123,7 @@ export const watchCommand = command({
 		return `${event}:${pathKey}`;
 	};
 	const literalWatchPaths = argv._.map(filePath => path.resolve(filePath));
-	let literalWatcher: FSWatcher;
-	let dependencyOverrideWatcher: FSWatcher | undefined;
+	let addOverride: ReturnType<typeof createDependencyAdder> | undefined;
 	let watchersReady = false;
 	const recentWatchEvents = new Map<string, {
 		source: 'include' | 'literal';
@@ -165,18 +165,19 @@ export const watchCommand = command({
 
 			if (path.isAbsolute(dependencyPath)) {
 				if (exactNegatedIncludes.has(getPathKey(dependencyPath))) {
-					if (!dependencyOverrideWatcher) {
-						dependencyOverrideWatcher = new FSWatcher({
+					if (!addOverride) {
+						const dependencyOverrideWatcher = new FSWatcher({
 							...watchOptions,
 							disableGlobbing: true,
 						});
 						dependencyOverrideWatcher.on('all', (event, filePath) => {
 							handleWatchEvent('literal', event, filePath);
 						});
+						addOverride = createDependencyAdder(dependencyOverrideWatcher);
 					}
-					dependencyOverrideWatcher.add(dependencyPath);
+					addOverride(dependencyPath);
 				} else {
-					literalWatcher.add(dependencyPath);
+					addDependency(dependencyPath);
 				}
 			}
 		}
@@ -312,7 +313,7 @@ export const watchCommand = command({
 		recentWatchEvents.set(eventKey, eventRecord);
 		reRun(event, filePath);
 	};
-	literalWatcher = new FSWatcher({
+	const literalWatcher = new FSWatcher({
 		...watchOptions,
 		disableGlobbing: true,
 	});
@@ -324,6 +325,7 @@ export const watchCommand = command({
 	});
 	const watcherReadyPromises = [waitForReady(literalWatcher)];
 	literalWatcher.add(literalWatchPaths);
+	const addDependency = createDependencyAdder(literalWatcher, literalWatchPaths);
 	if (options.include.some(includePattern => !includePattern.startsWith('!'))) {
 		const includeWatcher = new FSWatcher(watchOptions);
 		includeWatcher.on('all', (event, filePath) => {
