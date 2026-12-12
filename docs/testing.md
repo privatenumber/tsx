@@ -41,17 +41,13 @@ tsx executes tests without type checking them. Run [TypeScript type checking](./
 
 ## Discover test files
 
-::: warning Automatic discovery can select the wrong files
-The discovery glob can miss hyphenated test names and include unintended names. Select test files explicitly until [the discovery issue](https://github.com/privatenumber/tsx/issues/866) is resolved.
-:::
-
-Pass explicit test file paths, as in the example above, to select the files you want to run. When you omit paths, tsx supplies the following glob on [Node.js versions with test glob support](./compatibility.md#test-discovery):
+On [Node.js 21 and later](./compatibility.md#test-discovery), run `npx tsx --test` without file paths to discover tests. Node.js matches this glob from the working directory:
 
 ```text
-**/{test,test/**/*,test-*,*[.-_]test}.?(c|m)@(t|j)s
+**/{test,test/**/*,test-*,*[-._]test}.?(c|m)@(t|j)s
 ```
 
-Node.js interprets this glob from the working directory using its own glob matching. Until the issue is resolved, use the explicit-file command above rather than relying on this pattern to select your tests.
+For example, `sum-test.ts`, `sum.test.ts`, `sum_test.ts`, and `test/sum.ts` all match. To run specific tests or use an earlier Node.js version, pass file paths as in the example above.
 
 ## Configure the test runner
 

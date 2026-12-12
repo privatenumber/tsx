@@ -13,15 +13,9 @@ Import `require` from `tsx/cjs/api`, or access it through `require('tsx/cjs/api'
 | `tsx.require(id, fromFile)` | Required `id: string`, required `fromFile: string \| URL` | Module exports, synchronously |
 | `tsx.require.resolve(id, fromFile, options?)` | Same required arguments; optional `options: { paths?: string[] }` | Resolved cache key as a string, without evaluating the module |
 
-`fromFile` is the importing file's absolute path, file URL string, or `URL`. Pass `__filename` from CommonJS or `import.meta.url` from ESM. Relative requests resolve from that file, not the working directory. Bare package requests do not use `fromFile` to establish a package search context. `options.paths` is omitted by default and supplies Node.js's optional package search paths.
+`fromFile` is the importing file's absolute path, file URL string, or `URL`. Pass `__filename` from CommonJS or `import.meta.url` from ESM.
 
-Use the CommonJS entry for the resolver examples below. The named export in `config.cts` is available as `.port` on the returned exports.
-
-<a id="resolver-limitation"></a>
-
-::: warning ESM resolver limitation
-Calling `.resolve()` through the ESM-imported API currently throws `ReferenceError: module is not defined`. Use the CommonJS `require('tsx/cjs/api')` entry when resolution is needed. This temporary workaround is tracked in [issue #865](https://github.com/privatenumber/tsx/issues/865).
-:::
+Both functions resolve relative paths and look up packages from `fromFile` by default. To specify other starting directories for package lookup, pass `options.paths` to `.resolve()`.
 
 The exported function also exposes these CommonJS properties:
 
@@ -82,22 +76,25 @@ Create this file beside the same `config.cts`:
 import { require as tsxRequire } from 'tsx/cjs/api'
 
 const loaded = tsxRequire('./config.cts', import.meta.url)
+const resolvedPath = tsxRequire.resolve('./config.cts', import.meta.url)
 console.log(loaded.port)
+console.log(resolvedPath)
 ```
 
 ```sh
 node ./load.mjs
 ```
 
-It prints:
+Expected output excerpt, with project-dependent path and namespace:
 
 ```text
 3000
+/…/config.cts?namespace=…
 ```
 
 ## Caching and lifetime
 
-The API lazily creates a namespace and reuses it for subsequent calls. Requiring the same resolved file again returns its cached exports. Use the CommonJS entry's `tsx.require.resolve()` to obtain the exact namespaced cache key rather than constructing one yourself.
+The API lazily creates a namespace and reuses it for subsequent calls. Requiring the same resolved file again returns its cached exports. Use `tsx.require.resolve()` to obtain the exact namespaced cache key rather than constructing one yourself.
 
 There is no unregister method on `tsx.require()`. Its scoped registration remains available for later calls from loaded code. Use [scoped CommonJS registration](./register-cjs.md#scoped-registration) if you need a separate namespace and explicit cleanup.
 

@@ -55,7 +55,7 @@ The `--no-warnings` flag configures Node.js. The script receives `--name` and `A
 | Option | Type | Default | Purpose |
 | --- | --- | --- | --- |
 | `--tsconfig <path>` | String | Not set; detect from the working directory | Use a [custom TypeScript configuration](./typescript.md#custom-tsconfig-json-path). |
-| `--no-cache` | Boolean | `false` | Disable caching of transformed code. |
+| `--no-cache` | Boolean | `false` | Disable the disk cache. tsx still caches transformed code in memory for the life of the process. |
 | `--help`, `-h` | Boolean | `false` | Show tsx and Node.js CLI help. |
 | `--version`, `-v` | Boolean | `false` | Show the tsx and Node.js versions. |
 

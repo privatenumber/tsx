@@ -54,7 +54,7 @@ The script path is a required string. Arguments after it are passed to the scrip
 | `--ignore <path or glob>` | Repeatable string | No additional exclusions | Deprecated alias for `--exclude`. |
 | `--clear-screen` | Boolean | `true` | Clear terminal output before a rerun; set `--clear-screen=false` to retain output. |
 | `--tsconfig <path>` | String | Not set; detect from the working directory | Use a [custom TypeScript configuration](./typescript.md#custom-tsconfig-json-path). |
-| `--no-cache` | Boolean | `false` | Disable caching of transformed code. |
+| `--no-cache` | Boolean | `false` | Disable the disk cache. tsx still caches transformed code in memory for the life of each run. |
 
 ### Including files to watch
 

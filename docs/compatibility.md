@@ -23,7 +23,7 @@ For supported versions below that boundary, the older Node.js preload form is `n
 
 ## Test discovery {#test-discovery}
 
-On Node.js 21 and later, tsx supplies a TypeScript-aware glob when `--test` has no file arguments. On earlier versions, select TypeScript test files explicitly. Even where discovery is supported, [a filename-matching bug](./testing.md#discover-test-files) makes explicit file selection the reliable choice.
+On Node.js 21 and later, tsx supplies a [TypeScript-aware glob](./testing.md#discover-test-files) when `--test` has no file arguments. On earlier versions, select TypeScript test files explicitly.
 
 ## TypeScript compiler {#typescript-compiler}
 

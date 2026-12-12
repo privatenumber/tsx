@@ -20,9 +20,7 @@ Without a namespace, the return value is `unregister: () => void`. With a namesp
 | `api.resolve(id, fromFile, options?)` | Same required arguments; optional `options: { paths?: string[] }` | Resolved cache key as a string, without loading |
 | `api.unregister()` | None | `void` |
 
-`fromFile` is the importing file's absolute path, file URL string, or `URL`. Relative requests resolve from that file. `options.paths` is omitted by default and supplies Node.js's optional package search paths.
-
-The ESM-imported registration API shares the [temporary resolver limitation](./tsx-require.md#resolver-limitation).
+`fromFile` is the importing file's absolute path, file URL string, or `URL`. Both `api.require()` and `api.resolve()` resolve relative paths and look up packages from `fromFile` by default. To specify other starting directories for package lookup, pass `options.paths` to `api.resolve()`.
 
 ## Usage
 
