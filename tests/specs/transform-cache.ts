@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { setImmediate as waitForImmediate } from 'node:timers/promises';
 import { describe, test, expect } from 'manten';
 import { createFixture } from 'fs-fixture';
+import { execaNode } from 'execa';
 import { spyOn } from 'tinyspy';
 import { FileCache } from '../../src/utils/transform/cache.js';
 
@@ -13,11 +14,36 @@ const getTime = () => Math.floor(Date.now() / 1e8);
 const getKey = (index: number) => index.toString(16).padStart(40, '0');
 
 export const transformCacheSpec = () => describe('transform cache', async () => {
+	await test('preserves unrelated files in the legacy temp directory', async () => {
+		await using fixture = await createFixture({
+			'tsx/unrelated.txt': 'keep',
+			'entry.ts': 'const value: number = 1; setTimeout(() => console.log(value), 200);',
+		});
+		const temporaryDirectory = fixture.path;
+		const { stdout } = await execaNode(fixture.getPath('entry.ts'), {
+			nodeOptions: ['--import', new URL('../../dist/loader.mjs', import.meta.url).toString()],
+			env: {
+				TMPDIR: temporaryDirectory,
+				TMP: temporaryDirectory,
+				TEMP: temporaryDirectory,
+				TSX_DISABLE_CACHE: undefined,
+				NODE_OPTIONS: undefined,
+			},
+		});
+
+		expect(stdout).toBe('1');
+		const temporaryEntries = await fixture.readdir('.');
+		const cacheDirectory = temporaryEntries.find(name => name.startsWith('tsx-'));
+		expect(cacheDirectory).toBeDefined();
+		const cacheEntries = await fixture.readdir(`${cacheDirectory}`);
+		expect(cacheEntries.length).toBeGreaterThan(0);
+		expect(await fixture.readFile('tsx/unrelated.txt', 'utf8')).toBe('keep');
+	});
+
 	await test('does not call readdirSync during lookup', async () => {
 		await using fixture = await createFixture();
 		const cache = new FileCache<CacheValue>(
 			fixture.getPath('cache'),
-			fixture.getPath('old-cache'),
 		);
 		using readDirectory = spyOn(fs, 'readdirSync');
 
@@ -26,18 +52,14 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 	});
 
 	await test('does not create or maintain directories for read-only misses', async () => {
-		await using fixture = await createFixture({
-			'old-cache/sentinel': '',
-		});
+		await using fixture = await createFixture();
 		const cache = new FileCache<CacheValue>(
 			fixture.getPath('cache'),
-			fixture.getPath('old-cache'),
 		);
 
 		expect(cache.get(getKey(0))).toBeUndefined();
 		await waitForImmediate();
 		expect(await fixture.exists('cache')).toBe(false);
-		expect(await fixture.exists('old-cache/sentinel')).toBe(true);
 	});
 
 	await test('finds a warm entry among many unrelated entries', async () => {
@@ -54,7 +76,6 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		await using fixture = await createFixture(files);
 		const cache = new FileCache<CacheValue>(
 			fixture.getPath('cache'),
-			fixture.getPath('old-cache'),
 		);
 
 		expect(cache.get(targetKey)).toStrictEqual({ value: 'target' });
@@ -73,7 +94,6 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		});
 		const cache = new FileCache<CacheValue>(
 			fixture.getPath('cache'),
-			fixture.getPath('old-cache'),
 		);
 
 		expect(cache.get(invalidTimeKey)).toBeUndefined();
@@ -90,7 +110,6 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		});
 		const cache = new FileCache<CacheValue>(
 			fixture.getPath('cache'),
-			fixture.getPath('old-cache'),
 		);
 
 		expect(cache.get(key)).toStrictEqual({ value: 'older valid' });
@@ -107,7 +126,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 			[`cache/${time}-${getKey(4)}`]: 'invalid JSON',
 			[`cache/${time - 8}-${getKey(4)}`]: JSON.stringify({ value: 'expired fallback' }),
 		});
-		const cache = new FileCache<CacheValue>(fixture.getPath('cache'), fixture.getPath('old-cache'));
+		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
 
 		expect(cache.get(getKey(1))).toStrictEqual({ value: 'live' });
 		expect(cache.get(getKey(2))).toBeUndefined();
@@ -122,7 +141,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 			[`cache/${time - 7}-${getKey(2)}`]: JSON.stringify({ value: 'boundary' }),
 			[`cache/${time + 1}-${getKey(3)}`]: JSON.stringify({ value: 'next' }),
 		});
-		const cache = new FileCache<CacheValue>(fixture.getPath('cache'), fixture.getPath('old-cache'));
+		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
 		using dateNow = spyOn(Date, 'now');
 		dateNow.willCall(() => time * 1e8);
 		expect(cache.get(getKey(2))).toStrictEqual({ value: 'boundary' });
@@ -142,7 +161,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 			[`cache/${time - 1}-${key}`]: JSON.stringify({ value: 'older' }),
 			[`cache/${time}-${key}`]: JSON.stringify({ value: 'newest' }),
 		});
-		const cache = new FileCache<CacheValue>(fixture.getPath('cache'), fixture.getPath('old-cache'));
+		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
 
 		const value = cache.get(key);
 		expect(value).toStrictEqual({ value: 'newest' });
@@ -172,7 +191,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		files[`cache/${directory}/sentinel`] = '';
 		preserved.push(directory);
 		await using fixture = await createFixture(files);
-		const cache = new FileCache<CacheValue>(fixture.getPath('cache'), fixture.getPath('old-cache'));
+		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
 
 		await cache.expireDiskCache();
 		const remaining = await fixture.readdir('cache');
@@ -184,7 +203,6 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		await using fixture = await createFixture();
 		const cache = new FileCache<CacheValue>(
 			fixture.getPath('cache'),
-			fixture.getPath('old-cache'),
 		);
 
 		await cache.expireDiskCache();
@@ -195,10 +213,9 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 	await test('preserves concurrent writes from separate cache instances', async () => {
 		await using fixture = await createFixture();
 		const cacheDirectory = fixture.getPath('cache');
-		const oldCacheDirectory = fixture.getPath('old-cache');
-		const firstCache = new FileCache<CacheValue>(cacheDirectory, oldCacheDirectory);
-		const secondCache = new FileCache<CacheValue>(cacheDirectory, oldCacheDirectory);
-		const reader = new FileCache<CacheValue>(cacheDirectory, oldCacheDirectory);
+		const firstCache = new FileCache<CacheValue>(cacheDirectory);
+		const secondCache = new FileCache<CacheValue>(cacheDirectory);
+		const reader = new FileCache<CacheValue>(cacheDirectory);
 		expect(reader.get(getKey(1))).toBeUndefined();
 		expect(reader.get(getKey(2))).toBeUndefined();
 

@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import { readJsonFile } from '../read-json-file.js';
 import { tmpdir } from '../temporary-directory.js';
 import type { Transformed } from './apply-transformers.js';
@@ -24,18 +23,11 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	 */
 	cacheDirectory: string;
 
-	// Maintained so we can remove it on Windows
-	oldCacheDirectory: string;
-
 	private initialized = false;
 
-	constructor(
-		cacheDirectory = tmpdir,
-		oldCacheDirectory = path.join(os.tmpdir(), 'tsx'),
-	) {
+	constructor(cacheDirectory = tmpdir) {
 		super();
 		this.cacheDirectory = cacheDirectory;
-		this.oldCacheDirectory = oldCacheDirectory;
 	}
 
 	private initialize() {
@@ -49,7 +41,6 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 
 		setImmediate(() => {
 			this.expireDiskCache().catch(noop);
-			this.removeOldCacheDirectory().catch(noop);
 		}).unref();
 	}
 
@@ -125,28 +116,6 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 		}
 
 		await Promise.all(deletions);
-	}
-
-	async removeOldCacheDirectory() {
-		try {
-			const exists = await fs.promises.access(this.oldCacheDirectory).then(() => true);
-			if (exists) {
-				if ('rm' in fs.promises) {
-					await fs.promises.rm(
-						this.oldCacheDirectory,
-						{
-							recursive: true,
-							force: true,
-						},
-					);
-				} else {
-					await fs.promises.rmdir(
-						this.oldCacheDirectory,
-						{ recursive: true },
-					);
-				}
-			}
-		} catch {}
 	}
 }
 
