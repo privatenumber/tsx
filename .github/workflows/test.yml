@@ -1,6 +1,8 @@
 name: Test
 
 on:
+  push:
+    branches: [ci/watch-fsevents-restarts]
   pull_request:
   workflow_call:
 
