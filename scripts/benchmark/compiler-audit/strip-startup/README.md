@@ -12,7 +12,7 @@ Add `--smoke` for one sample of only the tiny fixture across all four commands a
 
 ## Cache states
 
-Each observation gets a fresh isolated temporary directory. All three of `TMPDIR`, `TMP`, and `TEMP` point there. Node's persistent compile cache uses `NODE_COMPILE_CACHE=<isolated>/node`. This checkout's `src/utils/temporary-directory.ts` derives tsx's directory from `os.tmpdir()` plus `tsx-<user-id>`; `src/utils/transform/cache.ts` uses that directory unless `TSX_DISABLE_CACHE` is truthy. Setting the temporary environment also confines tsx CLI IPC files and legacy cache cleanup. Recheck these sources when benchmarking a different tsx implementation.
+Each observation gets a fresh isolated temporary directory. All three of `TMPDIR`, `TMP`, and `TEMP` point there. Node's persistent compile cache uses `NODE_COMPILE_CACHE=<isolated>/node`. This checkout uses `tsx-cache-<user-id>` for the transform cache and `tsx-<user-id>` for IPC and legacy cache entries. The harness counts regular files in both directories to support other tsx versions. Setting the temporary environment also confines tsx CLI IPC files and legacy cache cleanup. Recheck these sources when benchmarking a different tsx implementation.
 
 - **disabled:** `NODE_DISABLE_COMPILE_CACHE=1` and `TSX_DISABLE_CACHE=1`. This disables persistent caches, not per-process memory caches or OS filesystem caches.
 - **empty:** both disable variables are absent. The measured process starts with fresh cache paths, and includes cache creation and writes through exit.

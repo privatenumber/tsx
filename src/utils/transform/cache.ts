@@ -1,14 +1,53 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readJsonFile } from '../read-json-file.js';
-import { tmpdir } from '../temporary-directory.js';
+import {
+	prepareCacheDirectory, isPrivateCacheDirectory, isSafeCacheParent,
+	cacheDirectory as defaultCacheDirectory, tmpdir,
+} from '../temporary-directory.js';
 import type { Transformed } from './apply-transformers.js';
 
 const noop = () => {};
 const getTime = () => Math.floor(Date.now() / 1e8);
 const cacheFileNamePattern = /^(\d+)-[^-]+$/;
+const legacyCacheFileNamePattern = /^\d+-[\da-f]{40}$/;
 const retention = 7;
 const expiryBatchSize = 64;
+let legacyCleanupScheduled = false;
+
+const removeLegacyCache = async () => {
+	if (process.platform === 'win32') {
+		return;
+	}
+	const parent = await fs.promises.stat(path.dirname(tmpdir));
+	if (!isSafeCacheParent(parent, process.geteuid!())) {
+		return;
+	}
+	const stats = await fs.promises.lstat(tmpdir);
+	if (!stats.isDirectory() || stats.uid !== process.geteuid!()) {
+		return;
+	}
+	const directory = await fs.promises.opendir(tmpdir);
+	const deletions: Promise<void>[] = [];
+	let scanned = 0;
+	for await (const entry of directory) {
+		if (legacyCacheFileNamePattern.test(entry.name)) {
+			const entryPath = path.join(tmpdir, entry.name);
+			deletions.push(fs.promises.lstat(entryPath).then(async (entryStats) => {
+				if (entryStats.isFile() || entryStats.isSymbolicLink()) {
+					await fs.promises.unlink(entryPath);
+				}
+			}).catch(noop));
+		}
+		scanned += 1;
+		if (scanned === expiryBatchSize) {
+			await Promise.all(deletions);
+			deletions.length = 0;
+			scanned = 0;
+		}
+	}
+	await Promise.all(deletions);
+};
 
 export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	/**
@@ -25,23 +64,50 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 
 	private initialized = false;
 
-	constructor(cacheDirectory = tmpdir) {
+	private trusted: fs.Stats | boolean | undefined;
+
+	constructor(cacheDirectory = defaultCacheDirectory) {
 		super();
 		this.cacheDirectory = cacheDirectory;
 	}
 
+	private isTrusted() {
+		if (this.trusted === undefined) {
+			this.trusted = prepareCacheDirectory(this.cacheDirectory);
+			return Boolean(this.trusted);
+		}
+		if (typeof this.trusted === 'boolean') {
+			return this.trusted;
+		}
+		try {
+			// A check-then-use race remains because Node has no openat-style API.
+			const stats = fs.lstatSync(this.cacheDirectory);
+			if (
+				isPrivateCacheDirectory(stats)
+				&& stats.dev === this.trusted.dev
+				&& stats.ino === this.trusted.ino
+			) {
+				return true;
+			}
+		} catch {}
+		this.trusted = false;
+		return false;
+	}
+
 	private initialize() {
+		if (!this.isTrusted()) {
+			return false;
+		}
 		if (this.initialized) {
-			return;
+			return true;
 		}
 
-		// Handles race condition if multiple tsx instances are running (#22)
-		fs.mkdirSync(this.cacheDirectory, { recursive: true });
 		this.initialized = true;
 
 		setImmediate(() => {
 			this.expireDiskCache().catch(noop);
 		}).unref();
+		return true;
 	}
 
 	override get(key: string) {
@@ -50,8 +116,11 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 		if (memoryCacheHit) {
 			return memoryCacheHit;
 		}
+		if (!this.isTrusted()) {
+			return;
+		}
 
-		// Keep reads independent of cache size; writers own creation and maintenance.
+		// Keep reads independent of cache size; writers own maintenance.
 		const time = getTime();
 		for (let age = 0; age <= retention; age += 1) {
 			const cachedResult = readJsonFile<ReturnType>(
@@ -69,18 +138,24 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	override set(key: string, value: ReturnType) {
 		super.set(key, value);
 
-		if (value) {
+		if (value && this.cacheDirectory === defaultCacheDirectory && !legacyCleanupScheduled) {
+			legacyCleanupScheduled = true;
+			setImmediate(() => {
+				removeLegacyCache().catch(noop);
+			}).unref();
+		}
+
+		if (value && this.initialize()) {
 			/**
 			 * Time is inaccurate by ~27.7 hours to minimize data
 			 * and because this level of fidelity wont matter
 			 */
 			const time = getTime();
 			const fileName = `${time}-${key}`;
-			this.initialize();
-
 			fs.promises.writeFile(
 				path.join(this.cacheDirectory, fileName),
 				JSON.stringify(value),
+				{ mode: 0o600 },
 			).catch(noop);
 		}
 
@@ -88,7 +163,9 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	}
 
 	async expireDiskCache() {
-		this.initialize();
+		if (!this.initialize()) {
+			return;
+		}
 		const time = getTime();
 		const directory = await fs.promises.opendir(this.cacheDirectory);
 		const deletions: Promise<void>[] = [];
@@ -96,6 +173,9 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 
 		// The async iterator closes the directory on completion or error.
 		for await (const entry of directory) {
+			if (scanned === 0 && !this.isTrusted()) {
+				return;
+			}
 			const match = cacheFileNamePattern.exec(entry.name);
 			if (match) {
 				const entryTime = Number(match[1]);

@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { cli } from 'cleye';
 import { createFixture } from 'fs-fixture';
-import { tmpdir as tsxCacheDirectory } from '../../src/utils/temporary-directory.js';
+import { tmpdir as legacyCacheDirectory, cacheDirectory as tsxCacheDirectory } from '../../src/utils/temporary-directory.js';
 import { isFeatureSupported, type Version } from '../../src/utils/node-features.js';
 import type { SpecifierStyle } from './utils/generate-fixture.js';
 import { scenarios, type Scenario } from './utils/scenarios.js';
@@ -109,21 +109,43 @@ const moduleCounts = scale ? scaleCounts : [modules];
 const log = (message = '') => process.stderr.write(`${message}\n`);
 const out = (message = '') => process.stdout.write(`${message}\n`);
 
-const clearTransformCache = () => fs.rm(tsxCacheDirectory, {
-	recursive: true,
-	force: true,
-});
+const clearTransformCache = async () => {
+	for (const directory of [tsxCacheDirectory, legacyCacheDirectory]) {
+		const stats = await fs.lstat(directory).catch((error: NodeJS.ErrnoException) => {
+			if (error.code === 'ENOENT') {
+				return undefined;
+			}
+			throw error;
+		});
+		if (!stats?.isDirectory() || (process.geteuid && stats.uid !== process.geteuid())) {
+			continue;
+		}
+		const directoryEntries = fs.readdir(directory, { withFileTypes: true });
+		const entries = await directoryEntries.catch((error: NodeJS.ErrnoException) => {
+			if (error.code === 'ENOENT') {
+				return [];
+			}
+			throw error;
+		});
+		await Promise.all(entries.filter(entry => entry.isFile() && /^\d+-[\da-f]{40}$/.test(entry.name))
+			.map(entry => fs.unlink(path.join(directory, entry.name))));
+	}
+};
 
 const userId = process.geteuid ? process.geteuid() : os.userInfo().username;
 const seedCache = async (temporaryDirectory: string) => {
 	const time = Math.floor(Date.now() / 1e8);
-	const cacheDirectory = path.join(temporaryDirectory, `tsx-${userId}`);
-	await fs.mkdir(cacheDirectory, { recursive: true });
+	const legacyDirectory = path.join(temporaryDirectory, `tsx-${userId}`);
+	const cacheDirectories = [legacyDirectory, path.join(temporaryDirectory, `tsx-cache-${userId}`)];
+	await Promise.all(cacheDirectories.map(directory => fs.mkdir(directory, {
+		recursive: true,
+		mode: 0o700,
+	})));
 
 	// Bound concurrent writes so large cache fixtures don't exhaust file descriptors.
-	for (let start = 0; start < cacheEntries; start += 500) {
-		const end = Math.min(start + 500, cacheEntries);
-		await Promise.all(Array.from(
+	for (let start = 0; start < cacheEntries; start += 250) {
+		const end = Math.min(start + 250, cacheEntries);
+		await Promise.all(cacheDirectories.flatMap(cacheDirectory => Array.from(
 			{ length: end - start },
 			(_, offset) => fs.writeFile(
 				path.join(
@@ -132,11 +154,11 @@ const seedCache = async (temporaryDirectory: string) => {
 				),
 				'{}',
 			),
-		));
+		)));
 	}
 
 	// Share seeded files with implementations that use the unscoped cache path.
-	await fs.symlink(cacheDirectory, path.join(temporaryDirectory, 'tsx'), 'junction');
+	await fs.symlink(legacyDirectory, path.join(temporaryDirectory, 'tsx'), 'junction');
 };
 
 const prepareTransformCache = async (

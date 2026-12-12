@@ -59,9 +59,10 @@ const countFiles = async (directory) => {
 };
 
 const inspectCaches = async (cache, state, benchmark) => {
+	const tsxCounts = await Promise.all(['tsx-', 'tsx-cache-'].map(prefix => countFiles(path.join(cache, `${prefix}${process.geteuid ? process.geteuid() : os.userInfo().username}`))));
 	const counts = {
 		node: await countFiles(path.join(cache, 'node')),
-		tsx: await countFiles(path.join(cache, `tsx-${process.geteuid ? process.geteuid() : os.userInfo().username}`)),
+		tsx: tsxCounts.reduce((total, count) => total + count, 0),
 	};
 	if (state !== 'disabled') {
 		assert.ok(counts.node > 0, 'Enabled Node compile cache must contain files');
