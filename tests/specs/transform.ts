@@ -4,6 +4,7 @@ import { createFixture } from 'fs-fixture';
 import { execaNode } from 'execa';
 import { Volume } from 'memfs';
 import outdent from 'outdent';
+import { isESM } from '../../src/utils/es-module-lexer.js';
 import { transform, transformSync } from '../../src/utils/transform/index.js';
 import { inlineSourceMap } from '../../src/source-map.js';
 
@@ -41,6 +42,10 @@ const fixtures = {
 };
 
 export const transformSpec = () => describe('transform', () => {
+	test('ignores --import in a shebang when classifying CommonJS', () => {
+		expect(isESM('#!/usr/bin/env -S node --import tsx\nmodule.exports = 1;')).toBe(false);
+	});
+
 	describe('sync', () => {
 		test('transforms ESM to CJS', () => {
 			const transformed = transformSync(
