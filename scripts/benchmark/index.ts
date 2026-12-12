@@ -127,8 +127,9 @@ const clearTransformCache = async () => {
 			}
 			throw error;
 		});
-		await Promise.all(entries.filter(entry => entry.isFile() && /^\d+-[\da-f]{40}$/.test(entry.name))
-			.map(entry => fs.unlink(path.join(directory, entry.name))));
+		await Promise.all(entries
+			.filter(entry => (entry.isFile() || entry.isSymbolicLink()) && /^\d+-[\da-f]{40}$/.test(entry.name))
+			.map(entry => fs.rm(path.join(directory, entry.name), { force: true })));
 	}
 };
 

@@ -26,6 +26,14 @@ Work that depends only on the registration, the caller file, or the package must
 
 Each cache documents three things at its definition: its key, how large it can grow, and when it is cleared. A cache keyed by caller or package path that is never cleared is acceptable when the key space is the program's own files. It is not acceptable when keys can come from generated or user-controlled strings. The [namespaced `tsx.require()` parent](./module-resolution.md#namespaced-tsxrequire-parent) cache is an example.
 
+### Transform cache maintenance
+
+The [transform cache](../../src/utils/transform/cache.ts) probes the current time bucket and seven older buckets by key. Scanning the directory on every write would make parallel processes repeat work proportional to the entire cache ([exit delay report](https://github.com/privatenumber/tsx/issues/876)). Instead, writers compete to create one `<bucket>-expiry` file exclusively inside the cache. Checking a timestamp before writing it would let several processes start a sweep. If the winner exits early, cleanup can wait until the next bucket (about 28 hours). Reads still enforce the age limit.
+
+Records use exclusive creation too. A creation mode of `0600` cannot protect a write through an existing hard link. If a writer leaves a partial record, readers try older entries or recompute the transform; they never overwrite the record or delete a file another process may still be writing.
+
+Legacy cleanup is independent of expiry. Older installations can leave readable transforms between warm runs, so the first default disk-cache access schedules cleanup even on a hit or when the new directory fails its [privacy checks](../../src/utils/temporary-directory.ts). Cleanup skips Windows, unsafe parents, and symlinked or foreign-owned legacy directories. Records in those locations can remain. The [cache tests](../../tests/specs/transform-cache.ts) cover competing writers, rollover, links, and warm runs.
+
 ## Regression checks
 
 CI does not assert timings. Run-to-run variation on shared runners exceeds the regressions that matter, so a timing threshold would be either flaky or too loose to catch them. The benchmark README records about 6% median variation for startup, and sub-microsecond per-call cases vary more.

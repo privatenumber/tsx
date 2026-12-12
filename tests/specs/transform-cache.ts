@@ -71,10 +71,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		await using fixture = await createFixture();
 		const cacheDirectory = fixture.getPath('cache');
 		const cache = new FileCache<CacheValue>(cacheDirectory);
-		using expiry = spyOn(cache, 'expireDiskCache');
-		await cache.expireDiskCache();
-		await waitForImmediate();
-		await Promise.all(expiry.returns);
+		expect(cache.get(getKey(0))).toBeUndefined();
 		const time = getTime() - 8;
 		await Promise.all(Array.from({ length: 130 }, (_, index) => (
 			fixture.writeFile(`cache/${time}-${getKey(index)}`, '{}')
@@ -89,14 +86,15 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 				return;
 			}
 			deleted += 1;
-			if (deleted === 64) {
+			// The claim can occupy one of the first 64 directory entries.
+			if (deleted === 63) {
 				await fs.promises.rename(cacheDirectory, fixture.getPath('original'));
 				await fs.promises.mkdir(cacheDirectory, { mode: 0o700 });
 				await fixture.writeFile(`cache/${replacementEntry}`, 'keep');
 			}
 		});
 		await cache.expireDiskCache();
-		expect(deleted).toBe(64);
+		expect([63, 64]).toContain(deleted);
 		expect(await fixture.readFile(`cache/${replacementEntry}`, 'utf8')).toBe('keep');
 	});
 
@@ -121,14 +119,32 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		await using fixture = await createFixture();
 		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
 		using writeFile = spyOn(fs.promises, 'writeFile');
+		using expiry = spyOn(cache, 'expireDiskCache');
 		cache.set(getKey(1), { value: 'private' });
-		await Promise.all(writeFile.returns);
+		await Promise.all([...writeFile.returns, ...expiry.returns]);
 		const directory = await fs.promises.stat(fixture.getPath('cache'));
 		const entries = await fixture.readdir('cache');
-		expect(entries).toHaveLength(1);
-		const file = await fs.promises.stat(fixture.getPath('cache', entries[0]));
+		expect(entries.sort()).toStrictEqual([`${getTime()}-${getKey(1)}`, `${getTime()}-expiry`]);
 		expect(directory.mode % 0o1000).toBe(0o700);
-		expect(file.mode % 0o1000).toBe(0o600);
+		for (const entry of entries) {
+			const file = await fs.promises.stat(fixture.getPath('cache', entry));
+			expect(file.mode % 0o1000).toBe(0o600);
+		}
+	});
+
+	await test('does not write private data through an existing hard link', async () => {
+		await using fixture = await createFixture({ shared: 'keep' });
+		const key = getKey(1);
+		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
+		expect(cache.get(key)).toBeUndefined();
+		await fs.promises.link(fixture.getPath('shared'), fixture.getPath(`cache/${getTime()}-${key}`));
+		using writeFile = spyOn(fs.promises, 'writeFile');
+		using expiry = spyOn(cache, 'expireDiskCache');
+		cache.set(key, { value: 'private' });
+		await Promise.allSettled(writeFile.returns);
+		await Promise.all(expiry.returns);
+		expect(await fixture.readFile('shared', 'utf8')).toBe('keep');
+		expect(cache.get(key)).toStrictEqual({ value: 'private' });
 	});
 
 	await test('uses memory only for an open cache directory', async () => {
@@ -240,7 +256,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 			await fs.promises.symlink(fixture.getPath('sentinel'), fixture.getPath(`tsx-${userId}/${legacyLink}`));
 		}
 		const temporaryDirectory = fixture.path;
-		const { stdout } = await execaNode(fixture.getPath('entry.ts'), {
+		const run = () => execaNode(fixture.getPath('entry.ts'), {
 			nodeOptions: ['--import', new URL('../../dist/loader.mjs', import.meta.url).toString()],
 			env: {
 				TMPDIR: temporaryDirectory,
@@ -251,18 +267,25 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 			},
 		});
 
-		expect(stdout).toBe('1');
+		const cold = await run();
+		expect(cold.stdout).toBe('1');
 		const temporaryEntries = await fixture.readdir('.');
 		const cacheDirectory = temporaryEntries.find(name => name.startsWith('tsx-cache-'));
 		expect(cacheDirectory).toBeDefined();
 		const cacheEntries = await fixture.readdir(`${cacheDirectory}`);
-		expect(cacheEntries.length).toBeGreaterThan(0);
+		expect(cacheEntries.some(name => /^\d+-[\da-f]{40}$/.test(name))).toBe(true);
 		expect(await fixture.readFile('tsx/unrelated.txt', 'utf8')).toBe('keep');
 		expect(await fixture.readFile(`tsx-${userId}/legacy-entry`, 'utf8')).toBe('keep old cache');
 		if (process.platform !== 'win32') {
 			expect(await fixture.exists(`tsx-${userId}/${legacyEntry}`)).toBe(false);
 			expect(await fixture.exists(`tsx-${userId}/${legacyLink}`)).toBe(false);
 			expect(await fixture.readFile('sentinel', 'utf8')).toBe('keep target');
+
+			// Older installations can write more entries between warm runs.
+			await fixture.writeFile(`tsx-${userId}/${legacyEntry}`, 'old cache');
+			const warm = await run();
+			expect(warm.stdout).toBe('1');
+			expect(await fixture.exists(`tsx-${userId}/${legacyEntry}`)).toBe(false);
 		}
 	});
 
@@ -471,10 +494,33 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		expect(cache.get(key)).toBe(value);
 	});
 
+	await test('competing writers share one expiry scan per time bucket', async () => {
+		const time = getTime();
+		await using fixture = await createFixture();
+		const directory = fixture.getPath('cache');
+		const first = new FileCache<CacheValue>(directory);
+		const second = new FileCache<CacheValue>(directory);
+		using dateNow = spyOn(Date, 'now');
+		dateNow.willCall(() => time * 1e8);
+		using openDirectory = spyOn(fs.promises, 'opendir');
+		await Promise.all([first.expireDiskCache(), second.expireDiskCache()]);
+		expect(openDirectory.callCount).toBe(1);
+
+		const boundary = `cache/${time - 7}-${getKey(1)}`;
+		await fixture.writeFile(boundary, '{}');
+		await new FileCache<CacheValue>(directory).expireDiskCache();
+		expect(openDirectory.callCount).toBe(1);
+		dateNow.willCall(() => (time + 1) * 1e8);
+		await first.expireDiskCache();
+		expect(openDirectory.callCount).toBe(2);
+		expect(await fixture.exists(boundary)).toBe(false);
+	});
+
 	await test('streams every expired duplicate while preserving other entries', async () => {
 		const time = getTime();
 		const files: Record<string, string> = {};
-		const preserved: string[] = [];
+		const preserved = [`${time}-expiry`];
+		files[`cache/${time - 8}-expiry`] = '';
 		for (let index = 0; index < 130; index += 1) {
 			const key = getKey(index);
 			files[`cache/${time - 9}-${key}`] = '{}';
@@ -509,7 +555,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 
 		await cache.expireDiskCache();
 		expect(await fixture.exists('cache')).toBe(true);
-		expect(await fixture.readdir('cache')).toStrictEqual([]);
+		expect(await fixture.readdir('cache')).toStrictEqual([`${getTime()}-expiry`]);
 	});
 
 	await test('preserves concurrent writes from separate cache instances', async () => {
@@ -522,12 +568,15 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		expect(reader.get(getKey(2))).toBeUndefined();
 
 		using writeFileSpy = spyOn(fs.promises, 'writeFile');
+		using firstExpiry = spyOn(firstCache, 'expireDiskCache');
+		using secondExpiry = spyOn(secondCache, 'expireDiskCache');
 
 		firstCache.set(getKey(1), { value: 'first' });
 		firstCache.set(getKey(1), { value: 'first' });
 		secondCache.set(getKey(2), { value: 'second' });
-		await Promise.all(writeFileSpy.returns);
-		expect(await fixture.readdir('cache')).toHaveLength(2);
+		await Promise.allSettled(writeFileSpy.returns);
+		await Promise.all([...firstExpiry.returns, ...secondExpiry.returns]);
+		expect(await fixture.readdir('cache')).toHaveLength(3);
 		expect(reader.get(getKey(1))).toStrictEqual({ value: 'first' });
 		expect(reader.get(getKey(2))).toStrictEqual({ value: 'second' });
 	});

@@ -13,7 +13,23 @@ const cacheFileNamePattern = /^(\d+)-[^-]+$/;
 const legacyCacheFileNamePattern = /^\d+-[\da-f]{40}$/;
 const retention = 7;
 const expiryBatchSize = 64;
-let legacyCleanupScheduled = false;
+const privateFileOptions = {
+	flag: 'wx',
+	mode: 0o600,
+};
+
+// One writer scans per ~27.8-hour bucket. The normal sweep ages out claims.
+const claimExpiry = async (directory: string, time: number) => {
+	try {
+		await fs.promises.writeFile(path.join(directory, `${time}-expiry`), '', privateFileOptions);
+		return true;
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
+			return false;
+		}
+		throw error;
+	}
+};
 
 const removeLegacyCache = async () => {
 	if (process.platform === 'win32') {
@@ -62,7 +78,7 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	 */
 	cacheDirectory: string;
 
-	private initialized = false;
+	private expiryBucket?: number;
 
 	private trusted: fs.Stats | boolean | undefined;
 
@@ -73,6 +89,10 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 
 	private isTrusted() {
 		if (this.trusted === undefined) {
+			// Older installations can write legacy entries even between warm hits.
+			if (this.cacheDirectory === defaultCacheDirectory) {
+				removeLegacyCache().catch(noop);
+			}
 			this.trusted = prepareCacheDirectory(this.cacheDirectory);
 			return Boolean(this.trusted);
 		}
@@ -92,22 +112,6 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 		} catch {}
 		this.trusted = false;
 		return false;
-	}
-
-	private initialize() {
-		if (!this.isTrusted()) {
-			return false;
-		}
-		if (this.initialized) {
-			return true;
-		}
-
-		this.initialized = true;
-
-		setImmediate(() => {
-			this.expireDiskCache().catch(noop);
-		}).unref();
-		return true;
 	}
 
 	override get(key: string) {
@@ -138,24 +142,19 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	override set(key: string, value: ReturnType) {
 		super.set(key, value);
 
-		if (value && this.cacheDirectory === defaultCacheDirectory && !legacyCleanupScheduled) {
-			legacyCleanupScheduled = true;
-			setImmediate(() => {
-				removeLegacyCache().catch(noop);
-			}).unref();
-		}
-
-		if (value && this.initialize()) {
-			/**
-			 * Time is inaccurate by ~27.7 hours to minimize data
-			 * and because this level of fidelity wont matter
-			 */
+		if (value && this.isTrusted()) {
 			const time = getTime();
+			if (this.expiryBucket !== time) {
+				this.expiryBucket = time;
+				this.expireDiskCache().catch(noop);
+			}
+
+			// Entries are content-addressed. Never write through an existing link.
 			const fileName = `${time}-${key}`;
 			fs.promises.writeFile(
 				path.join(this.cacheDirectory, fileName),
 				JSON.stringify(value),
-				{ mode: 0o600 },
+				privateFileOptions,
 			).catch(noop);
 		}
 
@@ -163,10 +162,13 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	}
 
 	async expireDiskCache() {
-		if (!this.initialize()) {
+		if (!this.isTrusted()) {
 			return;
 		}
 		const time = getTime();
+		if (!await claimExpiry(this.cacheDirectory, time) || !this.isTrusted()) {
+			return;
+		}
 		const directory = await fs.promises.opendir(this.cacheDirectory);
 		const deletions: Promise<void>[] = [];
 		let scanned = 0;
