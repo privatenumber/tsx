@@ -42,10 +42,6 @@ const fixtures = {
 };
 
 export const transformSpec = () => describe('transform', () => {
-	test('ignores --import in a shebang when classifying CommonJS', () => {
-		expect(isESM('#!/usr/bin/env -S node --import tsx\nmodule.exports = 1;')).toBe(false);
-	});
-
 	describe('sync', () => {
 		test('transforms ESM to CJS', () => {
 			const transformed = transformSync(
@@ -242,6 +238,10 @@ export const transformSpec = () => describe('transform', () => {
 				expect(map.names).toStrictEqual(['named']);
 			}
 		});
+	});
+
+	test('ignores --import in a shebang when classifying CommonJS', () => {
+		expect(isESM('#!/usr/bin/env -S node --import tsx\nmodule.exports = 1;')).toBe(false);
 	});
 
 	describe('async', () => {
