@@ -150,9 +150,17 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 			}
 
 			// Entries are content-addressed. Never write through an existing link.
-			const fileName = `${time}-${key}`;
+			const filePath = path.join(this.cacheDirectory, `${time}-${key}`);
+			if (!readJsonFile(filePath)) {
+				// A writer killed mid-write can leave an empty or truncated
+				// record behind. Remove it so this write can replace it
+				// instead of failing on the existing file forever.
+				try {
+					fs.unlinkSync(filePath);
+				} catch {}
+			}
 			fs.promises.writeFile(
-				path.join(this.cacheDirectory, fileName),
+				filePath,
 				JSON.stringify(value),
 				privateFileOptions,
 			).catch(noop);

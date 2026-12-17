@@ -147,6 +147,24 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		expect(cache.get(key)).toStrictEqual({ value: 'private' });
 	});
 
+	await test('rewrites a cache record left empty by a killed writer', async () => {
+		const key = getKey(1);
+		await using fixture = await createFixture({
+			[`cache/${getTime()}-${key}`]: '',
+		});
+		await fs.promises.chmod(fixture.getPath('cache'), 0o700);
+		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
+		expect(cache.get(key)).toBeUndefined();
+		using writeFile = spyOn(fs.promises, 'writeFile');
+		using expiry = spyOn(cache, 'expireDiskCache');
+		cache.set(key, { value: 'rewritten' });
+		await Promise.all([...writeFile.returns, ...expiry.returns]);
+		expect(await fixture.readFile(`cache/${getTime()}-${key}`, 'utf8'))
+			.toBe(JSON.stringify({ value: 'rewritten' }));
+		const reader = new FileCache<CacheValue>(fixture.getPath('cache'));
+		expect(reader.get(key)).toStrictEqual({ value: 'rewritten' });
+	});
+
 	await test('uses memory only for an open cache directory', async () => {
 		if (process.platform === 'win32') {
 			skip('POSIX permissions');
