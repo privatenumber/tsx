@@ -99,6 +99,27 @@ const expectImportedFiles = (
 	expect(lines.every(line => lexerPattern.test(line) || expected.includes(line))).toBe(true);
 };
 
+/**
+ * Resolves on every require() like require-in-the-middle (OpenTelemetry) does,
+ * and reports the largest stack trace that was formatted
+ */
+const resolvingRequireHook = outdent`
+const Module = require('node:module');
+
+const { require: originalRequire } = Module.prototype;
+Module.prototype.require = function (id) {
+	Module._resolveFilename(id, this);
+	return originalRequire.call(this, id);
+};
+
+let largestStack = 0;
+Error.prepareStackTrace = (error, callSites) => {
+	largestStack = Math.max(largestStack, callSites.length);
+	return String(error) + callSites.map(callSite => '\\n    at ' + callSite).join('');
+};
+process.on('exit', () => console.log('largest stack:', largestStack));
+`;
+
 export const api = (node: NodeApis) => describe('API', () => {
 	describe('CommonJS', () => {
 		test('cli', async () => {
@@ -172,6 +193,31 @@ export const api = (node: NodeApis) => describe('API', () => {
 			});
 
 			expect(stdout).toBe('js working\nts working');
+		});
+
+		test('resolving from a require hook does not format full stack traces', async () => {
+			await using fixture = await createFixture({
+				'index.ts': outdent`
+				import { message } from './file';
+
+				console.log(message);
+				`,
+				'hook.cjs': resolvingRequireHook,
+				...tsFiles,
+			});
+
+			const { stdout } = await execaNode(fixture.getPath('index.ts'), {
+				nodePath: node.path,
+				nodeOptions: [
+					'--require',
+					tsxCjsPath,
+					'--require',
+					fixture.getPath('hook.cjs'),
+				],
+			});
+
+			expect(stdout).toContain('foo bar json file.ts');
+			expect(stdout).toMatch(/largest stack: [0-3]$/);
 		});
 
 		test('supports synthetic modules from nyc', async () => {
@@ -394,6 +440,29 @@ export const api = (node: NodeApis) => describe('API', () => {
 				});
 
 				expect(stdout).toBe('foo bar json file.ts\ntsx\njsx\ndir\nasync');
+			});
+
+			test('namespace only captures the stack frames it inspects', async () => {
+				await using fixture = await createFixture({
+					'require.cjs': outdent`
+					require('./hook.cjs');
+					const tsx = require(${JSON.stringify(tsxCjsApiPath)});
+
+					const api = tsx.register({ namespace: 'abcd' });
+					const { message } = api.require('./file', __filename);
+					console.log(message);
+					`,
+					'hook.cjs': resolvingRequireHook,
+					...tsFiles,
+				});
+
+				const { stdout } = await execaNode(fixture.getPath('require.cjs'), [], {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
+
+				expect(stdout).toContain('foo bar json file.ts');
+				expect(stdout).toMatch(/largest stack: [0-3]$/);
 			});
 		});
 
