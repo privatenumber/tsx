@@ -1,11 +1,14 @@
 const cjsPreparseCall = 'at cjsPreparseModuleExports (node:internal';
 
-export const isFromCjsLexer = (
-	error: Error,
-) => {
-	const stack = error.stack!.split('\n').slice(1);
-	return (
-		stack[1].includes(cjsPreparseCall)
-		|| stack[2].includes(cjsPreparseCall)
-	);
+export const isFromCjsLexer = () => {
+	const trace: { stack?: string } = {};
+	const { stackTraceLimit } = Error;
+
+	// Formatting more frames would decode their source maps
+	Error.stackTraceLimit = 3;
+	Error.captureStackTrace(trace, isFromCjsLexer);
+	Error.stackTraceLimit = stackTraceLimit;
+
+	const callerFrames = trace.stack!.split('\n').slice(2);
+	return callerFrames.some(frame => frame.includes(cjsPreparseCall));
 };
