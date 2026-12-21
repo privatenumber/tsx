@@ -99,10 +99,7 @@ const expectImportedFiles = (
 	expect(lines.every(line => lexerPattern.test(line) || expected.includes(line))).toBe(true);
 };
 
-/**
- * Resolves on every require() like require-in-the-middle (OpenTelemetry) does,
- * and reports the largest stack trace that was formatted
- */
+// Resolves on every require(), like require-in-the-middle
 const resolvingRequireHook = outdent`
 const Module = require('node:module');
 
