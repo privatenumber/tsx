@@ -524,6 +524,54 @@ export const watch = ({ tsx, path: nodePath }: NodeApis) => describe('watch', as
 		expect(exitCode).toBe(42);
 	}, 10_000);
 
+	await describe('repeated signals', async () => {
+		if (isWindows) {
+			return skip('Windows terminates processes directly instead of delivering signals');
+		}
+
+		// Signals the watcher twice while the script is still cleaning up
+		const interruptTwice = async (
+			secondSignal: NodeJS.Signals,
+			delay: number,
+		) => {
+			await using fixtureCleanup = await createFixture({
+				'index.js': `
+					process.on('SIGINT', () => {
+						setTimeout(() => {
+							console.log('CLEANED UP');
+							process.exit(42);
+						}, 1500);
+					});
+					setInterval(() => {}, 1000);
+					console.log('READY');
+				`,
+			});
+			const tsxProcess = tsx(['watch', 'index.js'], fixtureCleanup.path);
+			await processInteract(tsxProcess.stdout!, [({ output }) => output.includes('READY')], 5000);
+			tsxProcess.kill('SIGINT');
+			await setTimeout(delay);
+			tsxProcess.kill(secondSignal);
+			return await tsxProcess;
+		};
+
+		// https://github.com/privatenumber/tsx/issues/586
+		// npm forwards SIGINT, and pnpm 10 sends SIGTERM
+		for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+			await test(`lets the child exit when a package manager adds ${signal} to Ctrl + C`, async () => {
+				const { all, exitCode } = await interruptTwice(signal, 10);
+				expect(all).toMatch('CLEANED UP');
+				expect(all).not.toMatch('Force killing');
+				expect(exitCode).toBe(42);
+			}, 10_000);
+
+			await test(`force kills on a later ${signal}`, async () => {
+				const { all } = await interruptTwice(signal, 300);
+				expect(all).toMatch('Force killing');
+				expect(all).not.toMatch('CLEANED UP');
+			}, 10_000);
+		}
+	});
+
 	await test('wait for exit', async () => {
 		if (process.platform === 'win32') {
 			// Windows child kills are abrupt, so SIGTERM cannot exercise exit handlers.

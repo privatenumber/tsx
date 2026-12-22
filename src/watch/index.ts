@@ -222,7 +222,19 @@ export const watchCommand = command({
 		runProcess = spawnProcess();
 	}, 100);
 
+	let lastSignalTime: number | undefined;
 	const relaySignal = (signal: NodeJS.Signals) => {
+		/**
+		 * On Ctrl+C, the terminal signals the whole process group, and package
+		 * managers also signal their child: npm forwards the SIGINT, and pnpm 10
+		 * sends a SIGTERM. Ignore that copy so it isn't mistaken for a second Ctrl+C.
+		 */
+		const now = process.uptime();
+		if (lastSignalTime !== undefined && now - lastSignalTime < 0.1) {
+			return;
+		}
+		lastSignalTime = now;
+
 		// Disable further spawns
 		exiting = true;
 
