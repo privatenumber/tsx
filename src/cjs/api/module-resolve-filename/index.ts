@@ -13,6 +13,7 @@ import { logCjs as log } from '../../../utils/debug.js';
 import { createImplicitResolver } from './resolve-implicit-extensions.js';
 import { interopCjsExports } from './interop-cjs-exports.js';
 import { createTsExtensionResolver } from './resolve-ts-extensions.js';
+import { createImportExportsResolver } from './resolve-import-exports.js';
 import { preserveQuery } from './preserve-query.js';
 
 const resolveTsPaths = (
@@ -85,6 +86,8 @@ export const createResolveFilename = (
 		parent,
 		...restOfArgs,
 	);
+
+	nextResolveSimple = createImportExportsResolver(nextResolveSimple, parent);
 
 	const isDependency = isDependencyPath(parent?.filename);
 	const resolveBareSpecifiers = Boolean(

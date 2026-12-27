@@ -356,5 +356,205 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				});
 			}
 		});
+
+		test('imports ESM package whose exports only define the import condition', async () => {
+			for (const { label, packageJson } of commonJsModes) {
+				await using fixture = await createFixture({
+					'package.json': createPackageJson(packageJson),
+					'index.ts': `
+						import { value } from 'import-only';
+						import { sub } from 'import-only/subpath';
+						import { wild } from 'import-only/wild/card';
+
+						console.log(JSON.stringify({ value, sub, wild }));
+						`,
+					'main.cjs': `
+						console.log(require('./esm.mjs').value);
+						`,
+					'esm.mjs': `
+						export { value } from 'import-only';
+						`,
+					node_modules: {
+						'import-only': {
+							'package.json': createPackageJson({
+								name: 'import-only',
+								type: 'module',
+								exports: {
+									'.': {
+										types: './index.d.ts',
+										import: './index.js',
+									},
+									'./subpath': {
+										node: {
+											import: './subpath.mjs',
+										},
+									},
+									'./wild/*': {
+										import: './wild/*.mjs',
+									},
+								},
+							}),
+							'index.js': 'export const value = "ok";',
+							'subpath.mjs': 'export const sub = "sub-ok";',
+							'wild/card.mjs': 'export const wild = "wild-ok";',
+						},
+					},
+				});
+
+				const tsResult = await node.tsx(['index.ts'], fixture.path);
+				onTestFail(() => {
+					console.log(label, tsResult);
+				});
+				expect({
+					failed: tsResult.failed,
+					exitCode: tsResult.exitCode,
+					stdout: tsResult.stdout,
+					stderr: tsResult.stderr,
+				}).toEqual({
+					failed: false,
+					exitCode: 0,
+					stdout: '{"value":"ok","sub":"sub-ok","wild":"wild-ok"}',
+					stderr: '',
+				});
+
+				const cjsResult = await node.tsx(['main.cjs'], fixture.path);
+				onTestFail(() => {
+					console.log(label, cjsResult);
+				});
+				expect({
+					failed: cjsResult.failed,
+					exitCode: cjsResult.exitCode,
+					stdout: cjsResult.stdout,
+					stderr: cjsResult.stderr,
+				}).toEqual({
+					failed: false,
+					exitCode: 0,
+					stdout: 'ok',
+					stderr: '',
+				});
+			}
+		});
+
+		test('resolves self-referencing import-only exports and array fallbacks', async () => {
+			for (const { label, packageJson } of commonJsModes) {
+				await using fixture = await createFixture({
+					'package.json': JSON.stringify({
+						...packageJson,
+						name: 'self-import-only',
+						exports: {
+							'.': {
+								import: './src/index.mjs',
+							},
+							'./fallback': [
+								{ browser: './src/unused.mjs' },
+								null,
+								{ import: './src/fallback.mjs' },
+							],
+							'./wild/*': [
+								{ browser: './src/browser/*.mjs' },
+								{ import: './src/wild/*.mjs' },
+							],
+						},
+					}),
+					'src/index.mjs': 'export const root = "self-root";',
+					'src/fallback.mjs': 'export const fallback = "array-fallback";',
+					'src/wild/entry.mjs': 'export const wild = "self-wild";',
+					'consumer.ts': `
+						import { root } from 'self-import-only';
+						import { fallback } from 'self-import-only/fallback';
+						import { wild } from 'self-import-only/wild/entry';
+
+						console.log(JSON.stringify({ root, fallback, wild }));
+						`,
+				});
+
+				const result = await node.tsx(['consumer.ts'], fixture.path);
+				onTestFail(() => {
+					console.log(label, result);
+				});
+
+				expect({
+					failed: result.failed,
+					exitCode: result.exitCode,
+					stdout: result.stdout,
+					stderr: result.stderr,
+				}).toEqual({
+					failed: false,
+					exitCode: 0,
+					stdout: '{"root":"self-root","fallback":"array-fallback","wild":"self-wild"}',
+					stderr: '',
+				});
+			}
+		});
+
+		test('preserves ERR_PACKAGE_PATH_NOT_EXPORTED for unexported and null-excluded subpaths', async () => {
+			for (const { label, packageJson } of commonJsModes) {
+				await using fixture = await createFixture({
+					'package.json': createPackageJson(packageJson),
+					'index.ts': `
+						const getErrorCode = (specifier: string) => {
+							try {
+								require(specifier);
+								return 'unexpected-success';
+							} catch (error) {
+								return (error as NodeJS.ErrnoException).code;
+							}
+						};
+
+						console.log(JSON.stringify({
+							allowed: require('restricted-pkg/allowed/ok').ok,
+							unexported: getErrorCode('restricted-pkg/unexported'),
+							nullPattern: getErrorCode('restricted-pkg/allowed/internal/secret'),
+							nullCondition: getErrorCode('restricted-pkg/blocked'),
+						}));
+						`,
+					node_modules: {
+						'restricted-pkg': {
+							'package.json': createPackageJson({
+								name: 'restricted-pkg',
+								type: 'module',
+								exports: {
+									'./allowed/*': {
+										import: './allowed/*.mjs',
+									},
+									'./allowed/internal/*': null,
+									'./blocked': {
+										require: null,
+										import: null,
+										default: './blocked.mjs',
+									},
+								},
+							}),
+							'allowed/ok.mjs': 'export const ok = true;',
+							'allowed/internal/secret.mjs': 'export const secret = true;',
+							'unexported.mjs': 'export const unexported = true;',
+							'blocked.mjs': 'export const blocked = true;',
+						},
+					},
+				});
+
+				const result = await node.tsx(['index.ts'], fixture.path);
+				onTestFail(() => {
+					console.log(label, result);
+				});
+
+				expect({
+					failed: result.failed,
+					exitCode: result.exitCode,
+					stdout: result.stdout,
+					stderr: result.stderr,
+				}).toEqual({
+					failed: false,
+					exitCode: 0,
+					stdout: JSON.stringify({
+						allowed: true,
+						unexported: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+						nullPattern: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+						nullCondition: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+					}),
+					stderr: '',
+				});
+			}
+		});
 	});
 });
