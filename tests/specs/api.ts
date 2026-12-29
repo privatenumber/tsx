@@ -395,6 +395,74 @@ export const api = (node: NodeApis) => describe('API', () => {
 
 				expect(stdout).toBe('foo bar json file.ts\ntsx\njsx\ndir\nasync');
 			});
+
+			test('does not format stack traces when a require hook calls _resolveFilename with two arguments', async () => {
+				await using fixture = await createFixture({
+					'index.cjs': outdent`
+					const assert = require('node:assert/strict');
+					const Module = require('node:module');
+					const { register } = require(${JSON.stringify(tsxCjsApiPath)});
+
+					const originalRequire = Module.prototype.require;
+					Module.prototype.require = function (request) {
+						Module._resolveFilename(request, this);
+						return originalRequire.call(this, request);
+					};
+
+					const assertNoStackFormatting = (load) => {
+						const originalPrepareStackTrace = Error.prepareStackTrace;
+						const originalStackTraceLimit = Error.stackTraceLimit;
+						let prepareStackTraceCalls = 0;
+						Error.prepareStackTrace = (error, callSites) => {
+							prepareStackTraceCalls += 1;
+							return originalPrepareStackTrace
+								? originalPrepareStackTrace(error, callSites)
+								: '';
+						};
+						Error.stackTraceLimit = 7;
+						try {
+							load();
+							assert.equal(prepareStackTraceCalls, 0);
+							assert.equal(Error.stackTraceLimit, 7);
+						} finally {
+							Error.prepareStackTrace = originalPrepareStackTrace;
+							Error.stackTraceLimit = originalStackTraceLimit;
+						}
+					};
+
+					const unregisterPlain = register();
+					let plain;
+					assertNoStackFormatting(() => {
+						plain = require('./entry.ts');
+					});
+					assert.equal(plain.value, 'child');
+					assert.match(plain.getStack(), /entry\.ts:4:/);
+					unregisterPlain();
+
+					const scoped = register({ namespace: 'hook-test' });
+					let namespaced;
+					assertNoStackFormatting(() => {
+						namespaced = scoped.require('./entry.ts', __filename);
+					});
+					assert.equal(namespaced.value, 'child');
+					assert.match(namespaced.getStack(), /entry\.ts:4:/);
+					scoped.unregister();
+					`,
+					'entry.ts': outdent`
+					import { value } from './child';
+					export { value };
+					export const getStack = (): string => {
+						return new Error('probe').stack!;
+					};
+					`,
+					'child.ts': 'export const value: string = "child";',
+				});
+
+				await execaNode(fixture.getPath('index.cjs'), {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
+			});
 		});
 
 		describe('tsx.require()', () => {
