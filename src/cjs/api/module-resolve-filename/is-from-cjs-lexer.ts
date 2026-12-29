@@ -6,8 +6,11 @@ export const isFromCjsLexer = () => {
 
 	// Formatting more frames would decode their source maps
 	Error.stackTraceLimit = 3;
-	Error.captureStackTrace(trace, isFromCjsLexer);
-	Error.stackTraceLimit = stackTraceLimit;
+	try {
+		Error.captureStackTrace(trace, isFromCjsLexer);
+	} finally {
+		Error.stackTraceLimit = stackTraceLimit;
+	}
 
 	const callerFrames = trace.stack!.split('\n').slice(2);
 	return callerFrames.some(frame => frame.includes(cjsPreparseCall));
