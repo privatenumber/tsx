@@ -119,9 +119,11 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		await using fixture = await createFixture();
 		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
 		using writeFile = spyOn(fs.promises, 'writeFile');
+		using rename = spyOn(fs.promises, 'rename');
 		using expiry = spyOn(cache, 'expireDiskCache');
 		cache.set(getKey(1), { value: 'private' });
 		await Promise.all([...writeFile.returns, ...expiry.returns]);
+		await Promise.all(rename.returns);
 		const directory = await fs.promises.stat(fixture.getPath('cache'));
 		const entries = await fixture.readdir('cache');
 		expect(entries.sort()).toStrictEqual([`${getTime()}-${getKey(1)}`, `${getTime()}-expiry`]);
@@ -139,30 +141,44 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		expect(cache.get(key)).toBeUndefined();
 		await fs.promises.link(fixture.getPath('shared'), fixture.getPath(`cache/${getTime()}-${key}`));
 		using writeFile = spyOn(fs.promises, 'writeFile');
+		using rename = spyOn(fs.promises, 'rename');
 		using expiry = spyOn(cache, 'expireDiskCache');
 		cache.set(key, { value: 'private' });
 		await Promise.allSettled(writeFile.returns);
+		await Promise.allSettled(rename.returns);
 		await Promise.all(expiry.returns);
 		expect(await fixture.readFile('shared', 'utf8')).toBe('keep');
 		expect(cache.get(key)).toStrictEqual({ value: 'private' });
 	});
 
-	await test('rewrites a cache record left empty by a killed writer', async () => {
-		const key = getKey(1);
+	await test('replaces empty or truncated cache records and cleans up expired temp files', async () => {
+		const emptyKey = getKey(1);
+		const truncatedKey = getKey(2);
+		const time = getTime();
+		const staleTemporary = `cache/${time - 8}-${emptyKey}.deadbeef1234.tmp`;
 		await using fixture = await createFixture({
-			[`cache/${getTime()}-${key}`]: '',
+			[`cache/${time}-${emptyKey}`]: '',
+			[`cache/${time}-${truncatedKey}`]: '{"partial":',
+			[staleTemporary]: '{"partial":',
 		});
 		await fs.promises.chmod(fixture.getPath('cache'), 0o700);
 		const cache = new FileCache<CacheValue>(fixture.getPath('cache'));
-		expect(cache.get(key)).toBeUndefined();
+		expect(cache.get(emptyKey)).toBeUndefined();
+		expect(cache.get(truncatedKey)).toBeUndefined();
+
 		using writeFile = spyOn(fs.promises, 'writeFile');
+		using rename = spyOn(fs.promises, 'rename');
 		using expiry = spyOn(cache, 'expireDiskCache');
-		cache.set(key, { value: 'rewritten' });
-		await Promise.all([...writeFile.returns, ...expiry.returns]);
-		expect(await fixture.readFile(`cache/${getTime()}-${key}`, 'utf8'))
-			.toBe(JSON.stringify({ value: 'rewritten' }));
+		cache.set(emptyKey, { value: 'recovered-empty' });
+		cache.set(truncatedKey, { value: 'recovered-truncated' });
+		await Promise.allSettled(writeFile.returns);
+		await Promise.allSettled(rename.returns);
+		await Promise.all(expiry.returns);
+
 		const reader = new FileCache<CacheValue>(fixture.getPath('cache'));
-		expect(reader.get(key)).toStrictEqual({ value: 'rewritten' });
+		expect(reader.get(emptyKey)).toStrictEqual({ value: 'recovered-empty' });
+		expect(reader.get(truncatedKey)).toStrictEqual({ value: 'recovered-truncated' });
+		expect(await fixture.exists(staleTemporary)).toBe(false);
 	});
 
 	await test('uses memory only for an open cache directory', async () => {
@@ -586,6 +602,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		expect(reader.get(getKey(2))).toBeUndefined();
 
 		using writeFileSpy = spyOn(fs.promises, 'writeFile');
+		using renameSpy = spyOn(fs.promises, 'rename');
 		using firstExpiry = spyOn(firstCache, 'expireDiskCache');
 		using secondExpiry = spyOn(secondCache, 'expireDiskCache');
 
@@ -593,6 +610,7 @@ export const transformCacheSpec = () => describe('transform cache', async () => 
 		firstCache.set(getKey(1), { value: 'first' });
 		secondCache.set(getKey(2), { value: 'second' });
 		await Promise.allSettled(writeFileSpy.returns);
+		await Promise.allSettled(renameSpy.returns);
 		await Promise.all([...firstExpiry.returns, ...secondExpiry.returns]);
 		expect(await fixture.readdir('cache')).toHaveLength(3);
 		expect(reader.get(getKey(1))).toStrictEqual({ value: 'first' });
