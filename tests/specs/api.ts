@@ -861,6 +861,47 @@ export const api = (node: NodeApis) => describe('API', () => {
 					retry: 3,
 				});
 
+				test('namespaced import of .mts importing CommonJS .ts without CJS loader', async () => {
+					await using fixture = await createFixture({
+						'register.mjs': outdent`
+						import assert from 'node:assert/strict';
+						import { register } from ${JSON.stringify(tsxEsmApiPath)};
+
+						const first = register({ namespace: 'first' });
+						const second = register({ namespace: 'second' });
+
+						const a = await first.import('./main.mts', import.meta.url);
+						const b = await second.import('./main.mts', import.meta.url);
+
+						assert.equal(a.value, 'ok');
+						assert.equal(b.value, 'ok');
+						assert.notEqual(a.id, b.id);
+
+						await first.unregister();
+						await second.unregister();
+
+						const unregister = register();
+						const withQuery = await import('./main-query.mts');
+						assert.equal(withQuery.value, 'ok');
+						await unregister();
+						`,
+						'main.mts': 'export { value, id } from "./helper.ts";',
+						'main-query.mts': 'export { value, id } from "./helper.ts?foo=1";',
+						'helper.ts': outdent`
+						enum Status {
+							Ok = 'ok',
+						}
+						export const value: string = Status.Ok;
+						export const id = {};
+						`,
+					});
+
+					await execaNode(fixture.getPath('register.mjs'), [], {
+						nodePath: node.path,
+						nodeOptions: [],
+					});
+				});
+
 				describe('tsconfig', () => {
 					test('should ignore detected unresolvable tsconfig', async () => {
 						await using fixture = await createFixture({
