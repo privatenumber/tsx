@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readJsonFile } from '../read-json-file.js';
@@ -63,6 +64,28 @@ const removeLegacyCache = async () => {
 		}
 	}
 	await Promise.all(deletions);
+};
+
+const writeCacheEntry = async (
+	directory: string,
+	time: number,
+	key: string,
+	content: string,
+) => {
+	// Keep one hyphen after the bucket prefix so expireDiskCache sweeps orphaned temp files.
+	const targetPath = path.join(directory, `${time}-${key}`);
+	const temporaryPath = path.join(
+		directory,
+		`${time}-${key}.${crypto.randomBytes(6).toString('hex')}.tmp`,
+	);
+
+	try {
+		await fs.promises.writeFile(temporaryPath, content, privateFileOptions);
+		await fs.promises.rename(temporaryPath, targetPath);
+	} catch {
+		// Expected on rename races or full disks; discard the uncommitted temp file.
+		await fs.promises.unlink(temporaryPath).catch(noop);
+	}
 };
 
 export class FileCache<ReturnType> extends Map<string, ReturnType> {
@@ -149,12 +172,13 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 				this.expireDiskCache().catch(noop);
 			}
 
-			// Entries are content-addressed. Never write through an existing link.
-			const fileName = `${time}-${key}`;
-			fs.promises.writeFile(
-				path.join(this.cacheDirectory, fileName),
+			// Write to a unique exclusive temp file and rename so a killed process never leaves
+			// a partial record and existing links are replaced rather than written through.
+			writeCacheEntry(
+				this.cacheDirectory,
+				time,
+				key,
 				JSON.stringify(value),
-				privateFileOptions,
 			).catch(noop);
 		}
 
