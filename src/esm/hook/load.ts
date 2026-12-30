@@ -356,16 +356,14 @@ export const createLoad = (
 					return loaded;
 				}
 
-				const isTypelessEsmJavaScript = (
-					filePath.endsWith('.js')
-					&& hasEsmSyntax
-					&& !(await getNearestPackageType(fileUrl.toString()))
-				);
 				if (
 					!urlNamespace
 					&& !shouldPreparseCommonJsExports
 					&& !filePath.endsWith('.cts')
-					&& !isTypelessEsmJavaScript
+					&& !(
+						filePath.endsWith('.js')
+						&& !(await getNearestPackageType(fileUrl.toString()))
+					)
 				) {
 					return loaded;
 				}
@@ -388,9 +386,15 @@ export const createLoad = (
 					code,
 					getTransformPath(filePath, fileUrl),
 					{
-						// Async hooks returning CJS source evaluate through Node's reduced bridge
-						// require (lacking require.cache/require.extensions), so always inject the banner.
-						cjsBanner: getCjsRequireBanner(filePath, urlNamespace),
+						// When tsx's CJS loader is active on the main thread, upgrade Node's
+						// reduced async bridge require so child requires use Module._load and
+						// keep require.cache/require.extensions. Under --import tsx/esm alone,
+						// keep the bridge require so child .ts imports still flow through ESM hooks.
+						cjsBanner: (
+							shouldUseDataResponseUrl
+								? getCjsRequireBanner(filePath, urlNamespace)
+								: `if(globalThis[Symbol.for("tsx:global-cjs-loader-count")]>0)${getCjsRequireBanner(filePath)}`
+						),
 						tsconfigRaw: getTsconfigRaw(filePath, hookData),
 					},
 				);

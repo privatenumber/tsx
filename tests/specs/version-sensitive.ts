@@ -1027,6 +1027,19 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(esmHookProcess.exitCode).toBe(0);
 			expect(esmHookProcess.stderr).toBe('');
 			expect(esmHookProcess.stdout).toBe(expected);
+
+			// With tsx (CJS + ESM), typeless ESM-syntax .js gets require.cache and resolves .ts children.
+			await fixture.writeFile('dep.ts', 'enum Extra { Value = 7 }\nexport const extra: number = Extra.Value;');
+			await fixture.writeFile('helper-ts.js', 'import { extra } from "./dep.ts";\nexport const total = 42 + extra;\nexport const hasRequireCache = typeof require.cache === "object";');
+			await fixture.writeFile('entry-ts.mjs', 'import { total, hasRequireCache } from "./helper-ts.js";\nconsole.log(JSON.stringify({ total, hasRequireCache }));');
+
+			const tsxWithTsChild = await node.tsx(['entry-ts.mjs'], fixture.path);
+			expect(tsxWithTsChild.exitCode).toBe(0);
+			expect(tsxWithTsChild.stderr).toBe('');
+			expect(tsxWithTsChild.stdout).toBe(JSON.stringify({
+				total: 49,
+				hasRequireCache: true,
+			}));
 		});
 	}
 
