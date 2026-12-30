@@ -978,17 +978,31 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 		});
 
 		// https://github.com/privatenumber/tsx/issues/867
-		// The async module.register() path left typeless local ESM-syntax .js as
-		// untransformed CommonJS, so Node preparsed no named exports.
-		test('imports named exports from typeless ESM-syntax .js', async () => {
+		test('imports named, namespace, and dynamic exports from typeless ESM-syntax .js', async () => {
 			await using fixture = await createFixture({
-				'helper.js': 'export const value = 42;',
+				'helper.js': `
+					export const value = 42;
+					export const id = {};
+					`,
 				'entry.mjs': `
 					import * as namespace from './helper.js';
-					import { value } from './helper.js';
+					import { value, id } from './helper.js';
 
-					console.log(value, namespace.value);
+					const dynamic = await import('./helper.js');
+					console.log(JSON.stringify({
+						value,
+						namespaceValue: namespace.value,
+						dynamicValue: dynamic.value,
+						sameInstance: id === namespace.id && id === dynamic.id,
+					}));
 					`,
+			});
+
+			const expected = JSON.stringify({
+				value: 42,
+				namespaceValue: 42,
+				dynamicValue: 42,
+				sameInstance: true,
 			});
 
 			const nativeProcess = await execaNode(fixture.getPath('entry.mjs'), {
@@ -997,12 +1011,12 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				reject: false,
 			});
 			expect(nativeProcess.exitCode).toBe(0);
-			expect(nativeProcess.stdout).toBe('42 42');
+			expect(nativeProcess.stdout).toBe(expected);
 
 			const tsxProcess = await node.tsx(['entry.mjs'], fixture.path);
 			expect(tsxProcess.exitCode).toBe(0);
 			expect(tsxProcess.stderr).toBe('');
-			expect(tsxProcess.stdout).toBe('42 42');
+			expect(tsxProcess.stdout).toBe(expected);
 
 			const esmHookProcess = await execaNode(fixture.getPath('entry.mjs'), {
 				nodePath: node.path,
@@ -1012,7 +1026,7 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			});
 			expect(esmHookProcess.exitCode).toBe(0);
 			expect(esmHookProcess.stderr).toBe('');
-			expect(esmHookProcess.stdout).toBe('42 42');
+			expect(esmHookProcess.stdout).toBe(expected);
 		});
 	}
 

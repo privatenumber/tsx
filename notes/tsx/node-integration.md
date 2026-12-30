@@ -58,6 +58,14 @@ When Node provides `module-typescript` or `commonjs-typescript`, tsx preserves N
 
 tsx remains responsible for transformation syntax Node does not support, extension and path behavior Node leaves to tools, and transformed CJS/ESM interop. Node's type-stripping limits are documented in [notes/node/type-stripping.md](../node/type-stripping.md).
 
+## Typeless ESM-syntax JavaScript
+
+Node enables ESM syntax detection by default for `.js` files in packages without `"type"` starting in Node 20.19.0, 22.7.0, and 24.0.0. tsx leaves typeless dependency `.js` files under `node_modules` to Node's detector (`isImplicitJavaScriptDependency` in [resolve.ts](../../src/esm/hook/resolve.ts)), but classifies local typeless `.js` files as CommonJS so `import`/`export` syntax continues to work alongside `__dirname`, `__filename`, and `require()` without emitting `MODULE_TYPELESS_PACKAGE_JSON`.
+
+- **Sync hooks (Node 22.23+, 24.11.1+, 25+, 26+):** `createLoadSync()` in [load.ts](../../src/esm/hook/load.ts) transforms local `.js` files containing ESM syntax into CommonJS with esbuild's export annotation.
+- **Async hooks (Node 20.19–22.22, 24.0–24.11):** `createLoad()` in [load.ts](../../src/esm/hook/load.ts) transforms typeless ESM-syntax `.js` files directly where `code` and `hasEsmSyntax` are already computed, using `getNearestPackageType()` (served from `packageJsonCache` populated during `resolve`) and injecting `getCjsRequireBanner()` so `require.cache` and `require.extensions` remain available under Node's reduced async bridge `require`. Doing this in `load` instead of `resolve` avoids a second file read/lex pass, avoids URL query rewriting (`?tsx-commonjs-export-preparse=1`) that would split module singleton identity between named and default/dynamic imports, and covers dynamic `import()`.
+- **Rejected alternative for v4 (next-major candidate):** Skipping `getFormatFromFileUrl` for all local `.js` files so Node runs typeless ESM-syntax `.js` as native ESM was tested on 2026-12-31 against Node 26.15.1 (`TESTONLY='Smoke'`). `Smoke › package type: undefined › from .js` and `from .ts` failed because `__filename` is undefined in native ESM scope and Node emits `MODULE_TYPELESS_PACKAGE_JSON` warnings. Re-evaluate for v5 if dropping CommonJS globals inside typeless ESM-syntax `.js` is acceptable.
+
 ## Re-verification map
 
 When touching an integration boundary, confirm the matching Node mechanism and run a behavior-level test:

@@ -30,6 +30,7 @@ import {
 	moduleSourceByUrl,
 } from './utils.js';
 import type { Data } from './initialize.js';
+import { getNearestPackageType } from './package-json.js';
 
 const importAttributesProperty = (
 	isFeatureSupported(importAttributes)
@@ -355,7 +356,17 @@ export const createLoad = (
 					return loaded;
 				}
 
-				if (!urlNamespace && !shouldPreparseCommonJsExports && !filePath.endsWith('.cts')) {
+				const isTypelessEsmJavaScript = (
+					filePath.endsWith('.js')
+					&& hasEsmSyntax
+					&& !(await getNearestPackageType(fileUrl.toString()))
+				);
+				if (
+					!urlNamespace
+					&& !shouldPreparseCommonJsExports
+					&& !filePath.endsWith('.cts')
+					&& !isTypelessEsmJavaScript
+				) {
 					return loaded;
 				}
 
@@ -377,11 +388,9 @@ export const createLoad = (
 					code,
 					getTransformPath(filePath, fileUrl),
 					{
-						cjsBanner: (
-							shouldUseDataResponseUrl
-								? getCjsRequireBanner(filePath, urlNamespace)
-								: undefined
-						),
+						// Async hooks returning CJS source evaluate through Node's reduced bridge
+						// require (lacking require.cache/require.extensions), so always inject the banner.
+						cjsBanner: getCjsRequireBanner(filePath, urlNamespace),
 						tsconfigRaw: getTsconfigRaw(filePath, hookData),
 					},
 				);
