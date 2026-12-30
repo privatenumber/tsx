@@ -9,7 +9,7 @@ import { createFixture } from 'fs-fixture';
 import { tsxEsmApiPath, tsxEsmPath, type NodeApis } from '../utils/tsx';
 import { createPackageJson, createTsconfig } from '../fixtures';
 import { processInteract } from '../utils/process-interact.js';
-import { isFeatureSupported, type Version } from '../../src/utils/node-features.js';
+import { isFeatureSupported, moduleRegisterHooksCjsReload, type Version } from '../../src/utils/node-features.js';
 import { cjsNamespace } from './compat/cjs-namespace.js';
 
 // Lightweight tests for behaviors that vary across Node versions.
@@ -1110,8 +1110,10 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 
 		test('preserves strict mode, local bindings, CJS parent identity, and hook composition on async load', async () => {
 			await using fixture = await createFixture({
-				'strict-entry.mjs': 'import "./strict.cts";',
+				'strict-cts-entry.mjs': 'import "./strict.cts";',
 				'strict.cts': '"use strict"; const frozen = Object.freeze({ value: 0 }); frozen.value = 1;',
+				'strict-js-entry.mjs': 'import "./strict.js";',
+				'strict.js': '"use strict"; export const x = 1; const frozen = Object.freeze({ value: 0 }); frozen.value = 1;',
 				'bindings-entry.mjs': 'import "./bindings.cts"; import "./bindings.js";',
 				'bindings.cts': 'const Symbol = "cts"; const globalThis = "ok"; console.log(Symbol, globalThis);',
 				'bindings.js': 'export const marker = 1; const Symbol = "js"; const globalThis = "ok"; console.log(Symbol, globalThis);',
@@ -1138,15 +1140,34 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				'hooked-child.cjs': 'module.exports = 1;',
 				'query-dirname-entry.mjs': 'import "./query-dirname.js?x=1";',
 				'query-dirname.js': 'export const marker = true; console.log(__dirname === require("node:path").dirname(__filename));',
+				'query-resolve-entry.mjs': 'await import("./query-resolve.js?probe=alpha");',
+				'query-resolve.js': 'console.log(import.meta.resolve("node:fs"));',
+				'query-ts-child-entry.mjs': 'import "./query-ts-child.js?x=1";',
+				'query-ts-child.js': 'import { Answer } from "./esm-child/index.ts"; console.log(Answer.Value);',
+				'esm-child/package.json': createPackageJson({ type: 'module' }),
+				'esm-child/index.ts': 'export enum Answer { Value = 42 }',
 			});
 
-			const strictResult = await node.tsx(['strict-entry.mjs'], fixture.path);
-			expect(strictResult.exitCode).toBe(1);
-			expect(strictResult.stderr).toContain('TypeError');
+			const strictCtsResult = await node.tsx(['strict-cts-entry.mjs'], fixture.path);
+			expect(strictCtsResult.exitCode).toBe(1);
+			expect(strictCtsResult.stderr).toContain('TypeError');
+
+			const strictJsResult = await node.tsx(['strict-js-entry.mjs'], fixture.path);
+			expect(strictJsResult.exitCode).toBe(1);
+			expect(strictJsResult.stderr).toContain('TypeError');
 
 			const bindingsResult = await node.tsx(['bindings-entry.mjs'], fixture.path);
 			expect(bindingsResult.exitCode).toBe(0);
 			expect(bindingsResult.stdout).toBe('cts ok\njs ok');
+
+			const bindingsEsmResult = await execaNode(fixture.getPath('bindings-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: ['--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(bindingsEsmResult.exitCode).toBe(0);
+			expect(bindingsEsmResult.stdout).toBe('cts ok\njs ok');
 
 			const parentResult = await node.tsx(['parent-entry.mjs'], fixture.path);
 			expect(parentResult.exitCode).toBe(0);
@@ -1178,6 +1199,29 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			const queryDirnameResult = await node.tsx(['query-dirname-entry.mjs'], fixture.path);
 			expect(queryDirnameResult.exitCode).toBe(0);
 			expect(queryDirnameResult.stdout).toBe('true');
+
+			const nodeVersion = node.version.split('.').map(Number) as Version;
+			if (!isFeatureSupported(moduleRegisterHooksCjsReload, nodeVersion)) {
+				const queryResolveResult = await execaNode(fixture.getPath('query-resolve-entry.mjs'), {
+					nodePath: node.path,
+					nodeOptions: ['--import', tsxEsmPath],
+					cwd: fixture.path,
+					reject: false,
+				});
+				expect(queryResolveResult.exitCode).toBe(0);
+				expect(queryResolveResult.stdout).toBe('node:fs');
+
+				if (nodeVersion[0] >= 22) {
+					const queryTsChildResult = await execaNode(fixture.getPath('query-ts-child-entry.mjs'), {
+						nodePath: node.path,
+						nodeOptions: ['--import', tsxEsmPath],
+						cwd: fixture.path,
+						reject: false,
+					});
+					expect(queryTsChildResult.exitCode).toBe(0);
+					expect(queryTsChildResult.stdout).toBe('42');
+				}
+			}
 		});
 	}
 
