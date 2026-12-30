@@ -101,9 +101,7 @@ export const transformSync = (
 		...cacheConfig,
 		format: 'cjs',
 		sourcefile: filePath,
-		// Keep cjsBanner outside the user IIFE so it cannot break a leading
-		// 'use strict' directive or collide with top-level lexical bindings.
-		banner: `__filename=${JSON.stringify(filePath)};${cjsBanner ?? ''}(()=>{`,
+		banner: `__filename=${JSON.stringify(filePath)};(()=>{${cjsBanner ?? ''}`,
 		footer: '})()',
 
 		// CJS Annotations for Node. Used by ESM loader for CJS interop

@@ -9,10 +9,6 @@ import { getNamespacedPath } from '../../utils/cjs-namespace-path.js';
 export const getCjsRequireBanner = (
 	filePath: string,
 	namespace?: string,
-	options?: {
-		conditional?: boolean;
-		restoreDirectory?: boolean;
-	},
 ) => {
 	if (namespace) {
 		const query = `?namespace=${encodeURIComponent(namespace)}`;
@@ -38,13 +34,5 @@ export const getCjsRequireBanner = (
 			'})();',
 		].join('');
 	}
-
-	const directoryPrefix = options?.restoreDirectory
-		? `__dirname = ${JSON.stringify(path.dirname(filePath))};`
-		: '';
-	const requireSetup = `require = Object.assign(id => module.require(id), require("node:module").createRequire(${JSON.stringify(pathToFileURL(filePath).toString())}));`;
-	if (options?.conditional) {
-		return `${directoryPrefix}if (globalThis[Symbol.for("tsx:global-cjs-loader-count")] > 0) ${requireSetup}`;
-	}
-	return `${directoryPrefix}${requireSetup}`;
+	return `require = require("node:module").createRequire(${JSON.stringify(pathToFileURL(filePath).toString())});`;
 };

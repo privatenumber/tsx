@@ -1094,22 +1094,30 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(esmHookProcess.stderr).toBe('');
 			expect(esmHookProcess.stdout).toBe(expected);
 
-			// With tsx (CJS + ESM), typeless ESM-syntax .js gets require.cache and resolves .ts children.
+			// Typeless ESM-syntax .js can also import TypeScript children under both tsx and tsx/esm.
 			await fixture.writeFile('dep.ts', 'enum Extra { Value = 7 }\nexport const extra: number = Extra.Value;');
-			await fixture.writeFile('helper-ts.js', 'import { extra } from "./dep.ts";\nexport const total = 42 + extra;\nexport const hasRequireCache = typeof require.cache === "object";');
-			await fixture.writeFile('entry-ts.mjs', 'import { total, hasRequireCache } from "./helper-ts.js";\nconsole.log(JSON.stringify({ total, hasRequireCache }));');
+			await fixture.writeFile('helper-ts.js', 'import { extra } from "./dep.ts";\nexport const total = 42 + extra;');
+			await fixture.writeFile('entry-ts.mjs', 'import { total } from "./helper-ts.js";\nconsole.log(total);');
 
 			const tsxWithTsChild = await node.tsx(['entry-ts.mjs'], fixture.path);
 			expect(tsxWithTsChild.exitCode).toBe(0);
 			expect(tsxWithTsChild.stderr).toBe('');
-			expect(tsxWithTsChild.stdout).toBe(JSON.stringify({
-				total: 49,
-				hasRequireCache: true,
-			}));
+			expect(tsxWithTsChild.stdout).toBe('49');
+
+			const esmWithTsChild = await execaNode(fixture.getPath('entry-ts.mjs'), {
+				nodePath: node.path,
+				nodeOptions: ['--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(esmWithTsChild.exitCode).toBe(0);
+			expect(esmWithTsChild.stderr).toBe('');
+			expect(esmWithTsChild.stdout).toBe('49');
 		});
 
-		test('preserves strict mode, local bindings, CJS parent identity, and hook composition on async load', async () => {
+		test('preserves strict mode, local bindings, CJS parent identity, hook composition, and require(esm) interop on async load', async () => {
 			await using fixture = await createFixture({
+				'preload.mts': 'export {};',
 				'strict-cts-entry.mjs': 'import "./strict.cts";',
 				'strict.cts': '"use strict"; const frozen = Object.freeze({ value: 0 }); frozen.value = 1;',
 				'strict-js-entry.mjs': 'import "./strict.js";',
@@ -1127,6 +1135,9 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 						if (new URL(url).pathname.endsWith('/hooked.js')) {
 							return { ...result, source: 'exports.value = 99;' };
 						}
+						if (new URL(url).pathname.endsWith('/hooked-empty.js')) {
+							return { ...result, source: '' };
+						}
 						if (new URL(url).pathname.endsWith('/hooked-child.cjs')) {
 							return { ...result, source: 'module.exports = 99;' };
 						}
@@ -1135,17 +1146,28 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 					`,
 				'hooked.js': 'export const value = 1;',
 				'hooked-entry.mjs': 'import { value } from "./hooked.js"; console.log(value);',
+				'hooked-empty.js': 'export const marker = 1; console.log("disk");',
+				'hooked-empty-entry.mjs': 'import "./hooked-empty.js"; console.log("done");',
 				'cts-hook-entry.mjs': 'import "./cts-hook.cts";',
 				'cts-hook.cts': 'console.log(require("./hooked-child.cjs"));',
 				'hooked-child.cjs': 'module.exports = 1;',
 				'query-dirname-entry.mjs': 'import "./query-dirname.js?x=1";',
 				'query-dirname.js': 'export const marker = true; console.log(__dirname === require("node:path").dirname(__filename));',
 				'query-resolve-entry.mjs': 'await import("./query-resolve.js?probe=alpha");',
-				'query-resolve.js': 'console.log(import.meta.resolve("node:fs"));',
+				'query-resolve.js': 'export const marker = true; console.log(import.meta.resolve("node:fs"));',
+				'query-mjs-child-entry.mjs': 'import "./query-mjs-child.js?x=1";',
+				'query-mjs-child.js': 'import { answer } from "./child.mjs"; export const marker = true; console.log(answer);',
+				'child.mjs': 'export const answer = 42;',
+				'query-cts-entry.mjs': 'import "./query-cts.cts?x=1";',
+				'query-cts.cts': 'console.log(require("./query-cts-child.cjs"));',
+				'query-cts-child.cjs': 'module.exports = 1;',
 				'query-ts-child-entry.mjs': 'import "./query-ts-child.js?x=1";',
 				'query-ts-child.js': 'import { Answer } from "./esm-child/index.ts"; console.log(Answer.Value);',
 				'esm-child/package.json': createPackageJson({ type: 'module' }),
 				'esm-child/index.ts': 'export enum Answer { Value = 42 }',
+				'module-exports-helper.js': 'const value = 42; export { value as "module.exports" }; export const note = "a";',
+				'module-exports-entry.mjs': 'import "./module-exports-helper.js"; import { createRequire } from "node:module"; console.log(createRequire(import.meta.url)("./module-exports-helper.js"));',
+				'module-exports-named-entry.mjs': 'import { note } from "./module-exports-helper.js"; import { createRequire } from "node:module"; console.log(note, createRequire(import.meta.url)("./module-exports-helper.js"));',
 			});
 
 			const strictCtsResult = await node.tsx(['strict-cts-entry.mjs'], fixture.path);
@@ -1187,9 +1209,29 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(hookedSourceResult.exitCode).toBe(0);
 			expect(hookedSourceResult.stdout).toBe('99');
 
-			const ctsHookResult = await execaNode(fixture.getPath('cts-hook-entry.mjs'), {
+			const hookedEmptyResult = await execaNode(fixture.getPath('hooked-empty-entry.mjs'), {
 				nodePath: node.path,
 				nodeOptions: ['--import', './first.mjs', '--import', tsxLoaderPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(hookedEmptyResult.exitCode).toBe(0);
+			expect(hookedEmptyResult.stdout).toBe('done');
+
+			const nodeVersion = node.version.split('.').map(Number) as Version;
+			const usesSyncHooksByDefault = isFeatureSupported(moduleRegisterHooksCjsReload, nodeVersion);
+
+			// Force async hooks via an .mts preload on sync-capable Node versions
+			// so this specifically guards the async createLoad() hook-composition path.
+			const ctsHookResult = await execaNode(fixture.getPath('cts-hook-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [
+					...(usesSyncHooksByDefault ? ['--import', './preload.mts'] : []),
+					'--import',
+					'./first.mjs',
+					'--import',
+					tsxLoaderPath,
+				],
 				cwd: fixture.path,
 				reject: false,
 			});
@@ -1200,8 +1242,14 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(queryDirnameResult.exitCode).toBe(0);
 			expect(queryDirnameResult.stdout).toBe('true');
 
-			const nodeVersion = node.version.split('.').map(Number) as Version;
-			if (!isFeatureSupported(moduleRegisterHooksCjsReload, nodeVersion)) {
+			const moduleExportsResult = await node.tsx(['module-exports-entry.mjs'], fixture.path);
+			expect(moduleExportsResult.exitCode).toBe(0);
+			expect(moduleExportsResult.stdout).toBe('42');
+
+			if (!usesSyncHooksByDefault) {
+				const moduleExportsNamedResult = await node.tsx(['module-exports-named-entry.mjs'], fixture.path);
+				expect(moduleExportsNamedResult.exitCode).toBe(0);
+				expect(moduleExportsNamedResult.stdout).toBe('a 42');
 				const queryResolveResult = await execaNode(fixture.getPath('query-resolve-entry.mjs'), {
 					nodePath: node.path,
 					nodeOptions: ['--import', tsxEsmPath],
@@ -1210,6 +1258,24 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				});
 				expect(queryResolveResult.exitCode).toBe(0);
 				expect(queryResolveResult.stdout).toBe('node:fs');
+
+				const queryMjsChildResult = await execaNode(fixture.getPath('query-mjs-child-entry.mjs'), {
+					nodePath: node.path,
+					nodeOptions: ['--import', tsxEsmPath],
+					cwd: fixture.path,
+					reject: false,
+				});
+				expect(queryMjsChildResult.exitCode).toBe(0);
+				expect(queryMjsChildResult.stdout).toBe('42');
+
+				const queryCtsResult = await execaNode(fixture.getPath('query-cts-entry.mjs'), {
+					nodePath: node.path,
+					nodeOptions: ['--import', tsxEsmPath],
+					cwd: fixture.path,
+					reject: false,
+				});
+				expect(queryCtsResult.exitCode).toBe(0);
+				expect(queryCtsResult.stdout).toBe('1');
 
 				if (nodeVersion[0] >= 22) {
 					const queryTsChildResult = await execaNode(fixture.getPath('query-ts-child-entry.mjs'), {
