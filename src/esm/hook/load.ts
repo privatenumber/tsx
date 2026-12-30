@@ -17,7 +17,7 @@ import {
 	fileUrlPrefix,
 	implicitTsExtensionsPattern,
 } from '../../utils/path-utils.js';
-import { isESM } from '../../utils/es-module-lexer.js';
+import { isESM, parseEsm } from '../../utils/es-module-lexer.js';
 import { logEsm as log, debugEnabled } from '../../utils/debug.js';
 import {
 	commonJsExportPreparseSearchParameter,
@@ -306,7 +306,10 @@ export const createLoad = (
 			&& loaded.responseURL?.startsWith('file:') // Could be data:
 			&& !filePath.endsWith('.cjs') // CJS syntax doesn't need to be transformed for interop
 		) {
-			const code = await readFile(pathToFileURL(filePath), 'utf8');
+			// Respect source provided by a preceding load hook instead of overwriting from disk.
+			const code = loaded.source
+				? decodeSource(loaded.source)
+				: await readFile(pathToFileURL(filePath), 'utf8');
 			const hasEsmSyntax = isESM(code);
 
 			// if the file extension is .js, only transform if using esm syntax
@@ -340,14 +343,29 @@ export const createLoad = (
 					return loaded;
 				}
 
+				const hasEsmExports = (
+					hasEsmSyntax
+					&& filePath.endsWith('.js')
+					&& (() => {
+						try {
+							return parseEsm(code, filePath)[1].length > 0;
+						} catch {
+							return false;
+						}
+					})()
+				);
+				const isTypelessEsmJavaScript = Boolean(
+					!urlNamespace
+					&& !shouldPreparseCommonJsExports
+					&& !filePath.endsWith('.cts')
+					&& hasEsmExports
+					&& !(await getNearestPackageType(fileUrl.toString())),
+				);
 				if (
 					!urlNamespace
 					&& !shouldPreparseCommonJsExports
 					&& !filePath.endsWith('.cts')
-					&& !(
-						filePath.endsWith('.js')
-						&& !(await getNearestPackageType(fileUrl.toString()))
-					)
+					&& !isTypelessEsmJavaScript
 				) {
 					return loaded;
 				}
@@ -364,21 +382,28 @@ export const createLoad = (
 				const shouldUseDataResponseUrl = Boolean(
 					urlNamespace
 					|| shouldPreparseCommonJsExports
-					|| getSearchWithoutParameters(fileUrl.search, commonJsInternalQueryParameters),
+					|| (
+						!isTypelessEsmJavaScript
+						&& getSearchWithoutParameters(fileUrl.search, commonJsInternalQueryParameters)
+					),
+				);
+				const cjsBanner = (
+					urlNamespace
+						? getCjsRequireBanner(filePath, urlNamespace)
+						: (
+							shouldUseDataResponseUrl || isTypelessEsmJavaScript
+								? getCjsRequireBanner(filePath, undefined, {
+									conditional: true,
+									restoreDirectory: shouldUseDataResponseUrl,
+								})
+								: undefined
+						)
 				);
 				const transformed = transformSync(
 					code,
 					getTransformPath(filePath, fileUrl),
 					{
-						// When tsx's CJS loader is active on the main thread, upgrade Node's
-						// reduced async bridge require so child requires use Module._load and
-						// keep require.cache/require.extensions. Under --import tsx/esm alone,
-						// keep the bridge require so child .ts imports still flow through ESM hooks.
-						cjsBanner: (
-							shouldUseDataResponseUrl
-								? getCjsRequireBanner(filePath, urlNamespace)
-								: `if(globalThis[Symbol.for("tsx:global-cjs-loader-count")]>0)${getCjsRequireBanner(filePath)}`
-						),
+						cjsBanner,
 						tsconfigRaw: getTsconfigRaw(filePath, hookData),
 					},
 				);
@@ -515,7 +540,9 @@ export const createLoadSync = (
 			&& loaded.responseURL?.startsWith('file:') // Could be data:
 			&& !filePath.endsWith('.cjs') // CJS syntax doesn't need to be transformed for interop
 		) {
-			const code = readFileSync(pathToFileURL(filePath), 'utf8');
+			const code = loaded.source
+				? decodeSource(loaded.source)
+				: readFileSync(pathToFileURL(filePath), 'utf8');
 
 			// if the file extension is .js, only transform if using esm syntax
 			if (loadedFormat === 'commonjs-typescript' || !filePath.endsWith('.js') || isESM(code)) {

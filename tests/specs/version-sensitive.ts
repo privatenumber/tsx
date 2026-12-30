@@ -1107,6 +1107,78 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				hasRequireCache: true,
 			}));
 		});
+
+		test('preserves strict mode, local bindings, CJS parent identity, and hook composition on async load', async () => {
+			await using fixture = await createFixture({
+				'strict-entry.mjs': 'import "./strict.cts";',
+				'strict.cts': '"use strict"; const frozen = Object.freeze({ value: 0 }); frozen.value = 1;',
+				'bindings-entry.mjs': 'import "./bindings.cts"; import "./bindings.js";',
+				'bindings.cts': 'const Symbol = "cts"; const globalThis = "ok"; console.log(Symbol, globalThis);',
+				'bindings.js': 'export const marker = 1; const Symbol = "js"; const globalThis = "ok"; console.log(Symbol, globalThis);',
+				'parent-entry.mjs': 'import "./parent-helper.js";',
+				'parent-helper.js': 'export const marker = true; const child = require("./child.cjs"); console.log(JSON.stringify({ sameParent: child.parent === module, inChildren: module.children.includes(child.module), inCache: require.cache[__filename] === module }));',
+				'child.cjs': 'module.exports = { module, parent: module.parent };',
+				'first.mjs': 'import { register } from "node:module"; register("./hooks.mjs", import.meta.url);',
+				'hooks.mjs': `
+					export const load = async (url, context, nextLoad) => {
+						const result = await nextLoad(url, context);
+						if (new URL(url).pathname.endsWith('/hooked.js')) {
+							return { ...result, source: 'exports.value = 99;' };
+						}
+						if (new URL(url).pathname.endsWith('/hooked-child.cjs')) {
+							return { ...result, source: 'module.exports = 99;' };
+						}
+						return result;
+					};
+					`,
+				'hooked.js': 'export const value = 1;',
+				'hooked-entry.mjs': 'import { value } from "./hooked.js"; console.log(value);',
+				'cts-hook-entry.mjs': 'import "./cts-hook.cts";',
+				'cts-hook.cts': 'console.log(require("./hooked-child.cjs"));',
+				'hooked-child.cjs': 'module.exports = 1;',
+				'query-dirname-entry.mjs': 'import "./query-dirname.js?x=1";',
+				'query-dirname.js': 'export const marker = true; console.log(__dirname === require("node:path").dirname(__filename));',
+			});
+
+			const strictResult = await node.tsx(['strict-entry.mjs'], fixture.path);
+			expect(strictResult.exitCode).toBe(1);
+			expect(strictResult.stderr).toContain('TypeError');
+
+			const bindingsResult = await node.tsx(['bindings-entry.mjs'], fixture.path);
+			expect(bindingsResult.exitCode).toBe(0);
+			expect(bindingsResult.stdout).toBe('cts ok\njs ok');
+
+			const parentResult = await node.tsx(['parent-entry.mjs'], fixture.path);
+			expect(parentResult.exitCode).toBe(0);
+			expect(parentResult.stdout).toBe(JSON.stringify({
+				sameParent: true,
+				inChildren: true,
+				inCache: true,
+			}));
+
+			const tsxLoaderPath = path.resolve('dist/loader.mjs');
+			const hookedSourceResult = await execaNode(fixture.getPath('hooked-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: ['--import', './first.mjs', '--import', tsxLoaderPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(hookedSourceResult.exitCode).toBe(0);
+			expect(hookedSourceResult.stdout).toBe('99');
+
+			const ctsHookResult = await execaNode(fixture.getPath('cts-hook-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: ['--import', './first.mjs', '--import', tsxLoaderPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(ctsHookResult.exitCode).toBe(0);
+			expect(ctsHookResult.stdout).toBe('99');
+
+			const queryDirnameResult = await node.tsx(['query-dirname-entry.mjs'], fixture.path);
+			expect(queryDirnameResult.exitCode).toBe(0);
+			expect(queryDirnameResult.stdout).toBe('true');
+		});
 	}
 
 	// #338: Yarn PnP exposed this CommonJS loader source boundary.
