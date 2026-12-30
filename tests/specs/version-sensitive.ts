@@ -9,12 +9,72 @@ import { createFixture } from 'fs-fixture';
 import { tsxEsmApiPath, tsxEsmPath, type NodeApis } from '../utils/tsx';
 import { createPackageJson, createTsconfig } from '../fixtures';
 import { processInteract } from '../utils/process-interact.js';
+import { isFeatureSupported, type Version } from '../../src/utils/node-features.js';
+import { cjsNamespace } from './compat/cjs-namespace.js';
 
 // Lightweight tests for behaviors that vary across Node versions.
 // Run on every Node version in the CI matrix.
 export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensitive', async () => {
+	cjsNamespace(node);
+	if (node.supports.moduleRegister) {
+		for (const preload of ['dep', './preload/index.cjs']) {
+			for (const plainFirst of [true, false]) {
+				test(`isolates CommonJS child caches (${preload}, plain first: ${plainFirst})`, async () => {
+					await using fixture = await createFixture({
+						'package.json': createPackageJson({}),
+						// Avoid Node's separate CJS reexport preparse path on older releases.
+						'config.cts': 'const dep = require("dep"); module.exports = dep;',
+						'other.cts': 'const dep = require("dep"); module.exports = dep;',
+						'preload/index.cjs': 'module.exports = require("dep");',
+						'node_modules/dep': {
+							'package.json': createPackageJson({ name: 'dep' }),
+							'index.js': 'exports.child = require("./child.js"); exports.again = () => require("./child.js");',
+							'child.js': 'module.exports = {};',
+						},
+						'index.mjs': `
+							import assert from 'node:assert/strict';
+							import { tsImport } from ${JSON.stringify(tsxEsmApiPath)};
+
+							const loadPlain = async () => (await import(${JSON.stringify(preload)})).default;
+							const loadNamespaced = async () => {
+								const result = await tsImport('./config.cts', import.meta.url);
+								return result.default ?? result;
+							};
+							const first = await ${plainFirst ? 'loadPlain' : 'loadNamespaced'}();
+							const second = await ${plainFirst ? 'loadNamespaced' : 'loadPlain'}();
+							const thirdResult = await tsImport('./other.cts', import.meta.url);
+							const third = thirdResult.default ?? thirdResult;
+							assert.notEqual(first, second);
+							assert.notEqual(first.child, second.child);
+							assert.notEqual(third, first);
+							assert.notEqual(third, second);
+							assert.notEqual(third.child, first.child);
+							assert.notEqual(third.child, second.child);
+							for (const instance of [first, second, third]) {
+								assert.equal(instance.again(), instance.child);
+							}
+						`,
+					});
+
+					await execaNode(fixture.getPath('index.mjs'), {
+						nodePath: node.path,
+						nodeOptions: [],
+					});
+				});
+			}
+		}
+	}
+
 	if (node.supports.moduleRegisterHooksCjsReload) {
 		test('composes with other registerHooks loaders', async () => {
+			// Node now routes imported CJS through the normal require path even
+			// when synchronous hooks provide source.
+			// https://github.com/nodejs/node/blob/v26.13.0/lib/internal/modules/esm/translators.js#L240-L252
+			const usesNativeRequire = isFeatureSupported([
+				[24, 18, 0],
+				// 25.x: not backported (verified 25.9.0).
+				[26, 2, 0],
+			], node.version.split('.').map(Number) as Version);
 			await using fixture = await createFixture({
 				'observer.mjs': `
 					import { registerHooks } from 'node:module';
@@ -45,6 +105,9 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 									format: result.format ?? null,
 									sourceType: typeof result.source,
 								});
+								if (typeof result.source === 'string') {
+									result.source = result.source.replace('loaded', 'composed');
+								}
 							}
 							return result;
 						},
@@ -65,6 +128,7 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			const run = async (
 				nodeOptions: string[],
 				expectedEvents: unknown[],
+				expectedValue: string,
 			) => {
 				const process = await execaNode(fixture.getPath('entry.ts'), {
 					nodePath: node.path,
@@ -75,7 +139,7 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				expect(process.exitCode).toBe(0);
 				expect(process.stderr).toBe('');
 				const stdoutLines = process.stdout.split('\n');
-				expect(stdoutLines[0]).toBe('entry:loaded');
+				expect(stdoutLines[0]).toBe(`entry:${expectedValue}`);
 				expect(JSON.parse(stdoutLines[1])).toEqual(expectedEvents);
 			};
 			const observerUrl = pathToFileURL(fixture.getPath('observer.mjs')).toString();
@@ -96,16 +160,17 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 					},
 					{
 						hook: 'resolve',
-						specifier: pathToFileURL(fixture.getPath('value.ts')).toString(),
+						specifier: usesNativeRequire ? './value.ts' : pathToFileURL(fixture.getPath('value.ts')).toString(),
 						format: null,
 					},
 					{
 						hook: 'load',
 						file: 'value.ts',
 						format: 'commonjs',
-						sourceType: 'object',
+						sourceType: usesNativeRequire ? 'string' : 'object',
 					},
 				],
+				usesNativeRequire ? 'composed' : 'loaded',
 			);
 			await run(
 				['--import', tsxEsmPath, '--import', observerUrl],
@@ -123,16 +188,17 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 					},
 					{
 						hook: 'resolve',
-						specifier: pathToFileURL(fixture.getPath('value.ts')).toString(),
+						specifier: usesNativeRequire ? './value.ts' : pathToFileURL(fixture.getPath('value.ts')).toString(),
 						format: 'commonjs',
 					},
 					{
 						hook: 'load',
 						file: 'value.ts',
-						format: 'commonjs',
+						format: usesNativeRequire ? 'module' : 'commonjs',
 						sourceType: 'string',
 					},
 				],
+				'composed',
 			);
 		});
 
@@ -1742,11 +1808,11 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				console.log(JSON.stringify({
 					first: {
 						count: first.count,
-						namespaced: first.url.includes('tsx-namespace='),
+						url: first.url,
 					},
 					second: {
 						count: second.count,
-						namespaced: second.url.includes('tsx-namespace='),
+						url: second.url,
 					},
 					plainLoaded,
 				}));
@@ -1768,14 +1834,33 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 
 		expect(process.exitCode).toBe(0);
 		expect(process.stderr).toBe('');
-		expect(JSON.parse(process.stdout)).toEqual({
+		const result = JSON.parse(process.stdout);
+		const firstUrl = new URL(result.first.url);
+		const secondUrl = new URL(result.second.url);
+		const fileUrl = pathToFileURL(fixture.getPath('file.ts'));
+		expect(firstUrl.protocol).toBe(fileUrl.protocol);
+		expect(firstUrl.pathname).toBe(fileUrl.pathname);
+		expect(secondUrl.protocol).toBe(fileUrl.protocol);
+		expect(secondUrl.pathname).toBe(fileUrl.pathname);
+		const namespaces = [firstUrl, secondUrl].map((url) => {
+			// This fixture supplies no query: each load should add one namespace.
+			const values = [
+				...url.searchParams.getAll('tsx-namespace'),
+				...url.searchParams.getAll('namespace'),
+			];
+			expect(values).toHaveLength(1);
+			expect(values[0]).toBeTruthy();
+			return values[0];
+		});
+		expect(namespaces[0]).not.toBe(namespaces[1]);
+		expect(result).toEqual({
 			first: {
 				count: 1,
-				namespaced: true,
+				url: firstUrl.href,
 			},
 			second: {
 				count: 2,
-				namespaced: true,
+				url: secondUrl.href,
 			},
 			plainLoaded: false,
 		});

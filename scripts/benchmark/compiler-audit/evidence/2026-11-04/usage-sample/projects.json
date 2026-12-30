@@ -1,0 +1,785 @@
+[
+  {
+    "repository": "mattpocock/evalite",
+    "path": "package.json",
+    "sha": "f2e67aa50252b48cc3218e102715fb50fad2927d",
+    "url": "https://github.com/mattpocock/evalite/blob/e18a793789400b9292f92465d1084344340aef9b/package.json",
+    "dependencyFields": [
+      "dependencies"
+    ],
+    "commit": "e18a793789400b9292f92465d1084344340aef9b",
+    "packageType": "module",
+    "tsxScripts": {},
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "apps/evalite-docs/src/content/config.ts",
+        "sha": "a4eec59baa7b3c13b5b9142f093d5b3043ca40b6",
+        "scriptReferenced": false,
+        "scope": "apps/evalite-docs/package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "apps/evalite-ui/app/data/queries.ts",
+        "sha": "5462af7e6359b14f8e3c5c756cf8a8435544f010",
+        "scriptReferenced": false,
+        "scope": "apps/evalite-ui/package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "apps/evalite-ui/app/data/use-subscribe-to-socket.ts",
+        "sha": "bec52f1ff6980c73e30afc7bc0d2ef8efd6c2cf1",
+        "scriptReferenced": false,
+        "scope": "apps/evalite-ui/package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "f2e67aa50252b48cc3218e102715fb50fad2927d",
+      "apps/evalite-docs/package.json": "448c83556077c969c9fa60c1c048049bdeccc3f1",
+      "apps/evalite-ui/package.json": "c7eafc70674e1c46176bf39028074bf50e4eed2c"
+    }
+  },
+  {
+    "repository": "react-zero-ui/core",
+    "path": "package.json",
+    "sha": "43c9ca55d80d0f74a398e9727d5d39e40411997f",
+    "url": "https://github.com/react-zero-ui/core/blob/7f1174584aba560a2f0b4152bd37c390498f4fa3/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "7f1174584aba560a2f0b4152bd37c390498f4fa3",
+    "packageType": "module",
+    "tsxScripts": {},
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "examples/demo/app/(home)/demo/real-world/_data.ts",
+        "sha": "fb572599aa9b3168a04f2cb77618baa68296edd2",
+        "scriptReferenced": false,
+        "scope": "examples/demo/package.json",
+        "scopeType": "absent"
+      },
+      {
+        "path": "examples/demo/app/api/search/route.ts",
+        "sha": "7ba7e8231a6cc7b39df5a666b0464ef2fd085ada",
+        "scriptReferenced": false,
+        "scope": "examples/demo/package.json",
+        "scopeType": "absent"
+      },
+      {
+        "path": "examples/demo/app/config/schemas.ts",
+        "sha": "e43f124cd4c7d4c9c1fceced497ab625f6a36797",
+        "scriptReferenced": false,
+        "scope": "examples/demo/package.json",
+        "scopeType": "absent"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "43c9ca55d80d0f74a398e9727d5d39e40411997f",
+      "examples/demo/package.json": "055d61eb711ad2390c6a911cf1202f8e183a2a93"
+    }
+  },
+  {
+    "repository": "Virtual-Protocol/dgclaw-skill",
+    "path": "package.json",
+    "sha": "ea10989cbf8a9ee448864f799abe0e9e84a80436",
+    "url": "https://github.com/Virtual-Protocol/dgclaw-skill/blob/2a8b79728c17c428421f30f5ed545ab5ff4f335c/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "2a8b79728c17c428421f30f5ed545ab5ff4f335c",
+    "packageType": "module",
+    "tsxScripts": {
+      "trade": "tsx scripts/trade.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "scripts/trade.ts",
+        "sha": "c304186cebceb71f3d19ff468911cfd7d199c524",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "scripts/activate-unified.ts",
+        "sha": "9fc5896933031c86b1e835e1b8c0e1e9eb7390fa",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "scripts/withdraw.ts",
+        "sha": "37b9121a59b081fbf91a4644797ed7366bf2de32",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "ea10989cbf8a9ee448864f799abe0e9e84a80436"
+    }
+  },
+  {
+    "repository": "ameinhardt/unocss-preset-daisy",
+    "path": "package.json",
+    "sha": "138d0ad004a99e1fb256c54614fb78577e768b7a",
+    "url": "https://github.com/ameinhardt/unocss-preset-daisy/blob/52bf0c8d8b6c15108ab7c57c0620d7125154e6c4/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "52bf0c8d8b6c15108ab7c57c0620d7125154e6c4",
+    "packageType": "module",
+    "tsxScripts": {},
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "demo/uno.config.ts",
+        "sha": "e61e6359a310c8d2fb9bf780dce84cd4cde50f3b",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "demo/vite.config.ts",
+        "sha": "44a2ce715eddec385c206b821fe585e0235487c5",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/index.ts",
+        "sha": "3c37f7fd222177afb135c72d37bbb904cdea90eb",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "138d0ad004a99e1fb256c54614fb78577e768b7a"
+    }
+  },
+  {
+    "repository": "catppuccin/vscord",
+    "path": "package.json",
+    "sha": "2e8a7c392e4c7874d75852562966426e66f155d2",
+    "url": "https://github.com/catppuccin/vscord/blob/9188657d23a4874c7720be6a1165bbe0c08ea448/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "9188657d23a4874c7720be6a1165bbe0c08ea448",
+    "packageType": "module",
+    "tsxScripts": {
+      "build": "tsx scripts/build.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "scripts/build.ts",
+        "sha": "ef91fb0d3e19ee6f3c9f73eb677201119795980f",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "2e8a7c392e4c7874d75852562966426e66f155d2"
+    }
+  },
+  {
+    "repository": "Picrew/Daily-blog",
+    "path": "package.json",
+    "sha": "47318f806a915ebd7720f52e31c3dc58e56662c8",
+    "url": "https://github.com/Picrew/Daily-blog/blob/f633da848f6d713bd99229b95b296030f92792cf/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "f633da848f6d713bd99229b95b296030f92792cf",
+    "packageType": "absent",
+    "tsxScripts": {},
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "apps/runner/src/cli.ts",
+        "sha": "3a7e83a1dab285b8d4c09914af032de060839b8c",
+        "scriptReferenced": false,
+        "scope": "apps/runner/package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "apps/runner/src/run.ts",
+        "sha": "3dfabb1681bcc76648c8a3756adf400c23099e33",
+        "scriptReferenced": false,
+        "scope": "apps/runner/package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "apps/web/lib/content.ts",
+        "sha": "ec252afc759e4ad9c8b192705b98c7319f5b45e9",
+        "scriptReferenced": false,
+        "scope": "apps/web/package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "47318f806a915ebd7720f52e31c3dc58e56662c8",
+      "apps/runner/package.json": "05537b7e6c55e076c15833cf3ee3a1566bdc4785",
+      "apps/web/package.json": "881eed6c906c5751ef35be821372ec3f9d638a54"
+    }
+  },
+  {
+    "repository": "hiteshchoudhary/vibe-translator",
+    "path": "package.json",
+    "sha": "c4d13f906612e3f437e0388eac27d409f831e08c",
+    "url": "https://github.com/hiteshchoudhary/vibe-translator/blob/def891d2e16cf553546b64ac9134c97298ea5623/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "def891d2e16cf553546b64ac9134c97298ea5623",
+    "packageType": "module",
+    "tsxScripts": {
+      "translate": "tsx vibe-translate.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "vibe-translate.ts",
+        "sha": "745d32fdc2c676fdb0653e7e6a0368948b900ef1",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "c4d13f906612e3f437e0388eac27d409f831e08c"
+    }
+  },
+  {
+    "repository": "FirasLatrech/rmnode",
+    "path": "package.json",
+    "sha": "67c8e26ac8e1b4b70bad257cb7dfd72a86c3525c",
+    "url": "https://github.com/FirasLatrech/rmnode/blob/055c35460879b6efd544c3816818bb62304c87d2/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "055c35460879b6efd544c3816818bb62304c87d2",
+    "packageType": "module",
+    "tsxScripts": {
+      "dev": "tsx src/index.tsx"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "src/cli.ts",
+        "sha": "47494c3e517d760c6c81f8fd44fcc60afd46031b",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/hooks/useKeyboard.ts",
+        "sha": "893352686086c8becc384bc6ee3eb3c6cc4d39c5",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/hooks/useScanner.ts",
+        "sha": "77605381dbf20379de603b955ce87205cdc18273",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "67c8e26ac8e1b4b70bad257cb7dfd72a86c3525c"
+    }
+  },
+  {
+    "repository": "friendliai/friendlilink",
+    "path": "package.json",
+    "sha": "26f78f9a55aab5f005f3fb27e3a9a282a64a08a7",
+    "url": "https://github.com/friendliai/friendlilink/blob/4cf235034c89189442ee27599a9b297f5fdb7203/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "4cf235034c89189442ee27599a9b297f5fdb7203",
+    "packageType": "module",
+    "tsxScripts": {
+      "dev": "tsx src/bin/frlink.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "src/bin/frlink.ts",
+        "sha": "2b9daff4062c868f9ef74a2289135f128ea88f15",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "packages/dsh-llm-friendli/src/adapter.ts",
+        "sha": "1b324fa518edb1133182f408beb8bd17fc107640",
+        "scriptReferenced": false,
+        "scope": "packages/dsh-llm-friendli/package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "packages/dsh-llm-friendli/src/index.ts",
+        "sha": "a65de7295a6fd8dda31018d083073df46279eac0",
+        "scriptReferenced": false,
+        "scope": "packages/dsh-llm-friendli/package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "26f78f9a55aab5f005f3fb27e3a9a282a64a08a7",
+      "packages/dsh-llm-friendli/package.json": "e7c6511f43ef026e8400f7a3bce1c03204d55638"
+    }
+  },
+  {
+    "repository": "paramsiddharth/aksharamukha.js",
+    "path": "package.json",
+    "sha": "7c9e028ae1f5e5409ecd49df814060917c1b9c23",
+    "url": "https://github.com/paramsiddharth/aksharamukha.js/blob/219e7c2c8b3f25d307b9addf688efb013308c736/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "219e7c2c8b3f25d307b9addf688efb013308c736",
+    "packageType": "module",
+    "tsxScripts": {
+      "download-wheels": "tsx ./src/download-wheels.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "src/download-wheels.ts",
+        "sha": "a13f08e112f0de5f2bef7f455ca8c0917de278cb",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "docs/next.config.ts",
+        "sha": "92722b4f46348826dd2379242bb46fc58ba9c299",
+        "scriptReferenced": false,
+        "scope": "docs/package.json",
+        "scopeType": "absent"
+      },
+      {
+        "path": "docs/src/lib/utils.ts",
+        "sha": "bd0c391ddd1088e9067844c48835bf4abcd61783",
+        "scriptReferenced": false,
+        "scope": "docs/package.json",
+        "scopeType": "absent"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "7c9e028ae1f5e5409ecd49df814060917c1b9c23",
+      "docs/package.json": "3fa00746c4a593b885c1863316759a1bbbd85e0c"
+    }
+  },
+  {
+    "repository": "transitive-bullshit/github-scraper",
+    "path": "package.json",
+    "sha": "62b5803a9a28517bda81b3c2764b2fbd9525d482",
+    "url": "https://github.com/transitive-bullshit/github-scraper/blob/01a8d0551b48c7b6e3a0da43d0ce004519dbcced/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "01a8d0551b48c7b6e3a0da43d0ce004519dbcced",
+    "packageType": "module",
+    "tsxScripts": {},
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "src/bin.ts",
+        "sha": "f8c4867af0be3025c146ad08256e92ca6fa354a7",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/get-best-email-for-user.ts",
+        "sha": "95d18b2338e515706f76b237efb5c103af4d30ca",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/github.ts",
+        "sha": "4a274d0af25c742713329b1e86913d1f03c8c67f",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "62b5803a9a28517bda81b3c2764b2fbd9525d482"
+    }
+  },
+  {
+    "repository": "ArjunCodess/storyblok-mcp",
+    "path": "package.json",
+    "sha": "007084109aa7761037ed910fc93e793f2a2498a0",
+    "url": "https://github.com/ArjunCodess/storyblok-mcp/blob/3d4af0e43024140130835eb656d4e45fce57b6e2/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "3d4af0e43024140130835eb656d4e45fce57b6e2",
+    "packageType": "module",
+    "tsxScripts": {
+      "dev": "tsx watch src/index.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "src/index.ts",
+        "sha": "5db056df65f89a81dc036aa3786900ccbd3d4604",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/utils.ts",
+        "sha": "7ae42998eb3c019f958cd749361c4068b364061a",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "007084109aa7761037ed910fc93e793f2a2498a0"
+    }
+  },
+  {
+    "repository": "rguiu/ai-agent-profiler",
+    "path": "package.json",
+    "sha": "320b4901ed587281d9fda1b70887815c06a35d6e",
+    "url": "https://github.com/rguiu/ai-agent-profiler/blob/dd8e37b1418153949e284d1bd63657ec8b331388/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "dd8e37b1418153949e284d1bd63657ec8b331388",
+    "packageType": "module",
+    "tsxScripts": {
+      "dev": "tsx src/cli/aap.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "src/cli/aap.ts",
+        "sha": "8adc7f22b59b5c4cdc8b1945899f80ef6990b06c",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "benchmarks/cache-probe-bedrock.ts",
+        "sha": "6ba03423f26ef920045313bba16ba6a3697dc795",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "benchmarks/cache-probe.ts",
+        "sha": "d57ae8cf47a6b01086b59a921a0b3439734b61b3",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "320b4901ed587281d9fda1b70887815c06a35d6e"
+    }
+  },
+  {
+    "repository": "0xIntuition/intuition-contracts-v2",
+    "path": "package.json",
+    "sha": "c773077e3dd88794de8633f8634dfaca19f66737",
+    "url": "https://github.com/0xIntuition/intuition-contracts-v2/blob/94bddae0869f8fbf1cfb4a137aeb78b7fe302fcb/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "94bddae0869f8fbf1cfb4a137aeb78b7fe302fcb",
+    "packageType": "module",
+    "tsxScripts": {
+      "extract": "tsx extract-abis.ts && tsx extract-bytecodes.ts",
+      "fetch:roles:summary": "npx tsx script/utils/fetch-roles-summary.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "extract-abis.ts",
+        "sha": "2d377698f6d25ea2e69ce2b0698cf318bc48e5d9",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "extract-bytecodes.ts",
+        "sha": "ace5a4923ac28973a1a2a61d9c69ff00c1063db6",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "script/utils/fetch-roles-summary.ts",
+        "sha": "d7d600be517ad8960e1ddb18a3cbd03be775b7b1",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "c773077e3dd88794de8633f8634dfaca19f66737"
+    }
+  },
+  {
+    "repository": "mgcrea/fastify-session-sodium-crypto",
+    "path": "package.json",
+    "sha": "86e5e8e66beb6770efcaa1b5dd27de48b8c69c47",
+    "url": "https://github.com/mgcrea/fastify-session-sodium-crypto/blob/5385c81a728717aa748c7e215038d0bb0d6df7a7/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "5385c81a728717aa748c7e215038d0bb0d6df7a7",
+    "packageType": "module",
+    "tsxScripts": {
+      "benchmark": "tsx test/benchmark/cryptoSeal.ts; tsx test/benchmark/cryptoUnseal.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "test/benchmark/cryptoSeal.ts",
+        "sha": "47724154072e99fc491cfdde9f5f7ccb1bc19fff",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "test/benchmark/cryptoUnseal.ts",
+        "sha": "3aaa5f9dc21ff3f8ae46e41115492afe88049e8a",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/bin/cli.ts",
+        "sha": "bd3142c5f5062f181b72ea25e53d74eb18a1092f",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "86e5e8e66beb6770efcaa1b5dd27de48b8c69c47"
+    }
+  },
+  {
+    "repository": "aglabsid/nextalism",
+    "path": "package.json",
+    "sha": "c8f10be8ca2452b03aa30631d77ad23bbd88c8c2",
+    "url": "https://github.com/aglabsid/nextalism/blob/32eac3a41b5eaa28d1cf97c2291730254407e7f7/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "32eac3a41b5eaa28d1cf97c2291730254407e7f7",
+    "packageType": "absent",
+    "tsxScripts": {},
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "drizzle.config.ts",
+        "sha": "5b92ffac09c673f2134f7ea2b1942025f3abe362",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "absent"
+      },
+      {
+        "path": "next.config.ts",
+        "sha": "e4f5738a310b36b23c51c00b970973de8e79cb17",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "absent"
+      },
+      {
+        "path": "src/db/schema/helpers/columns.ts",
+        "sha": "15e1565a0a1f85820db3d683a785c23429ca4312",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "absent"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "c8f10be8ca2452b03aa30631d77ad23bbd88c8c2"
+    }
+  },
+  {
+    "repository": "m0hill/datastar-kit",
+    "path": "package.json",
+    "sha": "831e14470a64a70fcdb21fff461298413263fb5b",
+    "url": "https://github.com/m0hill/datastar-kit/blob/3140602b496424aa5832b3d661fd4422be4ecfe7/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "3140602b496424aa5832b3d661fd4422be4ecfe7",
+    "packageType": "module",
+    "tsxScripts": {
+      "check:jsx-attributes": "tsx tools/datastar-jsx-check/cli.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "tools/datastar-jsx-check/cli.ts",
+        "sha": "7b7ef478cda3850d951dcedf222d8b0fa82ca4cb",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "examples/hono-linear-clone/drizzle.config.ts",
+        "sha": "04fd66ec3b475a032586d51b1f3775c649470075",
+        "scriptReferenced": false,
+        "scope": "examples/hono-linear-clone/package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "examples/hono-linear-clone/src/auth/passwords.ts",
+        "sha": "0b25c0401c9373d3632122b2324b863df8634f4f",
+        "scriptReferenced": false,
+        "scope": "examples/hono-linear-clone/package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "831e14470a64a70fcdb21fff461298413263fb5b",
+      "examples/hono-linear-clone/package.json": "6c2abdfd9503336df43746bdb195231087305e63"
+    }
+  },
+  {
+    "repository": "kms254/hidock-mcp",
+    "path": "package.json",
+    "sha": "97bd07b34caad578c597a4548745d51211f1569f",
+    "url": "https://github.com/kms254/hidock-mcp/blob/f5df1fee61b89608d2bc7e4e722119fb30f28ec1/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "f5df1fee61b89608d2bc7e4e722119fb30f28ec1",
+    "packageType": "module",
+    "tsxScripts": {
+      "dev": "tsx src/index.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "src/index.ts",
+        "sha": "0aa5461197e733018d7a883e1de67af09f5a974a",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/device.ts",
+        "sha": "dd6d038b75d880466125f675ee49eb3916451929",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/protocol.ts",
+        "sha": "f728f62d54833b7429fc5a009a2d3d4b0eae3305",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "97bd07b34caad578c597a4548745d51211f1569f"
+    }
+  },
+  {
+    "repository": "xhuandy666/AlgoPractice",
+    "path": "package.json",
+    "sha": "b59948ba947132c4195fd1c7264d26fb660a178d",
+    "url": "https://github.com/xhuandy666/AlgoPractice/blob/55a75c899263ebeb96b128a774834c4af07aeed3/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "55a75c899263ebeb96b128a774834c4af07aeed3",
+    "packageType": "module",
+    "tsxScripts": {
+      "runtime:install": "node --import tsx scripts/runtime-install.ts",
+      "test": "tsx --test tests/runner/*.test.ts tests/storage/*.test.ts tests/source/*.test.ts tests/desktop/*.test.ts tests/learning/*.test.ts tests/ai/*.test.ts tests/interview/*.test.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "scripts/runtime-install.ts",
+        "sha": "37c1e8dbec8a267d4088f26521d7280164b6de75",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/ai/canonical.ts",
+        "sha": "9ef6c5c71eeb178c4ae2a5dd0934bbd6726cf418",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/ai/coach-skill.ts",
+        "sha": "f9fb987a43e3e05d94097e76777993a6fda7260e",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "b59948ba947132c4195fd1c7264d26fb660a178d"
+    }
+  },
+  {
+    "repository": "jaredpalmer/deeptweet",
+    "path": "package.json",
+    "sha": "91ab4ba81439a35b5790a29adbd887559d9c05ab",
+    "url": "https://github.com/jaredpalmer/deeptweet/blob/f51ad6fa5ac44759728213794f1e0b5237974c48/package.json",
+    "dependencyFields": [
+      "devDependencies"
+    ],
+    "commit": "f51ad6fa5ac44759728213794f1e0b5237974c48",
+    "packageType": "module",
+    "tsxScripts": {
+      "deep": "tsx src/research.ts"
+    },
+    "treeTruncated": false,
+    "sources": [
+      {
+        "path": "src/research.ts",
+        "sha": "69922fe689e237f2307fb430ddc2762926fb9d4e",
+        "scriptReferenced": true,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/find-similar-sentences.ts",
+        "sha": "df6c23cc1c3ce293bea7551831b4a7b1f06543a8",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      },
+      {
+        "path": "src/generate-query.ts",
+        "sha": "7572ad1d517e4e28fd722c34fd2ef519c5f3767a",
+        "scriptReferenced": false,
+        "scope": "package.json",
+        "scopeType": "module"
+      }
+    ],
+    "scopeManifests": {
+      "package.json": "91ab4ba81439a35b5790a29adbd887559d9c05ab"
+    }
+  }
+]

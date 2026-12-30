@@ -1,0 +1,28 @@
+{
+  "version": "0.157.0",
+  "node": "v26.13.0",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "source": "namespace N { export let x = 1; export function inc() { x += 1; } } N.inc(); globalThis.result = N.x;",
+  "options": {
+    "target": "es2022"
+  },
+  "code": "let N;\n(function(_N) {\n\tlet x = _N.x = 1;\n\tfunction inc() {\n\t\tx += 1;\n\t}\n\t_N.inc = inc;\n})(N || (N = {}));\nN.inc();\nglobalThis.result = N.x;\n",
+  "errors": [
+    {
+      "severity": "Warning",
+      "message": "Namespaces exporting non-const are not supported by Oxc. Change to const or see: https://oxc.rs/docs/guide/usage/transformer/typescript.html#partial-namespace-support",
+      "labels": [
+        {
+          "message": null,
+          "start": 25,
+          "end": 30
+        }
+      ],
+      "helpMessage": null,
+      "codeframe": "\n  ! Namespaces exporting non-const are not supported by Oxc. Change\n  | to const or see: https://oxc.rs/docs/guide/usage/transformer/\n  | typescript.html#partial-namespace-support\n   ,-[entry.ts:1:26]\n 1 | namespace N { export let x = 1; export function inc() { x += 1; } } N.inc(); globalThis.result = N.x;\n   :                          ^^^^^\n   `----\n"
+    }
+  ],
+  "expected": 2,
+  "actual": 1
+}

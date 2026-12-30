@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "swc-banner.mjs": "f82a914fb71197309771eaf9c60c275d11ea34b7af303ecb32087f4b1618e54b",
+    "transform.mjs": "5f4349baa3a41038eab9203d6a0072a0f17657f470e60f654fb834e1e5162656",
+    "swc-loader.mjs": "dca68dff5436ce95e993f5a801994eb3fabb075c56962df81d9b7853c2c9c2cb"
+  },
+  "verification": [
+    "All five changed JavaScript files pass scoped lint with zero warnings",
+    "The four original warnings were new in swc-loader.mjs; split statements and stdout output remove them"
+  ]
+}

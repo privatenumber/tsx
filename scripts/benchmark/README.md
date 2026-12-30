@@ -75,3 +75,35 @@ Scenarios below their `minNodeVersion` (e.g. `native-ts` under 22.18.0) are skip
 ## Reproducibility
 
 The tsx transform cache is reset before each tsx scenario's warmup to avoid stale-file skew. Pass `--cache-entries` to instead create an isolated cache, seed it with unrelated entries, and retain it across warmup and timed runs. This mode measures cache initialization and warm lookup scaling without clearing or changing the user's cache. Node baseline scenarios are unaffected. Runs are interleaved after warmup.
+
+## Cached `require()` after repeated `tsImport()` calls
+
+[`cached-require.ts`](./cached-require.ts) measures steady-state CommonJS cache hits separately from startup. It runs a fresh Node process without a global tsx loader, then measures ordinary and namespaced `require('dep')` calls after 0, 1, 10, 50, and 200 `tsImport()` calls.
+
+```sh
+pnpm build
+node ./dist/cli.mjs scripts/benchmark/cached-require.ts
+```
+
+Optionally append `/path/to/node` to select the workload runtime. Each case reports five samples of 20,000 calls after a 20,000-call warmup, plus the median, in microseconds per call as JSON Lines. Registration and compilation are outside the timed region; identity checks cover plain and delayed namespaced requires.
+
+Compare builds on the same runtime and machine. Timings are for manual comparison, not CI thresholds; see the [integration notes](../../notes/tsx/node-integration.md#cached-require-scaling) and the [performance policy](../../notes/tsx/performance.md#regression-checks).
+
+## `tsx.require()` and `.resolve()` per-call cost
+
+[`tsx-require.ts`](./tsx-require.ts) measures the steady-state cost of one call to `tsx.require()`, `tsx.require.resolve()`, and a namespaced `register()` instance's `require()` and `resolve()`. It covers builtins, a relative TypeScript file, and a bare package resolved from the caller.
+
+```sh
+pnpm build
+node ./dist/cli.mjs scripts/benchmark/tsx-require.ts [/path/to/base-checkout ...]
+```
+
+Each extra argument is another tsx checkout, with dependencies installed and `pnpm build` run, to measure after this one. Its `dist` must stay inside its checkout so it can resolve its own dependencies. A worktree works:
+
+```sh
+git worktree add ../tsx-base master
+(cd ../tsx-base && pnpm install && pnpm build)
+node ./dist/cli.mjs scripts/benchmark/tsx-require.ts ../tsx-base
+```
+
+Each checkout runs in its own process. Each case reports five samples of 20,000 calls after a 20,000-call warmup, plus the median, in microseconds per call as JSON Lines. A case that throws on a build, such as a bare specifier that an older build resolved from tsx's own location, is reported with its error code instead of a timing. Sub-microsecond cases vary by tens of percent between runs, so repeat the comparison before drawing a conclusion. See the [performance policy](../../notes/tsx/performance.md).

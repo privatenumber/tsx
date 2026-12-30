@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { execaNode } from 'execa';
 import { describe, test, expect } from 'manten';
 import { createFixture } from 'fs-fixture';
@@ -201,6 +202,32 @@ export const api = (node: NodeApis) => describe('API', () => {
 		});
 
 		describe('register', () => {
+			test('double unregister preserves another global registration', async () => {
+				await using fixture = await createFixture({
+					'index.cjs': outdent`
+					const assert = require('node:assert/strict');
+					const { register } = require(${JSON.stringify(tsxCjsApiPath)});
+					// This counter tells synchronous ESM hooks to delegate to the global CJS loader.
+					const count = Symbol.for('tsx:global-cjs-loader-count');
+					const first = register();
+					const second = register();
+					assert.equal(globalThis[count], 2);
+					first();
+					first();
+					assert.equal(globalThis[count], 1);
+					assert.equal(require('./file.ts'), 42);
+					second();
+					second();
+					assert.equal(globalThis[count], 0);
+					`,
+					'file.ts': 'const value: number = 42; module.exports = value;',
+				});
+				await execaNode(fixture.getPath('index.cjs'), {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
+			});
+
 			test('register / unregister', async () => {
 				await using fixture = await createFixture({
 					'register.cjs': outdent`
@@ -237,6 +264,96 @@ export const api = (node: NodeApis) => describe('API', () => {
 				});
 
 				expect(stdout).toBe('Fails as expected\nfoo bar json file.ts\nUnregistered');
+			});
+
+			test('namespaced child loads compose and unregister independently', async () => {
+				await using fixture = await createFixture({
+					'index.cjs': outdent`
+					const assert = require('node:assert/strict');
+					const { register } = require(${JSON.stringify(tsxCjsApiPath)});
+					const plain = require('./parent.cjs');
+					const first = register({ namespace: 'first /?&#' });
+					const second = register({ namespace: 'second' });
+					const a = first.require('./parent.cjs', __filename);
+					const b = second.require('./parent.cjs', __filename);
+					assert.notEqual(a.child, plain.child);
+					assert.notEqual(b.child, plain.child);
+					assert.notEqual(a.child, b.child);
+					assert.equal(a.load(), a.child);
+					assert.equal(b.load(), b.child);
+					assert.equal(a.json, plain.json);
+					assert.equal(b.json, plain.json);
+					const cachedChild = first.resolve('./child.cjs', __filename);
+
+					first.unregister();
+					assert.equal(a.load(), a.child);
+					assert.equal(b.load(), b.child);
+					assert.equal(a.fresh(), require('./fresh.cjs'));
+					delete require.cache[cachedChild];
+					assert.equal(a.load(), plain.child);
+					second.unregister();
+					assert.equal(b.load(), b.child);
+					assert.equal(require('./parent.cjs'), plain);
+					`,
+					'parent.cjs': outdent`
+					const assert = require('node:assert/strict');
+					assert.equal(require('path'), require('node:path'));
+					exports.child = require('./child.cjs');
+					exports.load = () => require('./child.cjs');
+					exports.fresh = () => require('./fresh.cjs');
+					exports.json = require('./shared.json');
+					assert.equal(require.cache[require.resolve('./child.cjs')].exports, exports.child);
+					`,
+					'child.cjs': 'module.exports = {};',
+					'fresh.cjs': 'module.exports = {};',
+					'shared.json': '{}',
+				});
+
+				await execaNode(fixture.getPath('index.cjs'), {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
+			});
+
+			test('duplicate namespaces across bundles unregister independently', async () => {
+				await using fixture = await createFixture({
+					'index.mjs': outdent`
+					import assert from 'node:assert/strict';
+					import Module from 'node:module';
+					import { pathToFileURL } from 'node:url';
+
+					const require = Module.createRequire(import.meta.url);
+					const apiPath = ${JSON.stringify(tsxCjsApiPath)};
+					const cjsApi = require(apiPath);
+					const esmApi = await import(pathToFileURL(apiPath.slice(0, -3) + 'mjs'));
+					const plain = require('./parent.cjs');
+					const plainChild = plain.load();
+
+					for (const order of [[0, 1], [1, 0]]) {
+						const registrations = [
+							cjsApi.register({ namespace: 'shared' }),
+							esmApi.register({ namespace: 'shared' }),
+						];
+						const scoped = registrations[0].require('./parent.cjs', import.meta.url);
+						assert.equal(registrations[1].require('./parent.cjs', import.meta.url), scoped);
+						const child = scoped.load();
+						assert.notEqual(child, plainChild);
+
+						registrations[order[0]].unregister();
+						registrations[order[0]].unregister();
+						assert.equal(scoped.load(), child);
+						registrations[order[1]].unregister();
+						assert.equal(scoped.load(), child);
+					}
+					`,
+					'parent.cjs': 'exports.load = () => require("./child.cjs");',
+					'child.cjs': 'module.exports = {};',
+				});
+
+				await execaNode(fixture.getPath('index.mjs'), {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
 			});
 
 			test('namespace', async () => {
@@ -277,6 +394,74 @@ export const api = (node: NodeApis) => describe('API', () => {
 				});
 
 				expect(stdout).toBe('foo bar json file.ts\ntsx\njsx\ndir\nasync');
+			});
+
+			test('does not format stack traces when a require hook calls _resolveFilename with two arguments', async () => {
+				await using fixture = await createFixture({
+					'index.cjs': outdent`
+					const assert = require('node:assert/strict');
+					const Module = require('node:module');
+					const { register } = require(${JSON.stringify(tsxCjsApiPath)});
+
+					const originalRequire = Module.prototype.require;
+					Module.prototype.require = function (request) {
+						Module._resolveFilename(request, this);
+						return originalRequire.call(this, request);
+					};
+
+					const assertNoStackFormatting = (load) => {
+						const originalPrepareStackTrace = Error.prepareStackTrace;
+						const originalStackTraceLimit = Error.stackTraceLimit;
+						let prepareStackTraceCalls = 0;
+						Error.prepareStackTrace = (error, callSites) => {
+							prepareStackTraceCalls += 1;
+							return originalPrepareStackTrace
+								? originalPrepareStackTrace(error, callSites)
+								: '';
+						};
+						Error.stackTraceLimit = 7;
+						try {
+							load();
+							assert.equal(prepareStackTraceCalls, 0);
+							assert.equal(Error.stackTraceLimit, 7);
+						} finally {
+							Error.prepareStackTrace = originalPrepareStackTrace;
+							Error.stackTraceLimit = originalStackTraceLimit;
+						}
+					};
+
+					const unregisterPlain = register();
+					let plain;
+					assertNoStackFormatting(() => {
+						plain = require('./entry.ts');
+					});
+					assert.equal(plain.value, 'child');
+					assert.match(plain.getStack(), /entry\.ts:4:/);
+					unregisterPlain();
+
+					const scoped = register({ namespace: 'hook-test' });
+					let namespaced;
+					assertNoStackFormatting(() => {
+						namespaced = scoped.require('./entry.ts', __filename);
+					});
+					assert.equal(namespaced.value, 'child');
+					assert.match(namespaced.getStack(), /entry\.ts:4:/);
+					scoped.unregister();
+					`,
+					'entry.ts': outdent`
+					import { value } from './child';
+					export { value };
+					export const getStack = (): string => {
+						return new Error('probe').stack!;
+					};
+					`,
+					'child.ts': 'export const value: string = "child";',
+				});
+
+				await execaNode(fixture.getPath('index.cjs'), {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
 			});
 		});
 
@@ -320,6 +505,90 @@ export const api = (node: NodeApis) => describe('API', () => {
 				});
 
 				expect(stdout).toMatch(/Fails as expected\nfoo bar json file.ts\nfile.ts\?namespace=\d+\nUnpolluted global require/);
+			});
+
+			test('resolves when imported from ESM', async () => {
+				// The ESM build has no CommonJS `module` binding to use as the resolve parent
+				const tsxCjsApiEsmUrl = pathToFileURL(tsxCjsApiPath.replace(/\.cjs$/, '.mjs')).href;
+				await using fixture = await createFixture({
+					'resolve.mjs': outdent`
+					import assert from 'node:assert/strict';
+					import path from 'node:path';
+					import { createRequire } from 'node:module';
+					import { require as tsxRequire, register } from ${JSON.stringify(tsxCjsApiEsmUrl)};
+
+					const nativeRequire = createRequire(import.meta.url);
+
+					assert.equal(tsxRequire.resolve('node:fs', import.meta.url), 'node:fs');
+					assert.match(
+						tsxRequire.resolve('./file', import.meta.url),
+						/[\\\\/]file\\.ts\\?namespace=\\d+$/,
+					);
+
+					const api = register({ namespace: 'esm-resolve' });
+					assert.equal(api.resolve('node:fs', import.meta.url), 'node:fs');
+					assert.equal(
+						api.resolve('./file', new URL(import.meta.url)),
+						path.join(path.dirname(nativeRequire.resolve('./resolve.mjs')), 'file.ts?namespace=esm-resolve'),
+					);
+
+					// Bare specifiers resolve from the caller, and require() agrees with resolve()
+					assert.equal(
+						api.resolve('pkg', import.meta.url).split('?')[0],
+						nativeRequire.resolve('pkg'),
+					);
+					assert.equal(api.require('pkg', import.meta.url).bar, 'bar');
+					assert.equal(api.require('./file', import.meta.url).message, 'foo bar json file.ts');
+					api.unregister();
+					`,
+					...tsFiles,
+				});
+
+				await execaNode(fixture.getPath('resolve.mjs'), [], {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
+			});
+
+			// Counts work instead of timing it: a warm call must not rebuild its parent module
+			test('repeated calls reuse the caller parent', async () => {
+				await using fixture = await createFixture({
+					'index.cjs': outdent`
+					const assert = require('node:assert/strict');
+					const Module = require('node:module');
+					const tsx = require(${JSON.stringify(tsxCjsApiPath)});
+					const api = tsx.register({ namespace: 'warm' });
+
+					const calls = () => {
+						tsx.require.resolve('node:fs', __filename);
+						tsx.require.resolve('./file', __filename);
+						tsx.require('./file', __filename);
+						api.resolve('pkg', __filename);
+						api.require('./file', __filename);
+						api.require('node:path', __filename);
+					};
+					calls();
+
+					const { _nodeModulePaths } = Module;
+					let lookupPathBuilds = 0;
+					Module._nodeModulePaths = (...args) => {
+						lookupPathBuilds += 1;
+						return _nodeModulePaths(...args);
+					};
+					for (let index = 0; index < 1000; index += 1) {
+						calls();
+					}
+					Module._nodeModulePaths = _nodeModulePaths;
+
+					assert.equal(lookupPathBuilds, 0);
+					`,
+					...tsFiles,
+				});
+
+				await execaNode(fixture.getPath('index.cjs'), [], {
+					nodePath: node.path,
+					nodeOptions: [],
+				});
 			});
 
 			test('catchable', async () => {
@@ -590,6 +859,47 @@ export const api = (node: NodeApis) => describe('API', () => {
 					]);
 				}, {
 					retry: 3,
+				});
+
+				test('namespaced import of .mts importing CommonJS .ts without CJS loader', async () => {
+					await using fixture = await createFixture({
+						'register.mjs': outdent`
+						import assert from 'node:assert/strict';
+						import { register } from ${JSON.stringify(tsxEsmApiPath)};
+
+						const first = register({ namespace: 'first' });
+						const second = register({ namespace: 'second' });
+
+						const a = await first.import('./main.mts', import.meta.url);
+						const b = await second.import('./main.mts', import.meta.url);
+
+						assert.equal(a.value, 'ok');
+						assert.equal(b.value, 'ok');
+						assert.notEqual(a.id, b.id);
+
+						await first.unregister();
+						await second.unregister();
+
+						const unregister = register();
+						const withQuery = await import('./main-query.mts');
+						assert.equal(withQuery.value, 'ok');
+						await unregister();
+						`,
+						'main.mts': 'export { value, id } from "./helper.ts";',
+						'main-query.mts': 'export { value, id } from "./helper.ts?foo=1";',
+						'helper.ts': outdent`
+						enum Status {
+							Ok = 'ok',
+						}
+						export const value: string = Status.Ok;
+						export const id = {};
+						`,
+					});
+
+					await execaNode(fixture.getPath('register.mjs'), [], {
+						nodePath: node.path,
+						nodeOptions: [],
+					});
 				});
 
 				describe('tsconfig', () => {

@@ -7,52 +7,73 @@ outline: false
 <img src="/logo-light.svg" width="150" class="dark:hidden" alt="tsx: TypeScript Execute">
 </div>
 
-# TypeScript Execute <span class="font-normal">(_tsx_)</span>
+# TypeScript Execute <span class="font-normal">(tsx)</span>
 
-_tsx_ stands for _TypeScript Execute_ and it's a Node.js enhancement to run [TypeScript](https://www.typescriptlang.org).
+tsx runs TypeScript and JavaScript in Node.js, with CommonJS and ECMAScript module (ESM) interoperability and watch mode in one CLI. Use it for scripts, application development, and tools that load TypeScript files.
 
-For starters, think of `tsx` as an alias to `node` and use it the same way:
+Use `npx tsx` where you would run `node`:
 
 <div class="tsx-before-after">
 
 ```sh
 node file.js
 ```
-<span class="hidden sm:block">→</span>
-<span class="sm:hidden">↓</span>
+
+<span class="hidden sm:block" aria-label="becomes">→</span>
+<span class="sm:hidden" aria-label="becomes">↓</span>
+
 ```sh
-tsx file.ts
+npx tsx file.ts
 ```
+
 </div>
 
-You can pass in Node CLI flags and JS files too:
-```sh
-tsx --env-file=.env ./file.js
-```
+Follow [Getting started](./getting-started.md) for a complete example with setup and output. You can also pass [Node.js flags and script arguments](./node-enhancement.md).
 
 ## Features
 
 ### Seamless TypeScript execution
 
-Run TypeScript code without worrying about configuration!
+Run a `.ts`, `.mts`, `.cts`, or `.tsx` file directly. tsx transforms files as they load, so you do not need a separate build step or the TypeScript compiler to execute them. Start with a [complete first-run example](./getting-started.md#quickstart).
 
-_tsx_ runs your TypeScript code with modern and sensible defaults, making it user-friendly and especially great for beginners.
+Add [type checking](./typescript.md) and a [distributable build](./compilation.md) as separate steps when your project needs them.
 
-### CJS ↔ ESM interoperability
+### CommonJS and ESM interoperability {#cjs-esm-interoperability}
 
-Load ESM dependencies from CommonJS without `ERR_REQUIRE_ESM` on supported Node.js versions.
-
-Node.js module semantics still apply when an ES module imports CommonJS. See the [FAQ](/faq.md#why-is-my-default-import-an-object) for legacy packages with incompatible default exports.
+Load ESM dependencies from CommonJS and run TypeScript in either module system. Synchronous loading still requires synchronously executable modules; see [CommonJS and ES modules](./modules.md) for the interop rules and limits.
 
 ### Watch mode
 
-As a DX bonus, _tsx_ comes with [Watch mode](/watch-mode.md) to re-run your files whenever you save them.
+Use [watch mode](./watch-mode.md) to rerun a script when its imported files change. The watch reference provides a complete example and expected output.
 
-Iterate on your code faster and boost productivity!
+### Load TypeScript in your own tool {#tool-authors}
+
+Let users of your library, CLI, or plugin system write config files and plugins in TypeScript. `tsImport()` loads a file through Node.js's module loader without enabling tsx for the rest of your application:
+
+```js
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { tsImport } from 'tsx/esm/api'
+
+const configUrl = pathToFileURL(path.resolve('my-tool.config.ts')).href
+const loaded = await tsImport(configUrl, import.meta.url)
+```
+
+See [Load TypeScript in your tool](./dev-api/index.md) for a complete example, synchronous loading, and other integrations.
+
+## Find your next step
+
+| You want to… | Start here |
+| --- | --- |
+| Run your first TypeScript file | [Getting started](./getting-started.md) |
+| Pass arguments or Node.js flags | [CLI usage](./node-enhancement.md) |
+| Run TypeScript tests | [Testing](./testing.md) |
+| Set breakpoints in your editor | [VS Code debugging](./vscode.md) |
+| Let your tool load users' TypeScript configs or plugins | [Load TypeScript in your tool](./dev-api/index.md) |
 
 ---
 
-<a href="/faq#who-uses-tsx" class="!no-underline">Who uses _tsx_?</a>
+[Who uses tsx?](./users.md)
 
 <Marquee class="mt-6 dark:bg-zinc-800 dark-zebra-pattern py-6" :velocity="20">
 <div class="flex gap-6 items-center min-w-full">
@@ -145,15 +166,11 @@ Iterate on your code faster and boost productivity!
 
 ## About the project
 
-The idea for _tsx_ came about during a time when the Node.js ecosystem was getting fragmented due to the release of [ES Modules (ESM)](https://nodejs.org/api/esm.html). As packages migrated to ESM, projects struggled to reconcile their CommonJS apps with ESM dependencies.
+tsx combines TypeScript transformation, CommonJS and ESM integration, and a development CLI in one package. It uses [esbuild](https://esbuild.github.io) to transform code and runs it in your installed Node.js runtime.
 
-Back then, _ts-node_ was the go-to tool for running TypeScript in Node.js, but it lacked ESM support and was quite complicated to use. We noticed several open-source tools using esbuild to run TypeScript in Node.js and decided to bring these efforts together into one simple, cohesive project.
+tsx project development relies on user donations. Funding supports ongoing maintenance and development.
 
-**_tsx_ is designed to simplify your TypeScript experience.** It enhances Node.js with TypeScript support in both CommonJS and ESM modes, allowing you to switch between them seamlessly. It also supports `tsconfig.json` paths and includes a Watch mode to make development even easier.
-
-Right now, the _tsx_ project development relies on user donations, which isn't sustainable in the long run. To keep _tsx_ reliable and growing, we need funding to cover maintenance and development costs.
-
-If your company uses _tsx_ and would like to support the project, consider [sponsoring us](https://github.com/sponsors/privatenumber/sponsorships?pay_prorated=false&tier_id=388346)—in return we'll put up your logo + link!
+If your company uses tsx and would like to support the project, consider [sponsoring us](https://github.com/sponsors/privatenumber/sponsorships?pay_prorated=false&tier_id=388346). In return, we'll display your logo and link.
 
 ## Sponsors
 
@@ -166,23 +183,10 @@ If your company uses _tsx_ and would like to support the project, consider [spon
 
 <style scoped>
 .tsx-before-after {
-	@apply
-		flex
-		justify-between
-		gap-4
-		items-center
-		flex-wrap
-		sm:flex-nowrap;
+	@apply flex flex-col sm:flex-row items-center gap-4;
 
-	> * {
-		@apply
-			w-full
-			text-center
-			m-0;
-	}
-
-	> p {
-		@apply sm:w-auto;
+	> div {
+		@apply w-full;
 	}
 }
 

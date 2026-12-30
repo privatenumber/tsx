@@ -53,6 +53,25 @@ Dependency TypeScript parents remain TypeScript-first; consumer `allowJs` never 
 
 Dependency classification must inspect `new URL(parentURL).pathname`, not a substring of the serialized URL ([ESM resolver](../../src/esm/hook/resolve.ts)). URL queries and fragments are not filesystem location. A local parent URL containing `?source=/node_modules/` must retain local tsconfig path behavior, while a real dependency pathname must not receive the consumer's aliases.
 
+## Namespaced `tsx.require()` parent
+
+Namespaced `require(id, fromFile)` and `resolve(id, fromFile)` (`tsx.require` and `register({ namespace })`) resolve with a synthetic parent module for `fromFile`: its `filename` is the caller's path and its `paths` come from `Module._nodeModulePaths()` of the caller's directory ([registration](../../src/cjs/api/register.ts)). Relative ids are made absolute against `fromFile` first, so the parent only decides:
+
+- **Bare specifiers** search the caller's `node_modules` chain.
+- **tsconfig paths** apply unless the caller itself is a dependency, because [parent classification](#parent-classification) reads `parent.filename`.
+
+`require` and `resolve` share the parent, so they always pick the same file.
+
+Using tsx's own module as the parent was rejected:
+
+- The ESM build of `tsx/cjs/api` has no CommonJS `module` binding, so `resolve()` threw `ReferenceError` when the API was imported from ESM.
+- In the CJS build, bare specifiers searched from tsx's `dist/` instead of the caller.
+- When tsx was installed under `node_modules`, the parent counted as a dependency, so the caller's tsconfig paths were skipped.
+
+The parent is cached per caller path ([performance policy](./performance.md#per-call-work)). Building a `Module` and its lookup paths on every call made builtin resolves about 4× slower and cached requires about 2× slower than resolving against a fixed parent. The cache keeps one module per distinct `fromFile` for the life of the process. Because Node keys its relative-resolve fast path by `parent.path` ([Node contract](../node/cjs-loader.md#cache-identity)), cached requests are now shared per caller directory; namespaced requests still differ by their `?namespace=` query.
+
+The source must not read the free `require` or `module` bindings in code that ships in the ESM build. pkgroll 2.28.1 only injects its `createRequire(import.meta.url)` shim for a chunk with a bare `require` reference outside a member expression. `require.resolve.paths` alone gets no shim and throws in ESM. `module` is never shimmed. [`require.ts`](../../src/cjs/api/require.ts) creates its own require with `Module.createRequire(import.meta.url)`.
+
 ## Namespaced URLs
 
 `tsImport()` isolates each registration with a namespace. File URLs carry that namespace in their query, while `data:` URLs carry it in a trailing fragment parameter so Node does not include the metadata in the data payload. Data URLs bypass file-oriented resolver logic because their payload can contain query and directory-like text. The trailing marker is removed only when it matches the active registration, leaving user fragments opaque. It lets absolute TypeScript imports from a `data:` module retain the registration namespace ([Node contract](../node/data-url-modules.md), [resolver](../../src/esm/hook/resolve.ts), [lookup](../../src/esm/hook/utils.ts)).
@@ -79,6 +98,7 @@ Before changing resolver code, cover each policy row through every execution bou
 12. Synthetic file URLs built from OS-native absolute paths (`pathToFileURL('/...')`), so the resolver's `fileURLToPath()` accepts them on Windows as well as POSIX.
 13. The CJS bridge end-to-end: a CommonJS-context `.ts` under `tsImport()` re-exporting from an `.mjs` child ([api.ts](../../tests/specs/api.ts)); and, at the resolver boundary, custom encoded namespaces and dependency query values round-tripping with a stubbed downstream resolver ([esm-hook-resolve.ts](../../tests/specs/esm-hook-resolve.ts)).
 14. `require.cache` and `require.extensions` present on a namespaced CommonJS module whose child requires transformation, including the composed `commonjs-typescript` fallback ([api.ts](../../tests/specs/api.ts)).
+15. The ESM build of `tsx/cjs/api` imported from an `.mjs` file: `tsx.require.resolve()` and a namespaced `register().resolve()` for a builtin, a relative TypeScript file (path and URL `fromFile`), and a bare package resolved from the caller's `node_modules`, with `require()` loading the same file ([api.ts](../../tests/specs/api.ts)).
 
 ## Non-goals
 

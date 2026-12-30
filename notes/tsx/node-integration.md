@@ -23,6 +23,22 @@ The current gates are defined in [`src/utils/node-features.ts`](../../src/utils/
 | `cliTestFlag` and `testRunnerGlob` | [Test runner](../node/feature-boundaries.md#test-runner) |
 | `nativeTypeScript` | [Native type stripping](../node/type-stripping.md) |
 
+## Watch child lifecycle
+
+The [child runner](../../src/watch/child-process.ts) observes exit at spawn time and retains one result for all stop requests. Each child owns its stop state and one plain force-kill timer, cleared on exit or spawn failure. The [watch command](../../src/watch/index.ts) owns restart scheduling and diagnostic messages.
+
+### Exit-code policy
+
+- Ctrl+C after child exit returns 130.
+- Shutdown of a running child preserves its numeric exit code; a null code maps to 0.
+- Spawn failures retain the error with a null code and signal. Watch logs the error and waits for another edit to retry.
+
+### Error handling and compatibility
+
+An error from a child with a PID does not settle its exit promise. Keep explicit exit/error listeners: `events.once(child, 'exit')` rejects and removes its exit listener on any error, including a failed kill of a running child.
+
+Keep the runner compatible with Node 18.0. The [watch suite](../../tests/specs/watch.ts) covers late stops, concurrent escalation, force-kill deadlines, shutdown status, and spawn-error recovery.
+
 ## Module hooks
 
 tsx uses the async `module.register()` path below the CJS-reload-safe boundary and sync `module.registerHooks()` at or above it ([selection](../../src/esm/index.ts), [registration](../../src/esm/api/register.ts)). The sync path requires the CJS reload handshake, not only the existence of `registerHooks()`.
@@ -40,13 +56,25 @@ tsx patches `Module._resolveFilename`, registers TypeScript extension handlers, 
 - [`module-extensions.ts`](../../src/cjs/api/module-extensions.ts) for extension handlers;
 - [`cjs-loader-state.ts`](../../src/utils/cjs-loader-state.ts) for sync-hook CJS pass-through.
 
+Namespaced CommonJS modules use a namespace-suffixed `module.path` to isolate Node's directory/request cache without rewriting child requests ([Node contract](../node/cjs-loader.md#cache-identity)). The resolver inherits the namespace from `parent.filename`; filesystem lookup uses the clean filename and `module.paths`. Built-ins retain native identity; JSON and native addons remain shared because their native extension handlers do not accept query strings ([registration](../../src/cjs/api/register.ts), [regression coverage](../../tests/specs/version-sensitive.ts)).
+
+The [CommonJS Register API](../../docs/dev-api/register-cjs.md) defines unregister behavior; [API tests](../../tests/specs/api.ts) cover cached, uncached, and evicted dependencies.
+
+The [compatibility decision](./cjs-hook-compatibility.md) explains why request rewriting was rejected and documents the observable `module.path` trade-off. [Compatibility tests](../../tests/specs/compat/cjs-namespace.ts) cover exact-match hooks, native aliases, loader restoration, parent identity, and filesystem paths.
+
 Candidate hygiene avoids resolution candidates that cannot win before calling Node ([ESM resolver](../../src/esm/hook/resolve.ts)). This reduces the cost of Node's eager CJS hint decoration while retaining Node as the final authority for package exports, symlinks, and format detection. The resolver-policy owner is [module-resolution.md](./module-resolution.md).
+
+### Cached `require()` scaling
+
+The [cached-require benchmark](../../scripts/benchmark/README.md#cached-require-after-repeated-tsimport-calls) measures actual cost through 200 imports without CI timing thresholds.
 
 ## CJS/ESM interop
 
 tsx transforms TypeScript before Node's CJS preparse stage so Node constructs the namespace from JavaScript source ([load hook](../../src/esm/hook/load.ts)). [`parentImportsCommonJsExports`](../../src/esm/hook/utils.ts) coordinates resolve and load hooks when a parent needs CJS named or namespace exports.
 
-When Node evaluates namespaced CommonJS source itself instead of re-entering `Module._load`, it supplies a reduced `require` without `cache` or `extensions` ([Node contract](../node/cjs-esm-interop.md#load-hook-cjs-evaluation)). For namespaced imports, the file-response CommonJS transform branches add a `createRequire()` banner in both the async and sync hooks ([async transform](../../src/esm/hook/load.ts#L376-L387), [sync transform](../../src/esm/hook/load.ts#L529-L546)). The synchronous composed `commonjs-typescript` fallback adds it too, while the asynchronous fallback does not ([sync fallback](../../src/esm/hook/load.ts#L578-L589), [async fallback](../../src/esm/hook/load.ts#L411-L424)). The banner's parent is an OS-native path with an encoded `?namespace=` suffix rather than a `file:` URL, because a `file:` URL's query is dropped from `parent.filename`, which tsx's patched CJS resolver reads ([Node contract](../node/cjs-loader.md#createrequire-parent-identity)). `tsImport()` registers the CommonJS loader and the ESM loader for the same namespace ([ts-import.ts](../../src/esm/api/ts-import.ts#L28-L62)), so the banner's `createRequire` resolves children through the namespaced CJS loader. Standalone `register({ namespace })` does not register that paired loader, so the child-resolution guarantee is scoped to `tsImport()`.
+When Node evaluates namespaced CommonJS source itself instead of re-entering `Module._load`, it supplies a reduced `require` without `cache` or `extensions` ([Node contract](../node/cjs-esm-interop.md#load-hook-cjs-evaluation)). The [compatibility decision](./cjs-hook-compatibility.md#decision) explains how the load hook's banner restores require helpers, parent identity, and filesystem paths. `createRequire()` receives an OS-native path with the query because a file URL loses its query ([Node contract](../node/cjs-loader.md#createrequire-parent-identity)).
+
+Both file-response CommonJS transform branches and the synchronous composed `commonjs-typescript` fallback add the banner; the asynchronous fallback does not. [`tsImport()`](../../src/esm/api/ts-import.ts) registers CommonJS and ESM loaders for the same namespace, so child resolution reaches the paired CommonJS loader. Standalone ESM `register({ namespace })` does not register that paired loader.
 
 For native `require(esm)` interop, tsx distinguishes accessor descriptors emitted for ESM exports from ordinary CJS data descriptors before honoring a `module.exports` escape hatch ([extension handler](../../src/cjs/api/module-extensions.ts)). This preserves ordinary CJS objects that contain a literal `module.exports` key.
 
@@ -67,6 +95,16 @@ Node enables ESM syntax detection by default for `.js` files in packages without
 - **Rejected alternative for v4 (next-major candidate):** Skipping `getFormatFromFileUrl` for all local `.js` files so Node runs typeless ESM-syntax `.js` as native ESM was tested on 2026-12-31 against Node 26.15.1 (`TESTONLY='Smoke'`). `Smoke › package type: undefined › from .js` and `from .ts` failed because `__filename` is undefined in native ESM scope and Node emits `MODULE_TYPELESS_PACKAGE_JSON` warnings. Re-evaluate for v5 if dropping CommonJS globals inside typeless ESM-syntax `.js` is acceptable.
 
 ## Re-verification map
+
+### Test coverage for synchronous CommonJS evaluation
+
+The [version-sensitive suite](../../tests/specs/version-sensitive.ts) covers both sides of Node's [synchronous CommonJS evaluation change](../node/cjs-esm-interop.md#load-hook-cjs-evaluation). The composition test checks the exact hook trace for each Node path and verifies that a composed hook's source edit reaches execution. The namespace test requires exactly one non-empty namespace value per URL, distinct namespaces, separate executions, and no plain import loaded. ESM uses `tsx-namespace` and CJS uses `namespace`; accepting either key preserves coverage across both paths while rejecting duplicate tags.
+
+The [runtime matrix](../../tests/utils/node-versions.ts) pins Node 24.15.0 and 24.18.0, plus 26.1.0 and 26.2.0, to cover both sides of the change independently of the development runtime. Node 25.9.0 retains the older path: its [changelog](https://github.com/nodejs/node/blob/v25.9.0/doc/changelogs/CHANGELOG_V25.md) does not list the backport, and its [translator still uses `shouldBeReloadedByCJSLoader`](https://github.com/nodejs/node/blob/v25.9.0/lib/internal/modules/esm/translators.js#L332-L350).
+
+Verified 2026-11-01 on Node 24.15.0, 24.18.0, 25.9.0, 26.1.0, 26.2.0 and 26.13.0 with `CI=1 TESTONLY='Version-sensitive' pnpm test`.
+
+### Integration boundaries
 
 When touching an integration boundary, confirm the matching Node mechanism and run a behavior-level test:
 

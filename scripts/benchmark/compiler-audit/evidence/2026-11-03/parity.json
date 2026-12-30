@@ -1,0 +1,4320 @@
+{
+  "node": "v24.15.0",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "cpu": "Apple M2 Max",
+  "logicalCpus": 12,
+  "totalMemoryGiB": 64,
+  "mode": "parity",
+  "results": [
+    {
+      "repetition": 0,
+      "processMilliseconds": 159.253083,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 85.14516699999999,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 81.87483400000002,
+      "name": "typescript",
+      "format": "esm",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 80.16375,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 81.81570800000003,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 81.71191699999997,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 121.96579199999996,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 74.80500000000006,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 95.62970800000005,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 81.15612499999997,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 81.04058399999997,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 77.70687499999985,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 153.16204100000004,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 85.15804099999991,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 83.438625,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 86.42483300000004,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 87.29379199999994,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 83.45679100000007,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": true,
+          "value": "Number",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 303.9409589999998,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "value": "none",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 88.56308300000023,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "value": "none",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 88.96066700000029,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "value": "none",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 98.3068330000001,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "value": "none",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 92.82612500000005,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": true,
+          "value": "class",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "value": "none",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 83.93062499999996,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": true,
+          "value": 2,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": true,
+          "value": "marked",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "value": "none",
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 331.7734580000001,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": false,
+          "value": 1,
+          "map": true,
+          "diagnostics": [
+            "Warning: Namespaces exporting non-const are not supported by Oxc. Change to const or see: https://oxc.rs/docs/guide/usage/transformer/typescript.html#partial-namespace-support"
+          ]
+        },
+        {
+          "fixture": "class-define",
+          "pass": false,
+          "error": "Unexpected runtime dependency"
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": false,
+          "error": "Unexpected runtime dependency"
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": false,
+          "error": "Unexpected runtime dependency"
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "error": "Unexpected runtime dependency"
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 65.68941700000005,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": false,
+          "value": 1,
+          "map": true,
+          "diagnostics": [
+            "Warning: Namespaces exporting non-const are not supported by Oxc. Change to const or see: https://oxc.rs/docs/guide/usage/transformer/typescript.html#partial-namespace-support"
+          ]
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": false,
+          "error": "Unexpected runtime dependency"
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "error": "Unexpected runtime dependency"
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 51.536083999999846,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": true,
+          "value": [
+            3,
+            4,
+            "B"
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "const-enum",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": true,
+          "value": 7,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "namespace",
+          "pass": false,
+          "value": 1,
+          "map": true,
+          "diagnostics": [
+            "Warning: Namespaces exporting non-const are not supported by Oxc. Change to const or see: https://oxc.rs/docs/guide/usage/transformer/typescript.html#partial-namespace-support"
+          ]
+        },
+        {
+          "fixture": "class-define",
+          "pass": true,
+          "value": [
+            0,
+            true
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "class-assign",
+          "pass": true,
+          "value": [
+            1,
+            false
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "private-field",
+          "pass": true,
+          "value": 3,
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": true,
+          "value": [
+            "div",
+            {
+              "id": "a"
+            },
+            [
+              "hello"
+            ]
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": false,
+          "error": "Unexpected runtime dependency"
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "error": "Unexpected runtime dependency"
+        },
+        {
+          "fixture": "type-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "unused-import",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": true,
+          "value": [
+            1,
+            1
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": true,
+          "value": [
+            1,
+            0
+          ],
+          "map": true,
+          "diagnostics": []
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": true,
+          "value": 9,
+          "map": true,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 42.012624999999844,
+      "name": "oxc-transform",
+      "format": "cjs",
+      "target": "es2015",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "const-enum",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "namespace",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "class-define",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "class-assign",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "private-field",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "type-import",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "unused-import",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 43.07208300000002,
+      "name": "oxc-transform",
+      "format": "cjs",
+      "target": "es2022",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "const-enum",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "namespace",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "class-define",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "class-assign",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "private-field",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "type-import",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "unused-import",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 42.2982920000004,
+      "name": "oxc-transform",
+      "format": "cjs",
+      "target": "esnext",
+      "results": [
+        {
+          "fixture": "enum",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "const-enum",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "parameter-property",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "namespace",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "class-define",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "class-assign",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "private-field",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "jsx-classic",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "legacy-decorator",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "standard-decorator",
+          "pass": false,
+          "error": "Invalid or unexpected token"
+        },
+        {
+          "fixture": "metadata",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "type-import",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "unused-import",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "verbatim-import",
+          "pass": false,
+          "error": "Cannot use import statement outside a module"
+        },
+        {
+          "fixture": "qualified-alias",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        },
+        {
+          "fixture": "optional-chain",
+          "pass": false,
+          "error": "Unexpected token 'export'"
+        }
+      ]
+    }
+  ]
+}

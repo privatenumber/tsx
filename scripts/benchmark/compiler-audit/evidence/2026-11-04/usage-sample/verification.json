@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "usage-sample.mjs": "ae4423f57941689f56cd5c4b998177cb86cde12ecb4b49139f9ff00d18d8f12e"
+  },
+  "verification": [
+    "Third-party manifest and source text removed after verifying each Git blob SHA-1 against the retained bytes",
+    "usage-sample.mjs hydrate followed by classify reproduces classification.json byte-identically",
+    "A fresh collect on 2026-11-06 contains no file contents and matches 19 of 20 retained projects exactly; ranking replaced the 20th",
+    "After counting empty non-type `import {} from` and `export {} from` clauses as value-bearing, reclassification is byte-identical; the sample contains no such statements"
+  ]
+}

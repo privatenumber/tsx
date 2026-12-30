@@ -1,0 +1,73 @@
+{
+  "node": "v26.13.0",
+  "amaro": "1.1.11",
+  "esbuild": "0.28.0",
+  "results": [
+    {
+      "fixture": "inherited-setter",
+      "source": "let calls = 0;\nclass Base { set value(value: number) { calls += 1; } }\nclass Child extends Base { value = 2; }\nconst instance = new Child();\nexport const result = [calls, Object.hasOwn(instance, 'value')];",
+      "useDefineForClassFields": false,
+      "native": [
+        0,
+        true
+      ],
+      "esbuild": [
+        1,
+        false
+      ],
+      "equivalent": false
+    },
+    {
+      "fixture": "inherited-setter",
+      "source": "let calls = 0;\nclass Base { set value(value: number) { calls += 1; } }\nclass Child extends Base { value = 2; }\nconst instance = new Child();\nexport const result = [calls, Object.hasOwn(instance, 'value')];",
+      "useDefineForClassFields": true,
+      "native": [
+        0,
+        true
+      ],
+      "esbuild": [
+        0,
+        true
+      ],
+      "equivalent": true
+    },
+    {
+      "fixture": "inherited-setter",
+      "source": "let calls = 0;\nclass Base { set value(value: number) { calls += 1; } }\nclass Child extends Base { value = 2; }\nconst instance = new Child();\nexport const result = [calls, Object.hasOwn(instance, 'value')];",
+      "useDefineForClassFields": "unset",
+      "native": [
+        0,
+        true
+      ],
+      "esbuild": [
+        0,
+        true
+      ],
+      "equivalent": true
+    },
+    {
+      "fixture": "uninitialized-field",
+      "source": "class Item { value: number; }\nexport const result = Object.hasOwn(new Item(), 'value');",
+      "useDefineForClassFields": false,
+      "native": true,
+      "esbuild": false,
+      "equivalent": false
+    },
+    {
+      "fixture": "uninitialized-field",
+      "source": "class Item { value: number; }\nexport const result = Object.hasOwn(new Item(), 'value');",
+      "useDefineForClassFields": true,
+      "native": true,
+      "esbuild": true,
+      "equivalent": true
+    },
+    {
+      "fixture": "uninitialized-field",
+      "source": "class Item { value: number; }\nexport const result = Object.hasOwn(new Item(), 'value');",
+      "useDefineForClassFields": "unset",
+      "native": true,
+      "esbuild": true,
+      "equivalent": true
+    }
+  ]
+}

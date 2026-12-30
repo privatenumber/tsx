@@ -1,4 +1,11 @@
+import Module from 'node:module';
 import { register, type NamespacedUnregister } from './register.js';
+
+/**
+ * Explicit require so the ESM build doesn't depend on a free `require`
+ * binding being injected by the bundler
+ */
+const nodeRequire = Module.createRequire(import.meta.url);
 
 let api: NamespacedUnregister | undefined;
 const tsxRequire = (
@@ -25,11 +32,11 @@ const resolve = (
 	}
 	return api.resolve(id, fromFile, options);
 };
-resolve.paths = require.resolve.paths;
+resolve.paths = nodeRequire.resolve.paths;
 
 tsxRequire.resolve = resolve;
-tsxRequire.main = require.main;
-tsxRequire.extensions = require.extensions;
-tsxRequire.cache = require.cache;
+tsxRequire.main = nodeRequire.main;
+tsxRequire.extensions = nodeRequire.extensions;
+tsxRequire.cache = nodeRequire.cache;
 
 export { tsxRequire as require };

@@ -1,6 +1,7 @@
 import path from 'node:path';
 import Module from 'node:module';
 import { urlSearchParamsStringify } from '../../../utils/url-search-params-stringify.js';
+import { getNamespacedPath } from '../../../utils/cjs-namespace-path.js';
 import { isFromCjsLexer } from './is-from-cjs-lexer.js';
 import { getOriginalFilePath } from './interop-cjs-exports.js';
 
@@ -29,9 +30,12 @@ export const preserveQuery = (
 			// delete Module._cache[parent.filename];
 
 			parent.filename = newFilename;
-			parent.path = path.dirname(newFilename);
+			const parentDirectory = path.dirname(newFilename);
+			parent.path = parentNamespace
+				? getNamespacedPath(parentDirectory, parentNamespace)
+				: parentDirectory;
 			// https://github.com/nodejs/node/blob/v20.15.0/lib/internal/modules/esm/translators.js#L383
-			parent.paths = Module._nodeModulePaths(parent.path);
+			parent.paths = Module._nodeModulePaths(parentDirectory);
 
 			if (!parentNamespace) {
 				Module._cache[newFilename] = parent as NodeModule;
@@ -45,7 +49,7 @@ export const preserveQuery = (
 		// Inherit parent namespace if it exists
 		const parentQuery = new URLSearchParams(query);
 		const parentNamespace = parentQuery.get('namespace');
-		if (parentNamespace) {
+		if (parentNamespace && !searchParams.has('namespace')) {
 			searchParams.append('namespace', parentNamespace);
 		}
 	}
@@ -57,9 +61,12 @@ export const preserveQuery = (
 			resolved: string,
 			restOfArgsLength: number,
 		) => {
+			const query = urlSearchParamsStringify(searchParams);
+
 			// Only add query back if it's a file path (not a core Node module)
 			if (
-				path.isAbsolute(resolved)
+				query
+				&& path.isAbsolute(resolved)
 
 				// These two have native loaders which don't support queries
 				&& !resolved.endsWith('.json')
@@ -73,11 +80,10 @@ export const preserveQuery = (
 					// Only the CJS lexer doesn't pass in the rest of the arguments
 					// https://github.com/nodejs/node/blob/v20.15.0/lib/internal/modules/esm/translators.js#L415
 					restOfArgsLength === 0
-					// eslint-disable-next-line unicorn/error-message
-					&& isFromCjsLexer(new Error())
+					&& isFromCjsLexer()
 				)
 			) {
-				resolved += urlSearchParamsStringify(searchParams);
+				resolved += query;
 			}
 
 			return resolved;

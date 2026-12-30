@@ -13,8 +13,11 @@ export const nodeVersions = [
 			&& process.platform !== 'win32'
 		)
 			? [
+				latestMajor('26.2.0'),
 				latestMajor('26.1.0'),
 				latestMajor('25.9.0'),
+				latestMajor('24.18.0'),
+				latestMajor('24.15.0'),
 				latestMajor('22.22.3'),
 				latestMajor('21.7.3'),
 				latestMajor('20.20.2'),

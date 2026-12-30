@@ -1,94 +1,99 @@
 # VS Code debugging
 
-If you use [VS Code](https://code.visualstudio.com), you can configure it to use _tsx_ to enhance your debugging experience.
+Use VS Code's built-in Node.js debugger to pause TypeScript code, inspect variables, and step through execution. tsx runs the TypeScript code and supplies source maps; you do not need to compile it first.
 
-To learn more about VS Code configuration, refer to the [_Launch Configuration_](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_launch-configuration) documentation.
+Choose one of these alternatives:
+
+- **Launch** when you want VS Code to start the program.
+- **Attach** when you want to start the program in a terminal yourself.
 
 ## Setup
-1. Create the config file
 
-	Create a launch configuration file in your project at `.vscode/launch.json`:
-	```json5
-	{
-	    "version": "0.2.0",
-	    "configurations": [
-	        /*
-	         * Each config in this array corresponds to an option
-	         * in the debug drop-down
-	         */
-	    ],
-	}
-	```
+Open your project folder in VS Code and [install tsx locally](./installation.md#project-installation). These examples assume Node.js is available to VS Code and `tsx` is installed in that project's `node_modules`; check the [Node.js requirements](./compatibility.md#nodejs-support) and [ESM registration requirements](./compatibility.md#esm-registration).
 
-2. Pick and choose debugging methods
+Create this file in the project root:
 
-::: details Method 1: Run _tsx_ from inside VSCode
+`example.ts`
 
-1. Add the following configuration to the `configurations` array in `.vscode/launch.json`:
-	```json5
-	{
-	    "name": "tsx",
-	    "type": "node",
-	    "request": "launch",
+```ts
+const name: string = 'world'
+console.log(`Hello, ${name}!`)
+```
 
-	    // Debug current file in VSCode
-	    "program": "${file}",
+Click the gutter beside the `console.log` line to set a breakpoint. Then use either configuration below.
 
-	    /*
-	     * Path to tsx binary
-	     * Assuming locally installed
-	     */
-	    "runtimeExecutable": "tsx",
+## Launch from VS Code
 
-	    /*
-	     * Open terminal when debugging starts (Optional)
-	     * Useful to see console.logs
-	     */
-	    "console": "integratedTerminal",
-	    "internalConsoleOptions": "neverOpen",
+Create this complete launch configuration:
 
-	    // Files to exclude from debugger (e.g. call stack)
-	    "skipFiles": [
-	        // Node.js internal core modules
-	        "<node_internals>/**",
+`.vscode/launch.json`
 
-	        // Ignore all dependencies (optional)
-	        "${workspaceFolder}/node_modules/**",
-	    ],
-	}
-	```
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "tsx: current file",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "node",
+            "runtimeArgs": ["--import", "tsx"],
+            "program": "${file}",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**"]
+        }
+    ]
+}
+```
 
-2. In VSCode, open the JS/TS file you want to run
+This uses the locally installed tsx [loader](./dev-api/node-cli.md), without relying on a global `tsx` executable or adding `node_modules/.bin` to VS Code's `PATH`.
 
-3. Go to VSCode's debug panel, select "tsx" in the drop down, and hit the play button (<kbd>F5</kbd>).
+Open `example.ts`, select **tsx: current file** in **Run and Debug**, and press <kbd>F5</kbd>. Execution should pause at the breakpoint. Inspect `name` in the **Variables** panel, then press <kbd>F5</kbd> again to continue. The integrated terminal prints:
 
-:::
+```text
+Hello, world!
+```
 
-::: details Method 2: Attach the VS Code debugger to a running Node.js process
+To always launch the same file instead of the active editor, replace `${file}` with `${workspaceFolder}/example.ts`.
 
-> This method works for any Node.js process like _tsx_, and is not specific to _tsx_.
+## Attach to a process started in a terminal
 
-1. Add the following configuration to the `configurations` array in `.vscode/launch.json`:
-	```json
-	{
-	    "name": "Attach to process",
-	    "type": "node",
-	    "request": "attach",
-	    "port": 9229,
-	    "skipFiles": [
-	        // Node.js internal core modules
-	        "<node_internals>/**",
+Use this alternative when you need to control the startup command yourself. Create this complete attach configuration instead:
 
-	        // Ignore all dependencies (optional)
-	        "${workspaceFolder}/node_modules/**",
-	    ],
-	}
-	```
-2. Run _tsx_ with [`--inspect-brk`](https://nodejs.org/api/cli.html#--inspect-brkhostport) in a terminal window:
+`.vscode/launch.json`
 
-	```sh
-	tsx --inspect-brk ./your-file.ts 
-	```
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "tsx: attach",
+            "type": "node",
+            "request": "attach",
+            "port": 9229,
+            "skipFiles": ["<node_internals>/**"]
+        }
+    ]
+}
+```
 
-3. Go to VSCode's debug panel, select "Attach to process" in the drop down, and hit the play button (<kbd>F5</kbd>).
-:::
+From your project root, start the program with Node.js's [`--inspect-brk`](https://nodejs.org/api/cli.html#--inspect-brkhostport) flag:
+
+```sh
+npx tsx --inspect-brk ./example.ts
+```
+
+The terminal prints a debugger address on port `9229`, and the process waits for a debugger before running your code. Select **tsx: attach** in **Run and Debug**, then press <kbd>F5</kbd>. Continue past the initial pause if necessary to reach your breakpoint. After inspecting `name`, continue. The terminal where you started the process prints:
+
+```text
+Hello, world!
+```
+
+If you change the inspector port in the command, change `port` in the attach configuration to match. Use `--inspect` instead of `--inspect-brk` only when the program can start running before you attach.
+
+## Debugger options and troubleshooting
+
+- To skip dependencies while stepping, add `"${workspaceFolder}/node_modules/**"` to `skipFiles`.
+- If a breakpoint stays hollow or gray, run **Debug: Diagnose Breakpoint Problems** from the Command Palette. Confirm that the file belongs to the project you opened and that the process runs through tsx.
+- For environment variables, command-line arguments, remote debugging, and other options, see VS Code's [Node.js debugging reference](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_launch-configuration).

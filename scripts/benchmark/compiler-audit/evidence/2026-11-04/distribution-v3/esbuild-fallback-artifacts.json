@@ -1,0 +1,62 @@
+[
+  {
+    "package": "@esbuild/android-arm",
+    "version": "0.28.0",
+    "tarball": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.28.0.tgz",
+    "integrity": "sha512-wqh0ByljabXLKHeWXYLqoJ5jKC4XBaw6Hk08OfMrCRd2nP2ZQ5eleDZC41XHyCNgktBGYMbqnrJKq/K/lzPMSQ==",
+    "members": [
+      "package/bin/esbuild",
+      "package/wasm_exec_node.js",
+      "package/wasm_exec.js",
+      "package/package.json",
+      "package/README.md",
+      "package/esbuild.wasm"
+    ],
+    "sha256": {
+      "bin/esbuild": "b3cdaf234fd51a7908b2ffc4a84b3baa466656ccb2586498de4cc2f77b6f1e1e",
+      "wasm_exec_node.js": "86b8ce546ecaa462544f3736adc4c19264eedd257c2ec427c9abc6debc1ee184",
+      "wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
+      "esbuild.wasm": "9d99d51a13469befdcfca172855f62724b87bdfc0c87a6a0729ddbb455d0fa3b"
+    }
+  },
+  {
+    "package": "@esbuild/android-x64",
+    "version": "0.28.0",
+    "tarball": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.28.0.tgz",
+    "integrity": "sha512-+VJggoaKhk2VNNqVL7f6S189UzShHC/mR9EE8rDdSkdpN0KflSwWY/gWjDrNxxisg8Fp1ZCD9jLMo4m0OUfeUA==",
+    "members": [
+      "package/bin/esbuild",
+      "package/wasm_exec_node.js",
+      "package/wasm_exec.js",
+      "package/package.json",
+      "package/README.md",
+      "package/esbuild.wasm"
+    ],
+    "sha256": {
+      "bin/esbuild": "b3cdaf234fd51a7908b2ffc4a84b3baa466656ccb2586498de4cc2f77b6f1e1e",
+      "wasm_exec_node.js": "86b8ce546ecaa462544f3736adc4c19264eedd257c2ec427c9abc6debc1ee184",
+      "wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
+      "esbuild.wasm": "9d99d51a13469befdcfca172855f62724b87bdfc0c87a6a0729ddbb455d0fa3b"
+    }
+  },
+  {
+    "package": "@esbuild/openharmony-arm64",
+    "version": "0.28.0",
+    "tarball": "https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.28.0.tgz",
+    "integrity": "sha512-FLGfyizszcef5C3YtoyQDACyg95+dndv79i2EekILBofh5wpCa1KuBqOWKrEHZg3zrL3t5ouE5jgr94vA+Wb2w==",
+    "members": [
+      "package/bin/esbuild",
+      "package/wasm_exec_node.js",
+      "package/wasm_exec.js",
+      "package/package.json",
+      "package/README.md",
+      "package/esbuild.wasm"
+    ],
+    "sha256": {
+      "bin/esbuild": "b3cdaf234fd51a7908b2ffc4a84b3baa466656ccb2586498de4cc2f77b6f1e1e",
+      "wasm_exec_node.js": "86b8ce546ecaa462544f3736adc4c19264eedd257c2ec427c9abc6debc1ee184",
+      "wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
+      "esbuild.wasm": "9d99d51a13469befdcfca172855f62724b87bdfc0c87a6a0729ddbb455d0fa3b"
+    }
+  }
+]

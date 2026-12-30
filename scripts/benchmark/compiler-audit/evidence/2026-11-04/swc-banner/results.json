@@ -1,0 +1,150 @@
+{
+  "node": "v26.13.0",
+  "results": [
+    {
+      "backend": "esbuild",
+      "name": "identity",
+      "source": "globalThis.audit = import.meta === import.meta;",
+      "expected": true,
+      "code": "var define_import_meta_default = { url: \"file:///audit/entry.ts?audit=1\" };\nglobalThis.audit = define_import_meta_default === define_import_meta_default;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.ts\"],\n  \"sourcesContent\": [\"{\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\", \"globalThis.audit = import.meta === import.meta;\"],\n  \"mappings\": \"AAAA,mCAAC,KAAM,iCAAgC;ACAvC,WAAW,QAAQ,+BAAgB;\",\n  \"names\": []\n}\n",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{\nvar define_import_meta_default = { url: \"file:///audit/entry.ts?audit=1\" };\nglobalThis.audit = define_import_meta_default === define_import_meta_default;\n\n})()",
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "name": "mutation",
+      "source": "const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;",
+      "expected": 3,
+      "code": "var define_import_meta_default = { url: \"file:///audit/entry.ts?audit=1\" };\nconst meta = define_import_meta_default;\nmeta.audit = 3;\nglobalThis.audit = define_import_meta_default.audit;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.ts\"],\n  \"sourcesContent\": [\"{\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\", \"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\n  \"mappings\": \"AAAA,mCAAC,KAAM,iCAAgC;ACAvC,MAAM,OAAO;AAAa,KAAK,QAAQ;AAAG,WAAW,QAAQ,2BAAY;\",\n  \"names\": []\n}\n",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{\nvar define_import_meta_default = { url: \"file:///audit/entry.ts?audit=1\" };\nconst meta = define_import_meta_default;\nmeta.audit = 3;\nglobalThis.audit = define_import_meta_default.audit;\n\n})()",
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "name": "existing-shadowing-test",
+      "source": "const define_import_meta_default = { url: 'shadowed' }; export const url = import.meta.url; export const local = define_import_meta_default.url;",
+      "expected": {
+        "url": "file:///audit/entry.ts?audit=1",
+        "local": "shadowed"
+      },
+      "code": "var __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  local: () => local,\n  url: () => url\n});\nmodule.exports = __toCommonJS(entry_exports);\nvar define_import_meta_default = { url: \"file:///audit/entry.ts?audit=1\" };\nconst define_import_meta_default2 = { url: \"shadowed\" };\nconst url = define_import_meta_default.url;\nconst local = define_import_meta_default2.url;\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"/audit/entry.ts\", \"<define:import.meta>\"],\n  \"sourcesContent\": [\"const define_import_meta_default = { url: 'shadowed' }; export const url = import.meta.url; export const local = define_import_meta_default.url;\", \"{\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\"],\n  \"mappings\": \";;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;ACAA,mCAAC,KAAM,iCAAgC;ADAvC,MAAMA,8BAA6B,EAAE,KAAK,WAAW;AAAU,MAAM,MAAM,2BAAY;AAAY,MAAM,QAAQA,4BAA2B;\",\n  \"names\": [\"define_import_meta_default\"]\n}\n",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{\nvar __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  local: () => local,\n  url: () => url\n});\nmodule.exports = __toCommonJS(entry_exports);\nvar define_import_meta_default = { url: \"file:///audit/entry.ts?audit=1\" };\nconst define_import_meta_default2 = { url: \"shadowed\" };\nconst url = define_import_meta_default.url;\nconst local = define_import_meta_default2.url;\n\n})()",
+      "value": {
+        "url": "file:///audit/entry.ts?audit=1",
+        "local": "shadowed"
+      },
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "name": "nested-parameter",
+      "source": "globalThis.audit = ((define_import_meta_default) => [define_import_meta_default.url, import.meta.url])({ url: 'shadowed' });",
+      "expected": [
+        "shadowed",
+        "file:///audit/entry.ts?audit=1"
+      ],
+      "code": "var define_import_meta_default = { url: \"file:///audit/entry.ts?audit=1\" };\nglobalThis.audit = ((define_import_meta_default2) => [define_import_meta_default2.url, define_import_meta_default.url])({ url: \"shadowed\" });\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.ts\"],\n  \"sourcesContent\": [\"{\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\", \"globalThis.audit = ((define_import_meta_default) => [define_import_meta_default.url, import.meta.url])({ url: 'shadowed' });\"],\n  \"mappings\": \"AAAA,mCAAC,KAAM,iCAAgC;ACAvC,WAAW,SAAS,CAACA,gCAA+B,CAACA,4BAA2B,KAAK,2BAAY,GAAG,GAAG,EAAE,KAAK,WAAW,CAAC;\",\n  \"names\": [\"define_import_meta_default\"]\n}\n",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{\nvar define_import_meta_default = { url: \"file:///audit/entry.ts?audit=1\" };\nglobalThis.audit = ((define_import_meta_default2) => [define_import_meta_default2.url, define_import_meta_default.url])({ url: \"shadowed\" });\n\n})()",
+      "value": [
+        "shadowed",
+        "file:///audit/entry.ts?audit=1"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "esbuild",
+      "name": "existing-free-reference",
+      "source": "globalThis.audit = [define_import_meta_default.url, import.meta.url];",
+      "expected": [
+        "external",
+        "file:///audit/entry.ts?audit=1"
+      ],
+      "code": "var define_import_meta_default2 = { url: \"file:///audit/entry.ts?audit=1\" };\nglobalThis.audit = [define_import_meta_default.url, define_import_meta_default2.url];\n",
+      "map": "{\n  \"version\": 3,\n  \"sources\": [\"<define:import.meta>\", \"/audit/entry.ts\"],\n  \"sourcesContent\": [\"{\\\"url\\\":\\\"file:///audit/entry.ts?audit=1\\\"}\", \"globalThis.audit = [define_import_meta_default.url, import.meta.url];\"],\n  \"mappings\": \"AAAA,IAAAA,8BAAA,EAAC,KAAM,iCAAgC;ACAvC,WAAW,QAAQ,CAAC,2BAA2B,KAAKC,4BAAY,GAAG;\",\n  \"names\": [\"define_import_meta_default\", \"define_import_meta_default\"]\n}\n",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{\nvar define_import_meta_default2 = { url: \"file:///audit/entry.ts?audit=1\" };\nglobalThis.audit = [define_import_meta_default.url, define_import_meta_default2.url];\n\n})()",
+      "value": [
+        "external",
+        "file:///audit/entry.ts?audit=1"
+      ],
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "name": "identity",
+      "source": "globalThis.audit = import.meta === import.meta;",
+      "expected": true,
+      "code": "\"use strict\";\nglobalThis.audit = define_import_meta_default === define_import_meta_default;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.audit = import.meta === import.meta;\"],\"names\":[\"globalThis\",\"audit\"],\"mappings\":\";AAAAA,WAAWC,KAAK,GAAG\"}",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{const define_import_meta_default={\"url\":\"file:///audit/entry.ts?audit=1\"};\n\"use strict\";\nglobalThis.audit = define_import_meta_default === define_import_meta_default;\n\n})()",
+      "value": true,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "name": "mutation",
+      "source": "const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;",
+      "expected": 3,
+      "code": "\"use strict\";\nconst meta = define_import_meta_default;\nmeta.audit = 3;\nglobalThis.audit = define_import_meta_default.audit;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"const meta = import.meta; meta.audit = 3; globalThis.audit = import.meta.audit;\"],\"names\":[\"meta\",\"audit\",\"globalThis\"],\"mappings\":\";AAAA,MAAMA;AAAoBA,KAAKC,KAAK,GAAG;AAAGC,WAAWD,KAAK,GAAG,2BAAYA,KAAK\"}",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{const define_import_meta_default={\"url\":\"file:///audit/entry.ts?audit=1\"};\n\"use strict\";\nconst meta = define_import_meta_default;\nmeta.audit = 3;\nglobalThis.audit = define_import_meta_default.audit;\n\n})()",
+      "value": 3,
+      "pass": true
+    },
+    {
+      "backend": "@swc/core",
+      "name": "existing-shadowing-test",
+      "source": "const define_import_meta_default = { url: 'shadowed' }; export const url = import.meta.url; export const local = define_import_meta_default.url;",
+      "expected": {
+        "url": "file:///audit/entry.ts?audit=1",
+        "local": "shadowed"
+      },
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", {\n    value: true\n});\nfunction _export(target, all) {\n    for(var name in all)Object.defineProperty(target, name, {\n        enumerable: true,\n        get: Object.getOwnPropertyDescriptor(all, name).get\n    });\n}\n_export(exports, {\n    get local () {\n        return local;\n    },\n    get url () {\n        return url;\n    }\n});\nconst define_import_meta_default = {\n    url: 'shadowed'\n};\nconst url = define_import_meta_default.url;\nconst local = define_import_meta_default.url;\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"const define_import_meta_default = { url: 'shadowed' }; export const url = import.meta.url; export const local = define_import_meta_default.url;\"],\"names\":[\"local\",\"url\",\"define_import_meta_default\"],\"mappings\":\";;;;;;;;;;;QAAyGA;eAAAA;;QAApCC;eAAAA;;;AAArE,MAAMC,6BAA6B;IAAED,KAAK;AAAW;AAAU,MAAMA,MAAM,2BAAYA,GAAG;AAAS,MAAMD,QAAQE,2BAA2BD,GAAG\"}",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{const define_import_meta_default={\"url\":\"file:///audit/entry.ts?audit=1\"};\n\"use strict\";\nObject.defineProperty(exports, \"__esModule\", {\n    value: true\n});\nfunction _export(target, all) {\n    for(var name in all)Object.defineProperty(target, name, {\n        enumerable: true,\n        get: Object.getOwnPropertyDescriptor(all, name).get\n    });\n}\n_export(exports, {\n    get local () {\n        return local;\n    },\n    get url () {\n        return url;\n    }\n});\nconst define_import_meta_default = {\n    url: 'shadowed'\n};\nconst url = define_import_meta_default.url;\nconst local = define_import_meta_default.url;\n\n})()",
+      "pass": false,
+      "error": "Identifier 'define_import_meta_default' has already been declared"
+    },
+    {
+      "backend": "@swc/core",
+      "name": "nested-parameter",
+      "source": "globalThis.audit = ((define_import_meta_default) => [define_import_meta_default.url, import.meta.url])({ url: 'shadowed' });",
+      "expected": [
+        "shadowed",
+        "file:///audit/entry.ts?audit=1"
+      ],
+      "code": "\"use strict\";\nglobalThis.audit = ((define_import_meta_default)=>[\n        define_import_meta_default.url,\n        define_import_meta_default.url\n    ])({\n    url: 'shadowed'\n});\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.audit = ((define_import_meta_default) => [define_import_meta_default.url, import.meta.url])({ url: 'shadowed' });\"],\"names\":[\"globalThis\",\"audit\",\"define_import_meta_default\",\"url\"],\"mappings\":\";AAAAA,WAAWC,KAAK,GAAG,AAAC,CAAA,CAACC,6BAA+B;QAACA,2BAA2BC,GAAG;QAAE,2BAAYA,GAAG;KAAC,AAAD,EAAG;IAAEA,KAAK;AAAW\"}",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{const define_import_meta_default={\"url\":\"file:///audit/entry.ts?audit=1\"};\n\"use strict\";\nglobalThis.audit = ((define_import_meta_default)=>[\n        define_import_meta_default.url,\n        define_import_meta_default.url\n    ])({\n    url: 'shadowed'\n});\n\n})()",
+      "value": [
+        "shadowed",
+        "shadowed"
+      ],
+      "pass": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'shadowed',\n+   'shadowed'\n-   'file:///audit/entry.ts?audit=1'\n  ]\n"
+    },
+    {
+      "backend": "@swc/core",
+      "name": "existing-free-reference",
+      "source": "globalThis.audit = [define_import_meta_default.url, import.meta.url];",
+      "expected": [
+        "external",
+        "file:///audit/entry.ts?audit=1"
+      ],
+      "code": "\"use strict\";\nglobalThis.audit = [\n    define_import_meta_default.url,\n    define_import_meta_default.url\n];\n",
+      "map": "{\"version\":3,\"sources\":[\"/audit/entry.ts\"],\"sourcesContent\":[\"globalThis.audit = [define_import_meta_default.url, import.meta.url];\"],\"names\":[\"globalThis\",\"audit\",\"define_import_meta_default\",\"url\"],\"mappings\":\";AAAAA,WAAWC,KAAK,GAAG;IAACC,2BAA2BC,GAAG;IAAE,2BAAYA,GAAG;CAAC\"}",
+      "wrapped": "__filename='/audit/entry.ts';(()=>{const define_import_meta_default={\"url\":\"file:///audit/entry.ts?audit=1\"};\n\"use strict\";\nglobalThis.audit = [\n    define_import_meta_default.url,\n    define_import_meta_default.url\n];\n\n})()",
+      "value": [
+        "file:///audit/entry.ts?audit=1",
+        "file:///audit/entry.ts?audit=1"
+      ],
+      "pass": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n-   'external',\n    'file:///audit/entry.ts?audit=1',\n+   'file:///audit/entry.ts?audit=1'\n  ]\n"
+    }
+  ]
+}

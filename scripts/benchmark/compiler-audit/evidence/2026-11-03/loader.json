@@ -1,0 +1,475 @@
+{
+  "results": [
+    {
+      "name": "typescript",
+      "format": "esm",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n//# sourceMappingURL=entry.js.map"
+    },
+    {
+      "name": "typescript",
+      "format": "esm",
+      "probe": "extension-mts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n//# sourceMappingURL=entry.mjs.map"
+    },
+    {
+      "name": "typescript",
+      "format": "esm",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": false,
+      "runtimeError": "exports is not defined",
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.cjs.map"
+    },
+    {
+      "name": "typescript",
+      "format": "esm",
+      "probe": "dynamic-import",
+      "code": "export const load = () => import(\"dep\");\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "typescript",
+      "format": "esm",
+      "probe": "import-meta",
+      "code": "export const value = import.meta.url;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "typescript",
+      "format": "esm",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n      ^\n\nError: audit-map\n    at <anonymous> (<fixture>/original.ts:3:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "typescript",
+      "format": "cjs",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.js.map"
+    },
+    {
+      "name": "typescript",
+      "format": "cjs",
+      "probe": "extension-mts",
+      "parses": false,
+      "exportsValue": false,
+      "runtimeError": "Unexpected token 'export'",
+      "code": "\"use strict\";\nexport const value = 1;\n//# sourceMappingURL=entry.mjs.map"
+    },
+    {
+      "name": "typescript",
+      "format": "cjs",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.cjs.map"
+    },
+    {
+      "name": "typescript",
+      "format": "cjs",
+      "probe": "dynamic-import",
+      "code": "\"use strict\";\nvar __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {\n    if (k2 === undefined) k2 = k;\n    var desc = Object.getOwnPropertyDescriptor(m, k);\n    if (!desc || (\"get\" in desc ? !m.__esModule : desc.writable || desc.configurable)) {\n      desc = { enumerable: true, get: function() { return m[k]; } };\n    }\n    Object.defineProperty(o, k2, desc);\n}) : (function(o, m, k, k2) {\n    if (k2 === undefined) k2 = k;\n    o[k2] = m[k];\n}));\nvar __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {\n    Object.defineProperty(o, \"default\", { enumerable: true, value: v });\n}) : function(o, v) {\n    o[\"default\"] = v;\n});\nvar __importStar = (this && this.__importStar) || (function () {\n    var ownKeys = function(o) {\n        ownKeys = Object.getOwnPropertyNames || function (o) {\n            var ar = [];\n            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;\n            return ar;\n        };\n        return ownKeys(o);\n    };\n    return function (mod) {\n        if (mod && mod.__esModule) return mod;\n        var result = {};\n        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== \"default\") __createBinding(result, mod, k[i]);\n        __setModuleDefault(result, mod);\n        return result;\n    };\n})();\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.load = void 0;\nconst load = () => Promise.resolve().then(() => __importStar(require(\"dep\")));\nexports.load = load;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "typescript",
+      "format": "cjs",
+      "probe": "import-meta",
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = import.meta.url;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "typescript",
+      "format": "cjs",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n^\n\nError: audit-map\n    at Object.<anonymous> (<fixture>/original.ts:3:7)\n    at Module._compile (node:internal/modules/cjs/loader:1830:14)\n    at Object..js (node:internal/modules/cjs/loader:1961:10)\n    at Module.load (node:internal/modules/cjs/loader:1553:32)\n    at Module._load (node:internal/modules/cjs/loader:1355:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "tsrs",
+      "format": "esm",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n//# sourceMappingURL=entry.js.map"
+    },
+    {
+      "name": "tsrs",
+      "format": "esm",
+      "probe": "extension-mts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n//# sourceMappingURL=entry.mjs.map"
+    },
+    {
+      "name": "tsrs",
+      "format": "esm",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": false,
+      "runtimeError": "exports is not defined",
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.cjs.map"
+    },
+    {
+      "name": "tsrs",
+      "format": "esm",
+      "probe": "dynamic-import",
+      "code": "export const load = () => import(\"dep\");\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "tsrs",
+      "format": "esm",
+      "probe": "import-meta",
+      "code": "export const value = import.meta.url;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "tsrs",
+      "format": "esm",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n      ^\n\nError: audit-map\n    at <anonymous> (<fixture>/original.ts:3:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "tsrs",
+      "format": "cjs",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.js.map"
+    },
+    {
+      "name": "tsrs",
+      "format": "cjs",
+      "probe": "extension-mts",
+      "parses": false,
+      "exportsValue": false,
+      "runtimeError": "Unexpected token 'export'",
+      "code": "\"use strict\";\nexport const value = 1;\n//# sourceMappingURL=entry.mjs.map"
+    },
+    {
+      "name": "tsrs",
+      "format": "cjs",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.cjs.map"
+    },
+    {
+      "name": "tsrs",
+      "format": "cjs",
+      "probe": "dynamic-import",
+      "code": "\"use strict\";\nvar __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {\n    if (k2 === undefined) k2 = k;\n    var desc = Object.getOwnPropertyDescriptor(m, k);\n    if (!desc || (\"get\" in desc ? !m.__esModule : desc.writable || desc.configurable)) {\n      desc = { enumerable: true, get: function() { return m[k]; } };\n    }\n    Object.defineProperty(o, k2, desc);\n}) : (function(o, m, k, k2) {\n    if (k2 === undefined) k2 = k;\n    o[k2] = m[k];\n}));\nvar __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {\n    Object.defineProperty(o, \"default\", { enumerable: true, value: v });\n}) : function(o, v) {\n    o[\"default\"] = v;\n});\nvar __importStar = (this && this.__importStar) || (function () {\n    var ownKeys = function(o) {\n        ownKeys = Object.getOwnPropertyNames || function (o) {\n            var ar = [];\n            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;\n            return ar;\n        };\n        return ownKeys(o);\n    };\n    return function (mod) {\n        if (mod && mod.__esModule) return mod;\n        var result = {};\n        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== \"default\") __createBinding(result, mod, k[i]);\n        __setModuleDefault(result, mod);\n        return result;\n    };\n})();\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.load = void 0;\nconst load = () => Promise.resolve().then(() => __importStar(require(\"dep\")));\nexports.load = load;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "tsrs",
+      "format": "cjs",
+      "probe": "import-meta",
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = import.meta.url;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "tsrs",
+      "format": "cjs",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n^\n\nError: audit-map\n    at Object.<anonymous> (<fixture>/original.ts:3:7)\n    at Module._compile (node:internal/modules/cjs/loader:1830:14)\n    at Object..js (node:internal/modules/cjs/loader:1961:10)\n    at Module.load (node:internal/modules/cjs/loader:1553:32)\n    at Module._load (node:internal/modules/cjs/loader:1355:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "tsc-rs",
+      "format": "esm",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n//# sourceMappingURL=entry.js.map"
+    },
+    {
+      "name": "tsc-rs",
+      "format": "esm",
+      "probe": "extension-mts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n//# sourceMappingURL=entry.mjs.map"
+    },
+    {
+      "name": "tsc-rs",
+      "format": "esm",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": false,
+      "runtimeError": "exports is not defined",
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.cjs.map"
+    },
+    {
+      "name": "tsc-rs",
+      "format": "esm",
+      "probe": "dynamic-import",
+      "code": "export const load = () => import(\"dep\");\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "tsc-rs",
+      "format": "esm",
+      "probe": "import-meta",
+      "code": "export const value = import.meta.url;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "tsc-rs",
+      "format": "esm",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n      ^\n\nError: audit-map\n    at <anonymous> (<fixture>/original.ts:3:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "tsc-rs",
+      "format": "cjs",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.js.map"
+    },
+    {
+      "name": "tsc-rs",
+      "format": "cjs",
+      "probe": "extension-mts",
+      "parses": false,
+      "exportsValue": false,
+      "runtimeError": "Unexpected token 'export'",
+      "code": "\"use strict\";\nexport const value = 1;\n//# sourceMappingURL=entry.mjs.map"
+    },
+    {
+      "name": "tsc-rs",
+      "format": "cjs",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = 1;\n//# sourceMappingURL=entry.cjs.map"
+    },
+    {
+      "name": "tsc-rs",
+      "format": "cjs",
+      "probe": "dynamic-import",
+      "code": "\"use strict\";\nvar __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {\n    if (k2 === undefined) k2 = k;\n    var desc = Object.getOwnPropertyDescriptor(m, k);\n    if (!desc || (\"get\" in desc ? !m.__esModule : desc.writable || desc.configurable)) {\n      desc = { enumerable: true, get: function() { return m[k]; } };\n    }\n    Object.defineProperty(o, k2, desc);\n}) : (function(o, m, k, k2) {\n    if (k2 === undefined) k2 = k;\n    o[k2] = m[k];\n}));\nvar __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {\n    Object.defineProperty(o, \"default\", { enumerable: true, value: v });\n}) : function(o, v) {\n    o[\"default\"] = v;\n});\nvar __importStar = (this && this.__importStar) || (function () {\n    var ownKeys = function(o) {\n        ownKeys = Object.getOwnPropertyNames || function (o) {\n            var ar = [];\n            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;\n            return ar;\n        };\n        return ownKeys(o);\n    };\n    return function (mod) {\n        if (mod && mod.__esModule) return mod;\n        var result = {};\n        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== \"default\") __createBinding(result, mod, k[i]);\n        __setModuleDefault(result, mod);\n        return result;\n    };\n})();\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.load = void 0;\nconst load = () => Promise.resolve().then(() => __importStar(require(\"dep\")));\nexports.load = load;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "tsc-rs",
+      "format": "cjs",
+      "probe": "import-meta",
+      "code": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.value = void 0;\nexports.value = import.meta.url;\n//# sourceMappingURL=entry.js.map",
+      "diagnostics": []
+    },
+    {
+      "name": "tsc-rs",
+      "format": "cjs",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n^\n\nError: audit-map\n    at Object.<anonymous> (<fixture>/original.ts:3:7)\n    at Module._compile (node:internal/modules/cjs/loader:1830:14)\n    at Object..js (node:internal/modules/cjs/loader:1961:10)\n    at Module.load (node:internal/modules/cjs/loader:1553:32)\n    at Module._load (node:internal/modules/cjs/loader:1355:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "esbuild",
+      "format": "esm",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "const value = 1;\nexport {\n  value\n};\n"
+    },
+    {
+      "name": "esbuild",
+      "format": "esm",
+      "probe": "extension-mts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "const value = 1;\nexport {\n  value\n};\n"
+    },
+    {
+      "name": "esbuild",
+      "format": "esm",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "const value = 1;\nexport {\n  value\n};\n"
+    },
+    {
+      "name": "esbuild",
+      "format": "esm",
+      "probe": "dynamic-import",
+      "code": "var __defProp = Object.defineProperty;\nvar __name = (target, value) => __defProp(target, \"name\", { value, configurable: true });\nconst load = /* @__PURE__ */ __name(() => import(\"dep\"), \"load\");\nexport {\n  load\n};\n",
+      "diagnostics": []
+    },
+    {
+      "name": "esbuild",
+      "format": "esm",
+      "probe": "import-meta",
+      "code": "const value = import.meta.url;\nexport {\n  value\n};\n",
+      "diagnostics": []
+    },
+    {
+      "name": "esbuild",
+      "format": "esm",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n      ^\n\nError: audit-map\n    at <anonymous> (<fixture>/original.ts:3:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "esbuild",
+      "format": "cjs",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "var __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  value: () => value\n});\nmodule.exports = __toCommonJS(entry_exports);\nconst value = 1;\n"
+    },
+    {
+      "name": "esbuild",
+      "format": "cjs",
+      "probe": "extension-mts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "var __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  value: () => value\n});\nmodule.exports = __toCommonJS(entry_exports);\nconst value = 1;\n"
+    },
+    {
+      "name": "esbuild",
+      "format": "cjs",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "var __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  value: () => value\n});\nmodule.exports = __toCommonJS(entry_exports);\nconst value = 1;\n"
+    },
+    {
+      "name": "esbuild",
+      "format": "cjs",
+      "probe": "dynamic-import",
+      "code": "var __create = Object.create;\nvar __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __getProtoOf = Object.getPrototypeOf;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __name = (target, value) => __defProp(target, \"name\", { value, configurable: true });\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(\n  // If the importer is in node compatibility mode or this is not an ESM\n  // file that has been converted to a CommonJS file using a Babel-\n  // compatible transform (i.e. \"__esModule\" has not been set), then set\n  // \"default\" to the CommonJS \"module.exports\" for node compatibility.\n  isNodeMode || !mod || !mod.__esModule ? __defProp(target, \"default\", { value: mod, enumerable: true }) : target,\n  mod\n));\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  load: () => load\n});\nmodule.exports = __toCommonJS(entry_exports);\nconst load = /* @__PURE__ */ __name(() => import(\"dep\"), \"load\");\n",
+      "diagnostics": []
+    },
+    {
+      "name": "esbuild",
+      "format": "cjs",
+      "probe": "import-meta",
+      "code": "var __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar entry_exports = {};\n__export(entry_exports, {\n  value: () => value\n});\nmodule.exports = __toCommonJS(entry_exports);\nconst import_meta = {};\nconst value = import_meta.url;\n",
+      "diagnostics": [
+        "\"import.meta\" is not available with the \"cjs\" output format and will be empty"
+      ]
+    },
+    {
+      "name": "esbuild",
+      "format": "cjs",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n^\n\nError: audit-map\n    at Object.<anonymous> (<fixture>/original.ts:3:7)\n    at Module._compile (node:internal/modules/cjs/loader:1830:14)\n    at Object..js (node:internal/modules/cjs/loader:1961:10)\n    at Module.load (node:internal/modules/cjs/loader:1553:32)\n    at Module._load (node:internal/modules/cjs/loader:1355:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "oxc-transform",
+      "format": "esm",
+      "probe": "extension-ts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n"
+    },
+    {
+      "name": "oxc-transform",
+      "format": "esm",
+      "probe": "extension-mts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n"
+    },
+    {
+      "name": "oxc-transform",
+      "format": "esm",
+      "probe": "extension-cts",
+      "parses": true,
+      "exportsValue": true,
+      "code": "export const value = 1;\n"
+    },
+    {
+      "name": "oxc-transform",
+      "format": "esm",
+      "probe": "dynamic-import",
+      "code": "export const load = () => import(\"dep\");\n",
+      "diagnostics": []
+    },
+    {
+      "name": "oxc-transform",
+      "format": "esm",
+      "probe": "import-meta",
+      "code": "export const value = import.meta.url;\n",
+      "diagnostics": []
+    },
+    {
+      "name": "oxc-transform",
+      "format": "esm",
+      "probe": "source-map",
+      "mapsThrowLine": true,
+      "status": 1,
+      "stderr": "<fixture>/original.ts:3\nthrow new Error(\"audit-map\");\n      ^\n\nError: audit-map\n    at <anonymous> (<fixture>/original.ts:3:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "oxc-transform",
+      "format": "cjs",
+      "probe": "extension-ts",
+      "parses": false,
+      "exportsValue": false,
+      "runtimeError": "Unexpected token 'export'",
+      "code": "export const value = 1;\n"
+    },
+    {
+      "name": "oxc-transform",
+      "format": "cjs",
+      "probe": "extension-mts",
+      "parses": false,
+      "exportsValue": false,
+      "runtimeError": "Unexpected token 'export'",
+      "code": "export const value = 1;\n"
+    },
+    {
+      "name": "oxc-transform",
+      "format": "cjs",
+      "probe": "extension-cts",
+      "parses": false,
+      "exportsValue": false,
+      "runtimeError": "Unexpected token 'export'",
+      "code": "export const value = 1;\n"
+    },
+    {
+      "name": "oxc-transform",
+      "format": "cjs",
+      "probe": "dynamic-import",
+      "code": "export const load = () => import(\"dep\");\n",
+      "diagnostics": []
+    },
+    {
+      "name": "oxc-transform",
+      "format": "cjs",
+      "probe": "import-meta",
+      "code": "export const value = import.meta.url;\n",
+      "diagnostics": []
+    },
+    {
+      "name": "oxc-transform",
+      "format": "cjs",
+      "probe": "source-map",
+      "mapsThrowLine": false,
+      "status": 1,
+      "stderr": "(node:69895) Warning: Failed to load the ES module: <fixture>/oxc-transform-cjs.cjs. Make sure to set \"type\": \"module\" in the nearest package.json file or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n<fixture>/oxc-transform-cjs.cjs:3\nexport {};\n^^^^^^\n\nSyntaxError: Unexpected token 'export'\n    at wrapSafe (node:internal/modules/cjs/loader:1763:18)\n    at Module._compile (node:internal/modules/cjs/loader:1804:20)\n    at Object..js (node:internal/modules/cjs/loader:1961:10)\n    at Module.load (node:internal/modules/cjs/loader:1553:32)\n    at Module._load (node:internal/modules/cjs/loader:1355:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.15.0\n"
+    }
+  ]
+}

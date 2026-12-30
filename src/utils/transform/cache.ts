@@ -1,15 +1,92 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import { readJsonFile } from '../read-json-file.js';
-import { tmpdir } from '../temporary-directory.js';
+import {
+	prepareCacheDirectory, isPrivateCacheDirectory, isSafeCacheParent,
+	cacheDirectory as defaultCacheDirectory, tmpdir,
+} from '../temporary-directory.js';
 import type { Transformed } from './apply-transformers.js';
 
 const noop = () => {};
 const getTime = () => Math.floor(Date.now() / 1e8);
 const cacheFileNamePattern = /^(\d+)-[^-]+$/;
+const legacyCacheFileNamePattern = /^\d+-[\da-f]{40}$/;
 const retention = 7;
 const expiryBatchSize = 64;
+const privateFileOptions = {
+	flag: 'wx',
+	mode: 0o600,
+};
+
+// One writer scans per ~27.8-hour bucket. The normal sweep ages out claims.
+const claimExpiry = async (directory: string, time: number) => {
+	try {
+		await fs.promises.writeFile(path.join(directory, `${time}-expiry`), '', privateFileOptions);
+		return true;
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
+			return false;
+		}
+		throw error;
+	}
+};
+
+const removeLegacyCache = async () => {
+	if (process.platform === 'win32') {
+		return;
+	}
+	const parent = await fs.promises.stat(path.dirname(tmpdir));
+	if (!isSafeCacheParent(parent, process.geteuid!())) {
+		return;
+	}
+	const stats = await fs.promises.lstat(tmpdir);
+	if (!stats.isDirectory() || stats.uid !== process.geteuid!()) {
+		return;
+	}
+	const directory = await fs.promises.opendir(tmpdir);
+	const deletions: Promise<void>[] = [];
+	let scanned = 0;
+	for await (const entry of directory) {
+		if (legacyCacheFileNamePattern.test(entry.name)) {
+			const entryPath = path.join(tmpdir, entry.name);
+			deletions.push(fs.promises.lstat(entryPath).then(async (entryStats) => {
+				if (entryStats.isFile() || entryStats.isSymbolicLink()) {
+					await fs.promises.unlink(entryPath);
+				}
+			}).catch(noop));
+		}
+		scanned += 1;
+		if (scanned === expiryBatchSize) {
+			await Promise.all(deletions);
+			deletions.length = 0;
+			scanned = 0;
+		}
+	}
+	await Promise.all(deletions);
+};
+
+const writeCacheEntry = async (
+	directory: string,
+	time: number,
+	key: string,
+	content: string,
+) => {
+	// Keep one hyphen after the bucket prefix so expireDiskCache sweeps orphaned temp files.
+	const targetPath = path.join(directory, `${time}-${key}`);
+	const temporaryPath = path.join(
+		directory,
+		`${time}-${key}.${crypto.randomBytes(6).toString('hex')}.tmp`,
+	);
+
+	try {
+		await fs.promises.writeFile(temporaryPath, content, privateFileOptions);
+		await fs.promises.rename(temporaryPath, targetPath);
+	} catch {
+		// Expected on rename races or full disks; discard the uncommitted temp file.
+		await fs.promises.unlink(temporaryPath).catch(noop);
+	}
+};
 
 export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	/**
@@ -24,33 +101,40 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	 */
 	cacheDirectory: string;
 
-	// Maintained so we can remove it on Windows
-	oldCacheDirectory: string;
+	private expiryBucket?: number;
 
-	private initialized = false;
+	private trusted: fs.Stats | boolean | undefined;
 
-	constructor(
-		cacheDirectory = tmpdir,
-		oldCacheDirectory = path.join(os.tmpdir(), 'tsx'),
-	) {
+	constructor(cacheDirectory = defaultCacheDirectory) {
 		super();
 		this.cacheDirectory = cacheDirectory;
-		this.oldCacheDirectory = oldCacheDirectory;
 	}
 
-	private initialize() {
-		if (this.initialized) {
-			return;
+	private isTrusted() {
+		if (this.trusted === undefined) {
+			// Older installations can write legacy entries even between warm hits.
+			if (this.cacheDirectory === defaultCacheDirectory) {
+				removeLegacyCache().catch(noop);
+			}
+			this.trusted = prepareCacheDirectory(this.cacheDirectory);
+			return Boolean(this.trusted);
 		}
-
-		// Handles race condition if multiple tsx instances are running (#22)
-		fs.mkdirSync(this.cacheDirectory, { recursive: true });
-		this.initialized = true;
-
-		setImmediate(() => {
-			this.expireDiskCache().catch(noop);
-			this.removeOldCacheDirectory().catch(noop);
-		}).unref();
+		if (typeof this.trusted === 'boolean') {
+			return this.trusted;
+		}
+		try {
+			// A check-then-use race remains because Node has no openat-style API.
+			const stats = fs.lstatSync(this.cacheDirectory);
+			if (
+				isPrivateCacheDirectory(stats)
+				&& stats.dev === this.trusted.dev
+				&& stats.ino === this.trusted.ino
+			) {
+				return true;
+			}
+		} catch {}
+		this.trusted = false;
+		return false;
 	}
 
 	override get(key: string) {
@@ -59,8 +143,11 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 		if (memoryCacheHit) {
 			return memoryCacheHit;
 		}
+		if (!this.isTrusted()) {
+			return;
+		}
 
-		// Keep reads independent of cache size; writers own creation and maintenance.
+		// Keep reads independent of cache size; writers own maintenance.
 		const time = getTime();
 		for (let age = 0; age <= retention; age += 1) {
 			const cachedResult = readJsonFile<ReturnType>(
@@ -78,17 +165,19 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	override set(key: string, value: ReturnType) {
 		super.set(key, value);
 
-		if (value) {
-			/**
-			 * Time is inaccurate by ~27.7 hours to minimize data
-			 * and because this level of fidelity wont matter
-			 */
+		if (value && this.isTrusted()) {
 			const time = getTime();
-			const fileName = `${time}-${key}`;
-			this.initialize();
+			if (this.expiryBucket !== time) {
+				this.expiryBucket = time;
+				this.expireDiskCache().catch(noop);
+			}
 
-			fs.promises.writeFile(
-				path.join(this.cacheDirectory, fileName),
+			// Write to a unique exclusive temp file and rename so a killed process never leaves
+			// a partial record and existing links are replaced rather than written through.
+			writeCacheEntry(
+				this.cacheDirectory,
+				time,
+				key,
 				JSON.stringify(value),
 			).catch(noop);
 		}
@@ -97,14 +186,22 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 	}
 
 	async expireDiskCache() {
-		this.initialize();
+		if (!this.isTrusted()) {
+			return;
+		}
 		const time = getTime();
+		if (!await claimExpiry(this.cacheDirectory, time) || !this.isTrusted()) {
+			return;
+		}
 		const directory = await fs.promises.opendir(this.cacheDirectory);
 		const deletions: Promise<void>[] = [];
 		let scanned = 0;
 
 		// The async iterator closes the directory on completion or error.
 		for await (const entry of directory) {
+			if (scanned === 0 && !this.isTrusted()) {
+				return;
+			}
 			const match = cacheFileNamePattern.exec(entry.name);
 			if (match) {
 				const entryTime = Number(match[1]);
@@ -125,28 +222,6 @@ export class FileCache<ReturnType> extends Map<string, ReturnType> {
 		}
 
 		await Promise.all(deletions);
-	}
-
-	async removeOldCacheDirectory() {
-		try {
-			const exists = await fs.promises.access(this.oldCacheDirectory).then(() => true);
-			if (exists) {
-				if ('rm' in fs.promises) {
-					await fs.promises.rm(
-						this.oldCacheDirectory,
-						{
-							recursive: true,
-							force: true,
-						},
-					);
-				} else {
-					await fs.promises.rmdir(
-						this.oldCacheDirectory,
-						{ recursive: true },
-					);
-				}
-			}
-		} catch {}
 	}
 }
 

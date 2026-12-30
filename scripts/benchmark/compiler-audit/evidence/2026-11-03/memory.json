@@ -1,0 +1,362 @@
+{
+  "node": "v24.15.0",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "cpu": "Apple M2 Max",
+  "logicalCpus": 12,
+  "totalMemoryGiB": 64,
+  "mode": "memory",
+  "results": [
+    {
+      "repetition": 0,
+      "processMilliseconds": 9011.418417,
+      "name": "typescript",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 113.09370799999999,
+      "samples": [
+        1.726414708,
+        1.725778083,
+        1.7338140000000004,
+        1.7587658329999996,
+        1.7537015839999994
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 101.609375
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 102.8125
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 103.359375
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 112.96875
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 113.234375
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 10700.402834,
+      "name": "typescript",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 41.641999999999996,
+      "samples": [
+        2.075972958,
+        2.0683888749999997,
+        2.1071254580000005,
+        2.1091881249999997,
+        2.1043442909999994
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 101.5
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 102.28125
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 112.609375
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 113.25
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 113.421875
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 4039.3174999999974,
+      "name": "tsrs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 74.720459,
+      "samples": [
+        0.749350958,
+        0.7654773330000001,
+        0.747224041,
+        0.753894166,
+        0.7504822090000003
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 85.421875
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 85.796875
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 85.9375
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 95.21875
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 95.359375
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 4389.069667,
+      "name": "tsrs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 37.927792,
+      "samples": [
+        0.827111541,
+        0.8352420420000001,
+        0.829352458,
+        0.831497875,
+        0.8292292090000005
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 85.84375
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 87.34375
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 96.609375
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 96.703125
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 96.796875
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 12936.438917000003,
+      "name": "tsc-rs",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 96.119542,
+      "samples": [
+        2.41789325,
+        2.508172959,
+        2.539903458,
+        2.579005166,
+        2.549537666
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 386.21875
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 678.890625
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 972.125
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 1264.46875
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 1565.984375
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 16006.770707999996,
+      "name": "tsc-rs",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 51.132290999999995,
+      "samples": [
+        2.969405875,
+        3.0737984590000003,
+        3.1516828329999997,
+        3.2027840829999987,
+        3.324123833
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 387.03125
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 679.515625
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 982.234375
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 1275.21875
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 1567.28125
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 7344.071667000004,
+      "name": "esbuild",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 71.94375,
+      "samples": [
+        1.4134822499999997,
+        1.4108571250000002,
+        1.4258371669999996,
+        1.431512917,
+        1.3865786669999998
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 233.6875
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 284.640625
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 299.796875
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 315.28125
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 315.734375
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 7642.309041000008,
+      "name": "esbuild",
+      "format": "cjs",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 32.046125,
+      "samples": [
+        1.48481875,
+        1.466179792,
+        1.4731392919999995,
+        1.4623652080000002,
+        1.527551125
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 231.765625
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 279.703125
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 300.109375
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 318.6875
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 318.9375
+        }
+      ]
+    },
+    {
+      "repetition": 0,
+      "processMilliseconds": 862.5445000000036,
+      "name": "oxc-transform",
+      "format": "esm",
+      "target": "es2022",
+      "mode": "memory",
+      "bytes": 8379,
+      "firstMilliseconds": 12.394667000000002,
+      "samples": [
+        0.13206291700000003,
+        0.13320562499999997,
+        0.13132512499999996,
+        0.131024541,
+        0.13562258399999996
+      ],
+      "memory": [
+        {
+          "transforms": 1000,
+          "rssMiB": 53.515625
+        },
+        {
+          "transforms": 2000,
+          "rssMiB": 56.046875
+        },
+        {
+          "transforms": 3000,
+          "rssMiB": 56.3125
+        },
+        {
+          "transforms": 4000,
+          "rssMiB": 56.984375
+        },
+        {
+          "transforms": 5000,
+          "rssMiB": 57.171875
+        }
+      ]
+    }
+  ]
+}

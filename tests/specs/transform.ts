@@ -1,3 +1,4 @@
+import fs from 'node:fs/promises';
 import { describe, test, expect } from 'manten';
 import { createFsRequire } from 'fs-require';
 import { createFixture } from 'fs-fixture';
@@ -41,6 +42,19 @@ const fixtures = {
 };
 
 export const transformSpec = () => describe('transform', () => {
+	test('bundles do not advertise a runtime source map as their own', async () => {
+		const dist = new URL('../../dist/', import.meta.url);
+		const files = await fs.readdir(dist, { recursive: true });
+		const bundles = files.filter(file => /\.(?:c|m)js$/.test(file));
+		expect(bundles.length).toBeGreaterThan(0);
+		for (const file of bundles) {
+			const code = await fs.readFile(new URL(file, dist), 'utf8');
+			if (/^[ \t]*\/\/# sourceMappingURL=data:/m.test(code)) {
+				throw new Error(`Unexpected inline source map in ${file}`);
+			}
+		}
+	});
+
 	describe('sync', () => {
 		test('transforms ESM to CJS', () => {
 			const transformed = transformSync(

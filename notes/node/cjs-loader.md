@@ -12,6 +12,8 @@ Node's CommonJS resolution, cache, extension-handler, and ESM-error behavior.
 
 Node caches CommonJS modules by resolved filename. `_load` checks [`Module._cache[filename]`](https://github.com/nodejs/node/blob/v24.15.0/lib/internal/modules/cjs/loader.js#L1250-L1256) before evaluating a module, and modules cached by the ESM loader have dedicated circular-load handling ([`loader.js#L1297-L1308`](https://github.com/nodejs/node/blob/v24.15.0/lib/internal/modules/cjs/loader.js#L1297-L1308)).
 
+Before invoking `_resolveFilename`, `_load` checks an internal `relativeResolveCache` keyed by `parent.path + '\0' + request`. A hit can return a cached module without invoking the resolver ([v24.15.0 `loader.js#L1240-L1264`](https://github.com/nodejs/node/blob/v24.15.0/lib/internal/modules/cjs/loader.js#L1240-L1264)). Different parent filenames in the same directory share this cache key for the same request. Encoding module identity only in `parent.filename` or only in a patched resolver's result does not isolate this fast path.
+
 ## `createRequire()` parent identity
 
 `createRequire(filenameOrURL)` builds a synthetic module whose `filename` and `path` drive child resolution ([v24.15.0 `loader.js#L1996-L2049`](https://github.com/nodejs/node/blob/v24.15.0/lib/internal/modules/cjs/loader.js#L1996-L2049)). The input form decides where a URL query survives:

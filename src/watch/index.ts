@@ -1,4 +1,3 @@
-import type { ChildProcess } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { constants as osConstants } from 'node:os';
 import path from 'node:path';
@@ -13,6 +12,7 @@ import {
 	ignoreAfterArgument,
 } from '../remove-argv-flags.js';
 import { createIpcServer } from '../utils/ipc/server.js';
+import { startChild } from './child-process.js';
 import {
 	clearScreen,
 	debounce,
@@ -78,7 +78,7 @@ export const watchCommand = command({
 		ipc: true,
 	};
 
-	let runProcess: ChildProcess | undefined;
+	let runProcess: ReturnType<typeof startChild> | undefined;
 	let exiting = false;
 	const cwd = process.cwd();
 	const canonicalPathCache = new Map<string, {
@@ -187,53 +187,27 @@ export const watchCommand = command({
 			return;
 		}
 
-		return run(rawArgvs, options);
-	};
-
-	let waitingChildExit = false;
-
-	const killProcess = async (
-		childProcess: ChildProcess,
-		signal: NodeJS.Signals = 'SIGTERM',
-		forceKillOnTimeout = 5000,
-	) => {
-		let exited = false;
-		const waitForExit = new Promise<number | null>((resolve) => {
-			childProcess.on('exit', (exitCode) => {
-				exited = true;
-				waitingChildExit = false;
-				resolve(exitCode);
-			});
+		return startChild(() => run(rawArgvs, options), {
+			onForceKill: forceKillAfter => log(yellow(`Process didn't exit in ${Math.floor(forceKillAfter / 1000)}s. Force killing...`)),
+			onError: error => log(yellow(error.message)),
 		});
-
-		waitingChildExit = true;
-		childProcess.kill(signal);
-
-		setTimeout(() => {
-			if (!exited) {
-				log(yellow(`Process didn't exit in ${Math.floor(forceKillOnTimeout / 1000)}s. Force killing...`));
-				childProcess.kill('SIGKILL');
-			}
-		}, forceKillOnTimeout);
-
-		return await waitForExit;
 	};
 
 	const reRun = debounce(async (event?: string, filePath?: string) => {
 		const reason = event ? `${event ? lightMagenta(event) : ''}${filePath ? ` in ${lightGreen(`./${filePath}`)}` : ''}` : '';
 
-		if (waitingChildExit) {
+		if (runProcess?.state === 'stopping') {
 			log(reason, yellow('Process hasn\'t exited. Killing process...'));
-			runProcess!.kill('SIGKILL');
+			await runProcess.stop('SIGKILL');
 			return;
 		}
 
 		// If not first run
 		if (runProcess) {
 			// If process still running
-			if (runProcess.exitCode === null) {
+			if (runProcess.state === 'running') {
 				log(reason, yellow('Restarting...'));
-				await killProcess(runProcess);
+				await runProcess.stop();
 			} else {
 				log(reason, yellow('Rerunning...'));
 			}
@@ -253,19 +227,18 @@ export const watchCommand = command({
 		exiting = true;
 
 		// Child is still running, kill it
-		if (runProcess?.exitCode === null) {
-			if (waitingChildExit) {
+		if (runProcess && runProcess.state !== 'exited') {
+			if (runProcess.state === 'stopping') {
 				log(yellow('Previous process hasn\'t exited yet. Force killing...'));
 			}
 
-			killProcess(
-				runProcess,
+			runProcess.stop(
 				// Second Ctrl+C force kills
-				waitingChildExit ? 'SIGKILL' : signal,
+				runProcess.state === 'stopping' ? 'SIGKILL' : signal,
 			).then(
-				(exitCode) => {
+				({ code }) => {
 					// eslint-disable-next-line n/no-process-exit
-					process.exit(exitCode ?? 0);
+					process.exit(code ?? 0);
 				},
 				() => {},
 			);

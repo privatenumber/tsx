@@ -116,10 +116,23 @@ export const register: Register = (
 		module._resolveFilename = (
 			request,
 			...restOfArgs
-		) => _resolveFilename(
-			interopCjsExports(request),
-			...restOfArgs,
-		);
+		) => {
+			const interopRequest = interopCjsExports(request);
+			if (
+				interopRequest.includes('?')
+				// Node reloads sync-hook CJS modules through Module._load with the
+				// query-bearing cache key emplaced by cjsPreparseModuleExports.
+				// https://github.com/nodejs/node/blob/v26.15.1/lib/internal/modules/esm/translators.js#L246-L249
+				&& Object.hasOwn(module._cache, interopRequest)
+			) {
+				return interopRequest;
+			}
+
+			return _resolveFilename(
+				interopRequest,
+				...restOfArgs,
+			);
+		};
 		cjsInteropApplied = true;
 	}
 

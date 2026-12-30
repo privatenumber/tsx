@@ -1,0 +1,27 @@
+{
+  "node": "v24.15.0",
+  "amaro": "1.1.8",
+  "esbuild": "0.28.0",
+  "results": [
+    {
+      "name": "decorator",
+      "source": "function d(value) { return value; } @d class A { x: number = 1 }; export const result = new A().x;",
+      "stripSucceeded": true,
+      "nativeError": {
+        "name": "SyntaxError",
+        "message": "Invalid or unexpected token"
+      },
+      "esbuildResult": 1
+    },
+    {
+      "name": "accessor",
+      "source": "class A { accessor y: number = 1 }; export const result = new A().y;",
+      "stripSucceeded": true,
+      "nativeError": {
+        "name": "SyntaxError",
+        "message": "Unexpected identifier 'y'"
+      },
+      "esbuildResult": 1
+    }
+  ]
+}
