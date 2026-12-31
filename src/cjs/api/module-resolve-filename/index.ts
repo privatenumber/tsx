@@ -2,6 +2,7 @@ import Module from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolvePathAlias, type TsconfigResult } from 'get-tsconfig';
+import type { TsconfigLookup } from '../../../utils/tsconfig.js';
 import {
 	isFilePath,
 	fileUrlPrefix,
@@ -14,6 +15,7 @@ import { createImplicitResolver } from './resolve-implicit-extensions.js';
 import { interopCjsExports } from './interop-cjs-exports.js';
 import { createTsExtensionResolver } from './resolve-ts-extensions.js';
 import { preserveQuery } from './preserve-query.js';
+import { resolveOutputDirectorySource } from './resolve-output-directory-source.js';
 
 const resolveTsPaths = (
 	request: string,
@@ -50,7 +52,7 @@ const resolveTsPaths = (
 export const createResolveFilename = (
 	state: LoaderState,
 	nextResolve: ResolveFilename,
-	tsconfig: TsconfigResult | undefined,
+	tsconfigLookup: TsconfigLookup,
 	namespace?: string,
 ): ResolveFilename => (
 	request,
@@ -87,6 +89,7 @@ export const createResolveFilename = (
 	);
 
 	const isDependency = isDependencyPath(parent?.filename);
+	const tsconfig = tsconfigLookup.resolve(parent?.filename ?? undefined);
 	const resolveBareSpecifiers = Boolean(
 		// Namespaced tsx.require() resolves its entire graph as TypeScript.
 		namespace
@@ -115,7 +118,8 @@ export const createResolveFilename = (
 	nextResolveSimple = createImplicitResolver(nextResolveSimple);
 
 	const resolved = appendQuery(
-		resolveTsPaths(cleanRequest, parent, nextResolveSimple, tsconfig),
+		resolveOutputDirectorySource(cleanRequest, parent?.filename, tsconfig, nextResolveSimple)
+		?? resolveTsPaths(cleanRequest, parent, nextResolveSimple, tsconfig),
 		restOfArgs.length,
 	);
 
