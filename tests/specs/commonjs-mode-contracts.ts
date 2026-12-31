@@ -506,6 +506,10 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 							unexported: getErrorCode('restricted-pkg/unexported'),
 							nullPattern: getErrorCode('restricted-pkg/allowed/internal/secret'),
 							nullCondition: getErrorCode('restricted-pkg/blocked'),
+							wildcardAllowed: require('wildcard-pkg/public').ok,
+							wildcardNull: getErrorCode('wildcard-pkg/internal/secret'),
+							wildcardImportAllowed: require('wildcard-import-pkg/public').ok,
+							wildcardImportNull: getErrorCode('wildcard-import-pkg/internal/secret'),
 						}));
 						`,
 					node_modules: {
@@ -530,6 +534,32 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 							'unexported.mjs': 'export const unexported = true;',
 							'blocked.mjs': 'export const blocked = true;',
 						},
+						'wildcard-pkg': {
+							'package.json': createPackageJson({
+								name: 'wildcard-pkg',
+								type: 'module',
+								exports: {
+									'./*': './src/*.js',
+									'./internal/*': null,
+								},
+							}),
+							'src/public.js': 'export const ok = true;',
+							'src/internal/secret.js': 'export const secret = true;',
+						},
+						'wildcard-import-pkg': {
+							'package.json': createPackageJson({
+								name: 'wildcard-import-pkg',
+								type: 'module',
+								exports: {
+									'./*': {
+										import: './src/*.js',
+									},
+									'./internal/*': null,
+								},
+							}),
+							'src/public.js': 'export const ok = true;',
+							'src/internal/secret.js': 'export const secret = true;',
+						},
 					},
 				});
 
@@ -551,6 +581,117 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 						unexported: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
 						nullPattern: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
 						nullCondition: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+						wildcardAllowed: true,
+						wildcardNull: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+						wildcardImportAllowed: true,
+						wildcardImportNull: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+					}),
+					stderr: '',
+				});
+			}
+		});
+
+		test('resolves import and module-sync fallbacks alongside custom conditions', async () => {
+			for (const { label, packageJson } of commonJsModes) {
+				await using fixture = await createFixture({
+					'package.json': createPackageJson(packageJson),
+					'index.ts': `
+						const getErrorCode = (specifier: string) => {
+							try {
+								require(specifier);
+								return 'unexpected-success';
+							} catch (error) {
+								return (error as NodeJS.ErrnoException).code;
+							}
+						};
+
+						console.log(JSON.stringify({
+							root: require('custom-cond-pkg').source,
+							sync: require('custom-cond-pkg/sync').source,
+							nested: require('custom-cond-pkg/nested').source,
+							customOnly: getErrorCode('custom-cond-pkg/custom-only'),
+						}));
+						`,
+					node_modules: {
+						'custom-cond-pkg': {
+							'package.json': createPackageJson({
+								name: 'custom-cond-pkg',
+								type: 'module',
+								exports: {
+									'.': {
+										custom: './custom.mjs',
+										import: './import.mjs',
+									},
+									'./sync': {
+										custom: {
+											import: './custom-sync.mjs',
+										},
+										'module-sync': './module-sync.mjs',
+										import: './import-sync.mjs',
+									},
+									'./nested': {
+										import: {
+											custom: './custom-nested.mjs',
+											default: './import-default.mjs',
+										},
+									},
+									'./custom-only': {
+										custom: './custom-only.mjs',
+									},
+								},
+							}),
+							'custom.mjs': 'export const source = "custom";',
+							'import.mjs': 'export const source = "import";',
+							'custom-sync.mjs': 'export const source = "custom-sync";',
+							'module-sync.mjs': 'export const source = "module-sync";',
+							'import-sync.mjs': 'export const source = "import-sync";',
+							'custom-nested.mjs': 'export const source = "custom-nested";',
+							'import-default.mjs': 'export const source = "import-default";',
+							'custom-only.mjs': 'export const source = "custom-only";',
+						},
+					},
+				});
+
+				const defaultResult = await node.tsx(['index.ts'], fixture.path);
+				onTestFail(() => {
+					console.log(label, 'default', defaultResult);
+				});
+
+				expect({
+					failed: defaultResult.failed,
+					exitCode: defaultResult.exitCode,
+					stdout: defaultResult.stdout,
+					stderr: defaultResult.stderr,
+				}).toEqual({
+					failed: false,
+					exitCode: 0,
+					stdout: JSON.stringify({
+						root: 'import',
+						sync: 'module-sync',
+						nested: 'import-default',
+						customOnly: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+					}),
+					stderr: '',
+				});
+
+				const customResult = await node.tsx(['--conditions=custom', 'index.ts'], fixture.path);
+				onTestFail(() => {
+					console.log(label, 'custom', customResult);
+				});
+
+				expect({
+					failed: customResult.failed,
+					exitCode: customResult.exitCode,
+					stdout: customResult.stdout,
+					stderr: customResult.stderr,
+				}).toEqual({
+					failed: false,
+					exitCode: 0,
+					stdout: JSON.stringify({
+						root: 'custom',
+						sync: 'module-sync',
+						nested: 'import-default',
+						customOnly: 'unexpected-success',
 					}),
 					stderr: '',
 				});
