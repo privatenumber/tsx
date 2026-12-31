@@ -3,6 +3,7 @@ import module from 'node:module';
 import { MessageChannel, type MessagePort } from 'node:worker_threads';
 import type { Message } from '../types.js';
 import { isFeatureSupported, moduleRegisterHooksCjsReload } from '../../utils/node-features.js';
+import { isGlobalCjsLoaderActive } from '../../utils/cjs-loader-state.js';
 import { interopCjsExports } from '../../cjs/api/module-resolve-filename/interop-cjs-exports.js';
 import { createData } from '../hook/initialize.js';
 import { createLoadSync } from '../hook/load.js';
@@ -12,6 +13,7 @@ import { createScopedImport, type ScopedImport } from './scoped-import.js';
 export type TsconfigOptions = false | string;
 
 export type InitializationOptions = {
+	hasGlobalCjsLoader?: boolean;
 	namespace?: string;
 	port?: MessagePort;
 	tsconfig?: TsconfigOptions;
@@ -174,6 +176,7 @@ export const register: Register = (
 		{
 			parentURL: import.meta.url,
 			data: {
+				hasGlobalCjsLoader: isGlobalCjsLoaderActive(),
 				port: port2,
 				namespace: options?.namespace,
 				tsconfig: options?.tsconfig,

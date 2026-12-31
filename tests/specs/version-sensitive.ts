@@ -1165,9 +1165,22 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				'query-ts-child.js': 'import { Answer } from "./esm-child/index.ts"; console.log(Answer.Value);',
 				'esm-child/package.json': createPackageJson({ type: 'module' }),
 				'esm-child/index.ts': 'export enum Answer { Value = 42 }',
-				'module-exports-helper.js': 'const value = 42; export { value as "module.exports" }; export const note = "a";',
-				'module-exports-entry.mjs': 'import "./module-exports-helper.js"; import { createRequire } from "node:module"; console.log(createRequire(import.meta.url)("./module-exports-helper.js"));',
-				'module-exports-named-entry.mjs': 'import { note } from "./module-exports-helper.js"; import { createRequire } from "node:module"; console.log(note, createRequire(import.meta.url)("./module-exports-helper.js"));',
+				'module-exports-helper.js': 'globalThis.runs = (globalThis.runs ?? 0) + 1; const value = 42; export { value as "module.exports" }; export const note = "a";',
+				'module-exports-entry.mjs': 'import "./module-exports-helper.js"; import { createRequire } from "node:module"; console.log(globalThis.runs, createRequire(import.meta.url)("./module-exports-helper.js"));',
+				'single-init-helper.js': 'globalThis.runs = (globalThis.runs ?? 0) + 1; export const id = {};',
+				'single-init-import-first.mjs': 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url); const a = await import("./single-init-helper.js"); const b = require("./single-init-helper.js"); console.log(globalThis.runs, a.id === b.id);',
+				'single-init-require-first.mjs': 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url); const b = require("./single-init-helper.js"); const a = await import("./single-init-helper.js"); console.log(globalThis.runs, a.id === b.id);',
+				'prop-module-helper.js': 'export const settings = { module: "esnext" };',
+				'prop-module-middle.js': 'import { settings } from "./prop-module-helper.js"; console.log(settings.module);',
+				'prop-module-entry.mjs': 'import "./prop-module-middle.js";',
+				'prop-module-direct.mjs': 'import { settings } from "./prop-module-helper.js"; console.log(settings.module);',
+				'spread-require-entry.mjs': 'import "./spread-require-helper.js";',
+				'spread-require-helper.js': 'export const config = { ...require("./spread-config.cjs") }; console.log(config.value);',
+				'spread-config.cjs': 'module.exports = { value: 42 };',
+				'hybrid-entry.mjs': 'import { value } from "./hybrid-parent.js"; console.log(value);',
+				'hybrid-parent.js': 'import { value } from "./hybrid-child.js"; export { value };',
+				'hybrid-child.js': 'export const value = require("./hybrid-c.cjs");',
+				'hybrid-c.cjs': 'module.exports = 42;',
 			});
 
 			const strictCtsResult = await node.tsx(['strict-cts-entry.mjs'], fixture.path);
@@ -1244,12 +1257,42 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 
 			const moduleExportsResult = await node.tsx(['module-exports-entry.mjs'], fixture.path);
 			expect(moduleExportsResult.exitCode).toBe(0);
-			expect(moduleExportsResult.stdout).toBe('42');
+			expect(moduleExportsResult.stdout).toBe('1 42');
+
+			for (const entry of ['single-init-import-first.mjs', 'single-init-require-first.mjs']) {
+				const fullLoaderResult = await node.tsx([entry], fixture.path);
+				expect(fullLoaderResult.exitCode).toBe(0);
+				expect(fullLoaderResult.stdout).toBe('1 true');
+
+				if (!usesSyncHooksByDefault) {
+					const esmLoaderResult = await execaNode(fixture.getPath(entry), {
+						nodePath: node.path,
+						nodeOptions: ['--import', tsxEsmPath],
+						cwd: fixture.path,
+						reject: false,
+					});
+					expect(esmLoaderResult.exitCode).toBe(0);
+					expect(esmLoaderResult.stdout).toBe('1 true');
+				}
+			}
+
+			const propModuleMiddleResult = await node.tsx(['prop-module-entry.mjs'], fixture.path);
+			expect(propModuleMiddleResult.exitCode).toBe(0);
+			expect(propModuleMiddleResult.stdout).toBe('esnext');
+
+			const propModuleDirectResult = await node.tsx(['prop-module-direct.mjs'], fixture.path);
+			expect(propModuleDirectResult.exitCode).toBe(0);
+			expect(propModuleDirectResult.stdout).toBe('esnext');
+
+			const spreadRequireResult = await node.tsx(['spread-require-entry.mjs'], fixture.path);
+			expect(spreadRequireResult.exitCode).toBe(0);
+			expect(spreadRequireResult.stdout).toBe('42');
+
+			const hybridBoundaryResult = await node.tsx(['hybrid-entry.mjs'], fixture.path);
+			expect(hybridBoundaryResult.exitCode).toBe(0);
+			expect(hybridBoundaryResult.stdout).toBe('42');
 
 			if (!usesSyncHooksByDefault) {
-				const moduleExportsNamedResult = await node.tsx(['module-exports-named-entry.mjs'], fixture.path);
-				expect(moduleExportsNamedResult.exitCode).toBe(0);
-				expect(moduleExportsNamedResult.stdout).toBe('a 42');
 				const queryResolveResult = await execaNode(fixture.getPath('query-resolve-entry.mjs'), {
 					nodePath: node.path,
 					nodeOptions: ['--import', tsxEsmPath],

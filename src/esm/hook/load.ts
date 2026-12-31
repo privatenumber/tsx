@@ -17,7 +17,7 @@ import {
 	fileUrlPrefix,
 	implicitTsExtensionsPattern,
 } from '../../utils/path-utils.js';
-import { isESM } from '../../utils/es-module-lexer.js';
+import { isESM, parseEsm } from '../../utils/es-module-lexer.js';
 import { logEsm as log, debugEnabled } from '../../utils/debug.js';
 import {
 	commonJsExportPreparseSearchParameter,
@@ -33,23 +33,31 @@ import type { Data } from './initialize.js';
 import { getCjsRequireBanner } from './cjs-require-banner.js';
 import { getNearestPackageType } from './package-json.js';
 
-const commonJsGlobalsPattern = /\b(?:require|module|exports|__dirname|__filename)\b/;
-// Skip comments and string/template literals so text like `'module.exports'`
-// does not count as a CJS global reference.
-const commonJsGlobalsTokenPattern = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\[\s\S]|[^'\\])*'|"(?:\\[\s\S]|[^"\\])*"|`(?:\\[\s\S]|[^`\\$]|\$(?!\{))*`|(?<!\.)(\b(?:require|module|exports|__dirname|__filename)\b)/g;
-
-const usesCommonJsGlobals = (code: string) => {
-	if (!commonJsGlobalsPattern.test(code)) {
-		return false;
-	}
-
-	for (const match of code.matchAll(commonJsGlobalsTokenPattern)) {
-		if (match[1]) {
-			return true;
+const createCjsLoaderBridgeSource = (code: string) => {
+	const exportHintLines: string[] = [];
+	try {
+		const [imports, exports] = parseEsm(code);
+		for (const item of imports) {
+			if (item.d === -1 && item.n) {
+				const statement = code.slice(item.ss, item.s);
+				if (
+					/^export\b/.test(statement)
+					&& !statement.includes('{')
+					&& !/\bas\b/.test(statement)
+				) {
+					exportHintLines.push(`__exportStar(require(${JSON.stringify(item.n)}),exports);`);
+				}
+			}
 		}
+		for (const item of exports) {
+			exportHintLines.push(`exports[${JSON.stringify(item.n)}]=0;`);
+		}
+	} catch {
+		// Syntax errors are surfaced when tsx's CJS transform runs in Module._extensions['.js'].
 	}
 
-	return false;
+	const exportHint = exportHintLines.length > 0 ? `\n${exportHintLines.join('\n')}` : '';
+	return `try{require('node:module')._extensions['.js'](module,__filename);}catch(e){delete require('node:module')._cache[__filename];throw e;}return;${exportHint}`;
 };
 
 const importAttributesProperty = (
@@ -364,15 +372,20 @@ export const createLoad = (
 				}
 
 				if (!urlNamespace && !shouldPreparseCommonJsExports && !filePath.endsWith('.cts')) {
-					// On async hooks, Node's default CJS preparser cannot extract named exports
-					// from ESM-syntax .js files without package.json "type". Return pure-ESM
-					// typeless .js as native ESM so named exports, import.meta.resolve, and
-					// require(esm) interop work without breaking CJS-hybrid .js files.
 					if (
 						filePath.endsWith('.js')
 						&& !(await getNearestPackageType(fileUrl.toString()))
-						&& !usesCommonJsGlobals(code)
 					) {
+						const hasHookSource = loaded.source !== undefined && loaded.source !== null;
+						if (hookData.hasGlobalCjsLoader && !hasHookSource) {
+							// Delegate execution to tsx's CJS .js handler so import() and
+							// require() share Module._cache with a single evaluation and full
+							// CJS semantics, while exposing ESM export hints to Node's lexer.
+							loaded.format = 'commonjs';
+							loaded.source = createCjsLoaderBridgeSource(code);
+							return loaded;
+						}
+
 						const dynamicImportTransformed = transformDynamicImport(filePath, code);
 						if (dynamicImportTransformed) {
 							moduleSourceByUrl.set(url, dynamicImportTransformed.code);

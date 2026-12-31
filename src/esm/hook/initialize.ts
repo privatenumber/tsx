@@ -33,6 +33,7 @@ export const createData = (
 ): Data => {
 	const hookData: Data = {
 		active: true,
+		hasGlobalCjsLoader: options?.hasGlobalCjsLoader,
 		namespace: options?.namespace,
 		onImport: options?.onImport,
 		parsedTsconfig: undefined,
