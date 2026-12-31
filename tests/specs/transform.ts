@@ -5,6 +5,7 @@ import { createFixture } from 'fs-fixture';
 import { execaNode } from 'execa';
 import { Volume } from 'memfs';
 import outdent from 'outdent';
+import { isESM } from '../../src/utils/es-module-lexer.js';
 import { transform, transformSync } from '../../src/utils/transform/index.js';
 import { inlineSourceMap } from '../../src/source-map.js';
 
@@ -205,6 +206,17 @@ export const transformSpec = () => describe('transform', () => {
 			expect(dynamicImport.code).toMatch('.href).then');
 		});
 
+		test('dynamic import with shebang', () => {
+			// Regression: shebang containing "import" derailed the lexer (#842)
+			const dynamicImport = transformSync(
+				'#!/usr/bin/env -S node --import tsx\nasync function load() { return import(\'./dep.js\') }',
+				'file.js',
+				{ format: 'cjs' },
+			);
+
+			expect(dynamicImport.code).toMatch('./dep.js").then');
+		});
+
 		test('sourcemap file', () => {
 			const fileName = 'file.mts';
 			const transformed = transformSync(
@@ -240,6 +252,10 @@ export const transformSpec = () => describe('transform', () => {
 				expect(map.names).toStrictEqual(['named']);
 			}
 		});
+	});
+
+	test('ignores --import in a shebang when classifying CommonJS', () => {
+		expect(isESM('#!/usr/bin/env -S node --import tsx\nmodule.exports = 1;')).toBe(false);
 	});
 
 	describe('async', () => {

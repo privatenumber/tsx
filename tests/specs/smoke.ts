@@ -50,6 +50,21 @@ const getSmokeOutput = (stdout: string) => {
 };
 
 export const smoke = ({ tsx, supports }: NodeApis) => describe('Smoke', () => {
+	test('runs a dynamic import after a shebang containing --import', async () => {
+		await using fixture = await createFixture({
+			'package.json': createPackageJson({ type: 'module' }),
+			'index.js': outdent`
+			#!/usr/bin/env -S node --import tsx
+			const { basename } = await import('node:path');
+			console.log(basename('/a/b'));
+			`,
+		});
+
+		const result = await tsx(['index.js'], fixture.path);
+		expect(result.exitCode).toBe(0);
+		expect(result.stdout).toBe('b');
+	});
+
 	// 'commonjs' excluded — tested by commonjs-mode-contracts.ts instead
 	for (const packageType of [undefined, 'module'] as const) {
 		const isCommonJs = packageType !== 'module';
