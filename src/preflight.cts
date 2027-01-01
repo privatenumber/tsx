@@ -77,6 +77,55 @@ const bindHiddenSignalsHandler = (
 	};
 };
 
+const nonReplFlags = new Set([
+	'-e',
+	'--eval',
+	'-p',
+	'--print',
+	'-c',
+	'--check',
+	'-v',
+	'--version',
+	'-h',
+	'--help',
+	'--run',
+	'--v8-options',
+]);
+
+/**
+ * Whether Node is about to start its own REPL.
+ *
+ * `--require patch-repl.cjs` must not be loaded for script runs because
+ * requiring `node:repl` loads `domain`, which breaks
+ * `process.setUncaughtExceptionCaptureCallback`.
+ */
+const shouldPatchRepl = () => {
+	const execArgv = process.execArgv.map(
+		argument => argument.toLowerCase().replaceAll('_', '-'),
+	);
+
+	if (execArgv.includes('-i') || execArgv.includes('--interactive')) {
+		return true;
+	}
+
+	// A script (main module) was given
+	if (process.argv.length > 1) {
+		return false;
+	}
+
+	if (execArgv.some(
+		argument => nonReplFlags.has(argument)
+			|| argument.startsWith('--test')
+			|| argument.startsWith('--eval=')
+			|| argument.startsWith('--print='),
+	)) {
+		return false;
+	}
+
+	// Without a script, Node only starts the REPL when stdin is a TTY
+	return Boolean(process.stdin.isTTY);
+};
+
 /**
  * Seems module.register() calls the loader with the same Node arguments
  * which causes this preflight to be loaded in the loader thread
@@ -94,6 +143,11 @@ if (isMainThread) {
 	 */
 	// eslint-disable-next-line import-x/no-unresolved, @typescript-eslint/no-require-imports
 	require('./cjs/index.cjs');
+
+	if (shouldPatchRepl()) {
+		// eslint-disable-next-line import-x/no-unresolved, @typescript-eslint/no-require-imports
+		require('./patch-repl.cjs');
+	}
 
 	(async () => {
 		const sendToParent = await connectingToServer;

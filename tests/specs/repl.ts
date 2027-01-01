@@ -116,4 +116,106 @@ export const repl = () => describe('REPL', () => {
 
 		tsxProcess.kill();
 	}, 10_000);
+
+	test('respects NODE_REPL_MODE=strict', async () => {
+		const tsxProcess = tsx({
+			args: ['--interactive'],
+			env: { NODE_REPL_MODE: 'strict' },
+		});
+
+		await processInteract(
+			tsxProcess.stdout!,
+			[
+				({ chunk }) => {
+					if (chunk.includes('> ')) {
+						tsxProcess.stdin!.write('01\r');
+						return true;
+					}
+				},
+				({ output }) => output.includes('Octal literals are not allowed in strict mode'),
+			],
+			5000,
+		);
+
+		tsxProcess.kill();
+	}, 10_000);
+
+	test('supports ts under NODE_REPL_MODE=strict', async () => {
+		const tsxProcess = tsx({
+			args: ['--interactive'],
+			env: { NODE_REPL_MODE: 'strict' },
+		});
+
+		await processInteract(
+			tsxProcess.stdout!,
+			[
+				({ chunk }) => {
+					if (chunk.includes('> ')) {
+						tsxProcess.stdin!.write('const message: string = "SUCCESS"\r');
+						return true;
+					}
+				},
+				({ chunk }) => {
+					if (chunk.includes('> ')) {
+						tsxProcess.stdin!.write('message\r');
+						return true;
+					}
+				},
+				({ output }) => output.includes("'SUCCESS'"),
+			],
+			5000,
+		);
+
+		tsxProcess.kill();
+	}, 10_000);
+
+	test('supports --use_strict', async () => {
+		const tsxProcess = tsx({
+			args: ['--use_strict', '--interactive'],
+		});
+
+		await processInteract(
+			tsxProcess.stdout!,
+			[
+				({ chunk }) => {
+					if (chunk.includes('> ')) {
+						tsxProcess.stdin!.write('const message: string = "SUCCESS"\r');
+						return true;
+					}
+				},
+				({ chunk }) => {
+					if (chunk.includes('> ')) {
+						tsxProcess.stdin!.write('message\r');
+						return true;
+					}
+				},
+				({ output }) => output.includes("'SUCCESS'"),
+			],
+			5000,
+		);
+
+		tsxProcess.kill();
+	}, 10_000);
+
+	test('enforces strict mode with --use_strict', async () => {
+		const tsxProcess = tsx({
+			args: ['--use_strict', '--interactive'],
+		});
+
+		await processInteract(
+			tsxProcess.stdout!,
+			[
+				({ chunk }) => {
+					if (chunk.includes('> ')) {
+						tsxProcess.stdin!.write('01\r');
+						return true;
+					}
+				},
+				({ output }) => output.includes('Octal literals are not allowed in strict mode'),
+			],
+			5000,
+		);
+
+		tsxProcess.kill();
+	}, 10_000);
 });
