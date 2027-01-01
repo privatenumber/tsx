@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Module from 'node:module';
+import { getOptionValue } from 'get-option-value';
+import { addonsFlag, conditionsFlag } from 'get-option-value/flags';
 import type { PackageJson } from 'type-fest';
 import type { NodeError } from '../../../types.js';
 import { isFilePath } from '../../../utils/path-utils.js';
+import { isFeatureSupported, requireEsm } from '../../../utils/node-features.js';
 import type { SimpleResolve } from '../types.js';
 
 type ExportsValue = PackageJson.Exports;
@@ -13,7 +16,23 @@ type PackageManifest = {
 	exports: ExportsValue;
 };
 
-const importConditions = new Set(['node', 'import', 'module-sync', 'default']);
+const getImportConditions = () => {
+	const conditions = new Set<string>([
+		'node',
+		'import',
+		'default',
+		...getOptionValue(conditionsFlag),
+	]);
+	if (getOptionValue(addonsFlag)) {
+		conditions.add('node-addons');
+	}
+	if (process.features.require_module ?? isFeatureSupported(requireEsm)) {
+		conditions.add('module-sync');
+	}
+	return conditions;
+};
+
+const importConditions = getImportConditions();
 
 const parsePackageSpecifier = (request: string) => {
 	if (isFilePath(request) || request.startsWith('#')) {
@@ -81,35 +100,45 @@ const findSelfReferenceManifest = (
 
 const getNodeModulePaths = (
 	parent: Module.Parent | undefined,
-	parentDirectory: string,
+	parentDirectory: string | undefined,
+	optionPaths: string[] | undefined,
 ) => {
-	if (parent?.paths?.length) {
-		return parent.paths;
-	}
 	const moduleInternal = Module as unknown as {
 		_nodeModulePaths: (from: string) => string[];
 	};
-	return moduleInternal._nodeModulePaths(parentDirectory);
+
+	if (Array.isArray(optionPaths)) {
+		const searchPaths: string[] = [];
+		for (const optionPath of optionPaths) {
+			searchPaths.push(...moduleInternal._nodeModulePaths(path.resolve(optionPath)));
+		}
+		return searchPaths;
+	}
+
+	if (parent?.paths?.length) {
+		return parent.paths;
+	}
+
+	return parentDirectory ? moduleInternal._nodeModulePaths(parentDirectory) : [];
 };
 
 const findPackageManifest = (
 	packageName: string,
 	parent: Module.Parent | undefined,
+	optionPaths: string[] | undefined,
 ): PackageManifest | undefined => {
 	const parentDirectory = parent?.filename
 		? path.dirname(parent.filename.split('?')[0])
 		: parent?.path;
 
-	if (!parentDirectory) {
-		return;
+	if (!Array.isArray(optionPaths) && parentDirectory) {
+		const selfReference = findSelfReferenceManifest(packageName, parentDirectory);
+		if (selfReference) {
+			return selfReference;
+		}
 	}
 
-	const selfReference = findSelfReferenceManifest(packageName, parentDirectory);
-	if (selfReference) {
-		return selfReference;
-	}
-
-	for (const nodeModulesDirectory of getNodeModulePaths(parent, parentDirectory)) {
+	for (const nodeModulesDirectory of getNodeModulePaths(parent, parentDirectory, optionPaths)) {
 		const packageDirectory = path.join(nodeModulesDirectory, packageName);
 		const packageJson = readPackageJson(path.join(packageDirectory, 'package.json'));
 		if (
@@ -216,7 +245,8 @@ const matchPatternExport = (
 		if (
 			!subpath.startsWith(prefix)
 			|| !subpath.endsWith(suffix)
-			|| subpath.length < prefix.length + suffix.length
+			// Node requires the wildcard '*' to match at least one character.
+			|| subpath.length < patternKey.length
 		) {
 			continue;
 		}
@@ -251,6 +281,7 @@ const resolveImportConditionTarget = (
 export const createImportExportsResolver = (
 	nextResolve: SimpleResolve,
 	parent: Module.Parent | undefined,
+	optionPaths?: string[],
 ): SimpleResolve => (request) => {
 	try {
 		return nextResolve(request);
@@ -265,7 +296,7 @@ export const createImportExportsResolver = (
 			throw error;
 		}
 
-		const manifest = findPackageManifest(parsed.packageName, parent);
+		const manifest = findPackageManifest(parsed.packageName, parent, optionPaths);
 		if (!manifest) {
 			throw error;
 		}
@@ -281,6 +312,14 @@ export const createImportExportsResolver = (
 			&& !resolvedTarget.startsWith(`${manifest.packageDirectory}${path.sep}`)
 		) {
 			throw error;
+		}
+
+		// Package exports targets must point to an exact file, never implicit index or extension.
+		const targetStats = fs.statSync(resolvedTarget, { throwIfNoEntry: false });
+		if (!targetStats?.isFile()) {
+			const notFoundError = new Error(`Cannot find module '${resolvedTarget}'`) as NodeError;
+			notFoundError.code = 'MODULE_NOT_FOUND';
+			throw notFoundError;
 		}
 
 		return nextResolve(resolvedTarget);

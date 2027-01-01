@@ -87,7 +87,12 @@ export const createResolveFilename = (
 		...restOfArgs,
 	);
 
-	nextResolveSimple = createImportExportsResolver(nextResolveSimple, parent);
+	const resolveOptions = restOfArgs[1] as { paths?: string[] } | undefined;
+	nextResolveSimple = createImportExportsResolver(
+		nextResolveSimple,
+		parent,
+		resolveOptions?.paths,
+	);
 
 	const isDependency = isDependencyPath(parent?.filename);
 	const resolveBareSpecifiers = Boolean(

@@ -690,12 +690,113 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 					stdout: JSON.stringify({
 						root: 'custom',
 						sync: 'module-sync',
-						nested: 'import-default',
+						nested: 'custom-nested',
 						customOnly: 'unexpected-success',
 					}),
 					stderr: '',
 				});
 			}
+		});
+
+		test('preserves options.paths, custom null conditions, exact export targets, and non-empty wildcards', async () => {
+			await using fixture = await createFixture({
+				'app/probe.cjs': `
+					const { resolve, relative } = require('node:path');
+
+					const results = {};
+					for (const id of [
+						'p',
+						'p/blocked',
+						'p/folder',
+						'p/feature',
+						'p/features/.js',
+						'p/features/x.js',
+					]) {
+						const options = id === 'p'
+							? { paths: [resolve('plugin')] }
+							: undefined;
+
+						try {
+							results[id] = relative('.', require.resolve(id, options)).replaceAll('\\\\', '/');
+						} catch (error) {
+							results[id] = error.code;
+						}
+					}
+
+					console.log(JSON.stringify(results));
+				`,
+				'app/node_modules/p': {
+					'package.json': createPackageJson({
+						exports: {
+							'.': { import: './app.cjs' },
+							'./blocked': {
+								import: {
+									custom: null,
+									default: './app.cjs',
+								},
+							},
+							'./folder': { import: './folder' },
+							'./feature': { import: './feature' },
+							'./features/*.js': './app.cjs',
+						},
+					}),
+					'app.cjs': 'module.exports = "app";',
+					'feature.js': 'module.exports = "feature";',
+					'folder/index.js': 'module.exports = "folder";',
+				},
+				'plugin/node_modules/p': {
+					'package.json': createPackageJson({
+						exports: { import: './plugin.cjs' },
+					}),
+					'plugin.cjs': 'module.exports = "plugin";',
+				},
+			});
+
+			const customResult = await node.tsx(['--conditions=custom', 'app/probe.cjs'], fixture.path);
+			onTestFail(() => {
+				console.log('custom', customResult);
+			});
+			expect({
+				failed: customResult.failed,
+				exitCode: customResult.exitCode,
+				stdout: customResult.stdout,
+				stderr: customResult.stderr,
+			}).toEqual({
+				failed: false,
+				exitCode: 0,
+				stdout: JSON.stringify({
+					p: 'plugin/node_modules/p/plugin.cjs',
+					'p/blocked': 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+					'p/folder': 'MODULE_NOT_FOUND',
+					'p/feature': 'MODULE_NOT_FOUND',
+					'p/features/.js': 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+					'p/features/x.js': 'app/node_modules/p/app.cjs',
+				}),
+				stderr: '',
+			});
+
+			const defaultResult = await node.tsx(['app/probe.cjs'], fixture.path);
+			onTestFail(() => {
+				console.log('default', defaultResult);
+			});
+			expect({
+				failed: defaultResult.failed,
+				exitCode: defaultResult.exitCode,
+				stdout: defaultResult.stdout,
+				stderr: defaultResult.stderr,
+			}).toEqual({
+				failed: false,
+				exitCode: 0,
+				stdout: JSON.stringify({
+					p: 'plugin/node_modules/p/plugin.cjs',
+					'p/blocked': 'app/node_modules/p/app.cjs',
+					'p/folder': 'MODULE_NOT_FOUND',
+					'p/feature': 'MODULE_NOT_FOUND',
+					'p/features/.js': 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+					'p/features/x.js': 'app/node_modules/p/app.cjs',
+				}),
+				stderr: '',
+			});
 		});
 	});
 });
