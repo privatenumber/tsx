@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { Socket } from 'node:net';
 import { constants as osConstants } from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -75,7 +76,14 @@ export const watchCommand = command({
 			...argv.flags.ignore,
 			...argv.flags.exclude,
 		],
-		ipc: true,
+		// On Windows, watch's pending read for restarts can block a child
+		// opening the same pipe. Give it its own pipe so tools that stop
+		// on EOF (like esbuild --watch) keep running.
+		isolateStdin: (
+			process.platform === 'win32'
+			&& !process.stdin.isTTY
+			&& process.stdin instanceof Socket
+		),
 	};
 
 	let runProcess: ReturnType<typeof startChild> | undefined;

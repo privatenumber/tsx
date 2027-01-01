@@ -422,6 +422,59 @@ export const watch = ({ tsx, path: nodePath }: NodeApis) => describe('watch', as
 		expect(result.stderr).toBe('');
 	}, 10_000);
 
+	// https://github.com/privatenumber/tsx/issues/623
+	await test('starts and restarts a child importing process with piped stdin', async () => {
+		await using fixtureWatch = await createFixture({
+			'index.mts': `
+				import { Socket } from 'node:net';
+				import process from 'node:process';
+				console.log(process.stdin instanceof Socket ? 'pipe' : 'other');
+			`,
+		});
+		const tsxProcess = tsx(['watch', 'index.mts'], fixtureWatch.path);
+		try {
+			await processInteract(tsxProcess.stdout!, [
+				({ output }) => {
+					if (output.includes('\n')) {
+						expect(output.trim()).toBe('pipe');
+						tsxProcess.stdin!.write('\r');
+						return true;
+					}
+				},
+				({ chunk }) => chunk.includes('pipe'),
+			], 9000);
+		} finally {
+			tsxProcess.kill();
+			await tsxProcess;
+		}
+	}, 10_000);
+
+	await test('passes EOF to a watched child when piped stdin closes', async () => {
+		await using fixtureWatch = await createFixture({
+			'index.mts': `
+				import process from 'node:process';
+				process.stdin.on('end', () => console.log('ended'));
+				process.stdin.resume();
+				console.log('ready');
+			`,
+		});
+		const tsxProcess = tsx(['watch', 'index.mts'], fixtureWatch.path);
+		try {
+			await processInteract(tsxProcess.stdout!, [
+				({ chunk }) => {
+					if (chunk.includes('ready')) {
+						tsxProcess.stdin!.end();
+						return true;
+					}
+				},
+				({ output }) => output.includes('ended'),
+			], 9000);
+		} finally {
+			tsxProcess.kill();
+			await tsxProcess;
+		}
+	}, 10_000);
+
 	await test('suppresses warnings & skips clear screen when stdout is piped', async () => {
 		const tsxProcess = tsx(
 			[

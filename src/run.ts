@@ -8,12 +8,12 @@ export const run = (
 	options?: {
 		noCache?: boolean;
 		tsconfigPath?: string;
-		ipc?: boolean;
+		isolateStdin?: boolean;
 	},
 ) => {
 	const environment = { ...process.env };
 	const stdio: StdioOptions = [
-		'inherit', // stdin
+		options?.isolateStdin ? 'pipe' : 'inherit',
 		'inherit', // stdout
 		'inherit', // stderr
 	];
@@ -35,7 +35,7 @@ export const run = (
 
 	const shouldPatchRepl = argv.filter(flag => (flag !== '-i' && flag !== '--interactive')).length === 0;
 
-	return spawn(
+	const child = spawn(
 		process.execPath,
 		[
 			'--require',
@@ -60,4 +60,19 @@ export const run = (
 			env: environment,
 		},
 	);
+
+	// Watch consumes the input for restarts. Only EOF goes to the child,
+	// including children started after the original pipe has closed.
+	const input = child.stdin;
+	if (input) {
+		if (process.stdin.readableEnded) {
+			input.end();
+		} else {
+			const endInput = () => input.end();
+			process.stdin.once('end', endInput);
+			input.once('close', () => process.stdin.off('end', endInput));
+		}
+	}
+
+	return child;
 };
