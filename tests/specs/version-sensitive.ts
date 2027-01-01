@@ -1135,6 +1135,9 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 						if (new URL(url).pathname.endsWith('/hooked.js')) {
 							return { ...result, source: 'exports.value = 99;' };
 						}
+						if (new URL(url).pathname.endsWith('/hooked-esm.js')) {
+							return { ...result, source: 'export const value = 88;' };
+						}
 						if (new URL(url).pathname.endsWith('/hooked-empty.js')) {
 							return { ...result, source: '' };
 						}
@@ -1146,6 +1149,8 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 					`,
 				'hooked.js': 'export const value = 1;',
 				'hooked-entry.mjs': 'import { value } from "./hooked.js"; console.log(value);',
+				'hooked-esm.js': 'export const value = 1;',
+				'hooked-esm-entry.mjs': 'import { value } from "./hooked-esm.js"; console.log(value);',
 				'hooked-empty.js': 'export const marker = 1; console.log("disk");',
 				'hooked-empty-entry.mjs': 'import "./hooked-empty.js"; console.log("done");',
 				'cts-hook-entry.mjs': 'import "./cts-hook.cts";',
@@ -1181,6 +1186,16 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				'hybrid-parent.js': 'import { value } from "./hybrid-child.js"; export { value };',
 				'hybrid-child.js': 'export const value = require("./hybrid-c.cjs");',
 				'hybrid-c.cjs': 'module.exports = 42;',
+				'star-cjs.cjs': 'exports.fromStar = 77;',
+				'star-reexport.js': 'export * from "./star-cjs.cjs"; export * as starNs from "./star-cjs.cjs";',
+				'star-entry.mjs': 'import { fromStar, starNs } from "./star-reexport.js"; console.log(fromStar, starNs.fromStar);',
+				'throw-helper.js': 'globalThis.throws = (globalThis.throws ?? 0) + 1; export const ok = 1; if (globalThis.throws === 1) { throw new Error("boom"); }',
+				'throw-entry.mjs': 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url); let threw = false; try { await import("./throw-helper.js"); } catch (error) { threw = error.message === "boom"; } const retried = require("./throw-helper.js"); console.log(threw, globalThis.throws, retried.ok);',
+				'syntax-error-helper.js': 'export const broken = ;',
+				'syntax-error-entry.mjs': 'import { broken } from "./syntax-error-helper.js"; console.log(broken);',
+				'explicit-cjs/package.json': createPackageJson({ type: 'commonjs' }),
+				'explicit-cjs/helper.js': 'export const value = 42;',
+				'explicit-cjs/entry.mjs': 'import { value } from "./helper.js"; console.log(value);',
 			});
 
 			const strictCtsResult = await node.tsx(['strict-cts-entry.mjs'], fixture.path);
@@ -1292,7 +1307,58 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(hybridBoundaryResult.exitCode).toBe(0);
 			expect(hybridBoundaryResult.stdout).toBe('42');
 
+			const starReexportResult = await node.tsx(['star-entry.mjs'], fixture.path);
+			expect(starReexportResult.exitCode).toBe(0);
+			expect(starReexportResult.stdout).toBe('77 77');
+
+			const throwEvictionResult = await node.tsx(['throw-entry.mjs'], fixture.path);
+			expect(throwEvictionResult.exitCode).toBe(0);
+			expect(throwEvictionResult.stdout).toBe('true 2 1');
+
+			const syntaxErrorResult = await node.tsx(['syntax-error-entry.mjs'], fixture.path);
+			expect(syntaxErrorResult.exitCode).toBe(1);
+			expect(syntaxErrorResult.stderr).toContain('TransformError');
+
+			const hookedEsmResult = await execaNode(fixture.getPath('hooked-esm-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [
+					...(usesSyncHooksByDefault ? ['--import', './preload.mts'] : []),
+					'--import',
+					'./first.mjs',
+					'--import',
+					tsxLoaderPath,
+				],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(hookedEsmResult.exitCode).toBe(0);
+			expect(hookedEsmResult.stdout).toBe('88');
+
+			if (nodeVersion[0] >= 22) {
+				const queryTsChildResult = await execaNode(fixture.getPath('query-ts-child-entry.mjs'), {
+					nodePath: node.path,
+					nodeOptions: [
+						...(usesSyncHooksByDefault ? ['--import', './preload.mts'] : []),
+						'--import',
+						tsxEsmPath,
+					],
+					cwd: fixture.path,
+					reject: false,
+				});
+				expect(queryTsChildResult.exitCode).toBe(0);
+				expect(queryTsChildResult.stdout).toBe('42');
+			}
+
 			if (!usesSyncHooksByDefault) {
+				const explicitCjsResult = await execaNode(fixture.getPath('explicit-cjs/entry.mjs'), {
+					nodePath: node.path,
+					nodeOptions: ['--import', tsxEsmPath],
+					cwd: fixture.path,
+					reject: false,
+				});
+				expect(explicitCjsResult.exitCode).toBe(1);
+				expect(explicitCjsResult.stderr).toContain('SyntaxError');
+
 				const queryResolveResult = await execaNode(fixture.getPath('query-resolve-entry.mjs'), {
 					nodePath: node.path,
 					nodeOptions: ['--import', tsxEsmPath],
@@ -1319,17 +1385,6 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				});
 				expect(queryCtsResult.exitCode).toBe(0);
 				expect(queryCtsResult.stdout).toBe('1');
-
-				if (nodeVersion[0] >= 22) {
-					const queryTsChildResult = await execaNode(fixture.getPath('query-ts-child-entry.mjs'), {
-						nodePath: node.path,
-						nodeOptions: ['--import', tsxEsmPath],
-						cwd: fixture.path,
-						reject: false,
-					});
-					expect(queryTsChildResult.exitCode).toBe(0);
-					expect(queryTsChildResult.stdout).toBe('42');
-				}
 			}
 		});
 	}
