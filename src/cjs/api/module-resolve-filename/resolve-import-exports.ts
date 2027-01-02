@@ -34,6 +34,12 @@ const getImportConditions = () => {
 
 const importConditions = getImportConditions();
 
+const exactExportTargetNotFoundErrors = new WeakSet<Error>();
+
+export const isExactExportTargetNotFound = (
+	error: unknown,
+) => error instanceof Error && exactExportTargetNotFoundErrors.has(error);
+
 const parsePackageSpecifier = (request: string) => {
 	if (isFilePath(request) || request.startsWith('#')) {
 		return;
@@ -75,6 +81,10 @@ const findSelfReferenceManifest = (
 ): PackageManifest | undefined => {
 	let currentDirectory = startDirectory;
 	while (currentDirectory) {
+		if (path.basename(currentDirectory) === 'node_modules') {
+			return;
+		}
+
 		const packageJson = readPackageJson(path.join(currentDirectory, 'package.json'));
 		if (packageJson) {
 			if (
@@ -131,7 +141,7 @@ const findPackageManifest = (
 		? path.dirname(parent.filename.split('?')[0])
 		: parent?.path;
 
-	if (!Array.isArray(optionPaths) && parentDirectory) {
+	if (parentDirectory) {
 		const selfReference = findSelfReferenceManifest(packageName, parentDirectory);
 		if (selfReference) {
 			return selfReference;
@@ -319,6 +329,7 @@ export const createImportExportsResolver = (
 		if (!targetStats?.isFile()) {
 			const notFoundError = new Error(`Cannot find module '${resolvedTarget}'`) as NodeError;
 			notFoundError.code = 'MODULE_NOT_FOUND';
+			exactExportTargetNotFoundErrors.add(notFoundError);
 			throw notFoundError;
 		}
 

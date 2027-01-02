@@ -798,5 +798,90 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				stderr: '',
 			});
 		});
+
+		test('preserves self-reference scope, node_modules boundary, and exact export misses', async () => {
+			await using fixture = await createFixture({
+				'package.json': createPackageJson({
+					name: 'p',
+					exports: {
+						'.': { import: './self.cjs' },
+						'./missing': { import: './missing.cjs' },
+						'./missing/index': './other.cjs',
+						'./missing.ts': './other-ts.cjs',
+					},
+				}),
+				'self.cjs': 'module.exports = "self";',
+				'other.cjs': 'module.exports = "other";',
+				'other-ts.cjs': 'module.exports = "other-ts";',
+				'node_modules/p': {
+					'package.json': createPackageJson({
+						exports: { import: './installed.cjs' },
+					}),
+					'installed.cjs': 'module.exports = "installed";',
+				},
+				'node_modules/dep/caller.cjs': 'module.exports = require.resolve("p");',
+				'probe.cjs': `
+					const { basename } = require('node:path');
+					const results = {
+						selfWithDirname: basename(require.resolve('p', { paths: [__dirname] })),
+						depCaller: basename(require('./node_modules/dep/caller.cjs')),
+					};
+					try {
+						results.missing = basename(require.resolve('p/missing'));
+					} catch (error) {
+						results.missing = error.code;
+					}
+					console.log(JSON.stringify(results));
+				`,
+				'probe.ts': `
+					const { basename } = require('node:path');
+					let missing;
+					try {
+						missing = basename(require.resolve('p/missing'));
+					} catch (error: any) {
+						missing = error.code;
+					}
+					console.log(JSON.stringify({ missing }));
+				`,
+			});
+
+			const cjsResult = await node.tsx(['probe.cjs'], fixture.path);
+			onTestFail(() => {
+				console.log('cjs', cjsResult);
+			});
+			expect({
+				failed: cjsResult.failed,
+				exitCode: cjsResult.exitCode,
+				stdout: cjsResult.stdout,
+				stderr: cjsResult.stderr,
+			}).toEqual({
+				failed: false,
+				exitCode: 0,
+				stdout: JSON.stringify({
+					selfWithDirname: 'self.cjs',
+					depCaller: 'installed.cjs',
+					missing: 'MODULE_NOT_FOUND',
+				}),
+				stderr: '',
+			});
+
+			const tsResult = await node.tsx(['probe.ts'], fixture.path);
+			onTestFail(() => {
+				console.log('ts', tsResult);
+			});
+			expect({
+				failed: tsResult.failed,
+				exitCode: tsResult.exitCode,
+				stdout: tsResult.stdout,
+				stderr: tsResult.stderr,
+			}).toEqual({
+				failed: false,
+				exitCode: 0,
+				stdout: JSON.stringify({
+					missing: 'MODULE_NOT_FOUND',
+				}),
+				stderr: '',
+			});
+		});
 	});
 });

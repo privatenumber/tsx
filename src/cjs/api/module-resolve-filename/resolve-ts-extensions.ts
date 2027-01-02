@@ -9,6 +9,7 @@ import {
 } from '../../../utils/path-utils.js';
 import type { SimpleResolve } from '../types.js';
 import { logCjs as log } from '../../../utils/debug.js';
+import { isExactExportTargetNotFound } from './resolve-import-exports.js';
 
 /**
  * Failed resolutions are expensive: Module._findPath stats several
@@ -104,7 +105,11 @@ export const createTsExtensionResolver = (
 	} catch (error) {
 		const nodeError = error as NodeError;
 
-		if (resolveTsExtensions && nodeError.code === 'MODULE_NOT_FOUND') {
+		if (
+			resolveTsExtensions
+			&& nodeError.code === 'MODULE_NOT_FOUND'
+			&& !isExactExportTargetNotFound(nodeError)
+		) {
 			// Exports map resolution
 			if (nodeError.path) {
 				const isExportsPath = nodeError.message.match(/^Cannot find module '([^']+)'$/);
