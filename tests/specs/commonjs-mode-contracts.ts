@@ -708,6 +708,7 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 					for (const id of [
 						'p',
 						'p/blocked',
+						'p/root',
 						'p/folder',
 						'p/feature',
 						'p/features/.js',
@@ -736,6 +737,7 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 									default: './app.cjs',
 								},
 							},
+							'./root': { import: './' },
 							'./folder': { import: './folder' },
 							'./feature': { import: './feature' },
 							'./features/*.js': './app.cjs',
@@ -779,6 +781,7 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				stdout: JSON.stringify({
 					p: 'plugin/node_modules/p/plugin.cjs',
 					'p/blocked': 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+					'p/root': 'MODULE_NOT_FOUND',
 					'p/folder': 'MODULE_NOT_FOUND',
 					'p/feature': 'MODULE_NOT_FOUND',
 					'p/features/.js': 'ERR_PACKAGE_PATH_NOT_EXPORTED',
@@ -814,6 +817,7 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				stdout: JSON.stringify({
 					p: 'plugin/node_modules/p/plugin.cjs',
 					'p/blocked': 'app/node_modules/p/app.cjs',
+					'p/root': 'MODULE_NOT_FOUND',
 					'p/folder': 'MODULE_NOT_FOUND',
 					'p/feature': 'MODULE_NOT_FOUND',
 					'p/features/.js': 'ERR_PACKAGE_PATH_NOT_EXPORTED',
