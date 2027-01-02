@@ -7,6 +7,7 @@ import type { PackageJson } from 'type-fest';
 import type { NodeError } from '../../../types.js';
 import { isFilePath } from '../../../utils/path-utils.js';
 import { isFeatureSupported, requireEsm } from '../../../utils/node-features.js';
+import { readJsonFile } from '../../../utils/read-json-file.js';
 import type { SimpleResolve } from '../types.js';
 
 type ExportsValue = PackageJson.Exports;
@@ -34,12 +35,6 @@ const getImportConditions = () => {
 
 const importConditions = getImportConditions();
 
-const exactExportTargetNotFoundErrors = new WeakSet<Error>();
-
-export const isExactExportTargetNotFound = (
-	error: unknown,
-) => error instanceof Error && exactExportTargetNotFoundErrors.has(error);
-
 const parsePackageSpecifier = (request: string) => {
 	if (isFilePath(request) || request.startsWith('#')) {
 		return;
@@ -63,18 +58,6 @@ const parsePackageSpecifier = (request: string) => {
 	};
 };
 
-const readPackageJson = (packageJsonPath: string): PackageJson | undefined => {
-	if (!fs.existsSync(packageJsonPath)) {
-		return;
-	}
-
-	try {
-		return JSON.parse(fs.readFileSync(packageJsonPath, 'utf8')) as PackageJson;
-	} catch {
-		return undefined;
-	}
-};
-
 const findSelfReferenceManifest = (
 	packageName: string,
 	startDirectory: string,
@@ -85,7 +68,7 @@ const findSelfReferenceManifest = (
 			return;
 		}
 
-		const packageJson = readPackageJson(path.join(currentDirectory, 'package.json'));
+		const packageJson = readJsonFile<PackageJson>(path.join(currentDirectory, 'package.json'));
 		if (packageJson) {
 			if (
 				packageJson.name === packageName
@@ -150,7 +133,7 @@ const findPackageManifest = (
 
 	for (const nodeModulesDirectory of getNodeModulePaths(parent, parentDirectory, optionPaths)) {
 		const packageDirectory = path.join(nodeModulesDirectory, packageName);
-		const packageJson = readPackageJson(path.join(packageDirectory, 'package.json'));
+		const packageJson = readJsonFile<PackageJson>(path.join(packageDirectory, 'package.json'));
 		if (
 			packageJson?.exports !== undefined
 			&& packageJson.exports !== null
@@ -289,12 +272,13 @@ const resolveImportConditionTarget = (
 };
 
 export const createImportExportsResolver = (
-	nextResolve: SimpleResolve,
+	resolveNormally: SimpleResolve,
+	resolveNative: SimpleResolve,
 	parent: Module.Parent | undefined,
 	optionPaths?: string[],
 ): SimpleResolve => (request) => {
 	try {
-		return nextResolve(request);
+		return resolveNormally(request);
 	} catch (error) {
 		const nodeError = error as NodeError;
 		if (nodeError.code !== 'ERR_PACKAGE_PATH_NOT_EXPORTED') {
@@ -329,10 +313,9 @@ export const createImportExportsResolver = (
 		if (!targetStats?.isFile()) {
 			const notFoundError = new Error(`Cannot find module '${resolvedTarget}'`) as NodeError;
 			notFoundError.code = 'MODULE_NOT_FOUND';
-			exactExportTargetNotFoundErrors.add(notFoundError);
 			throw notFoundError;
 		}
 
-		return nextResolve(resolvedTarget);
+		return resolveNative(resolvedTarget);
 	}
 };

@@ -805,12 +805,15 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 					name: 'p',
 					exports: {
 						'.': { import: './self.cjs' },
+						'./exact': { import: './exact.js' },
 						'./missing': { import: './missing.cjs' },
 						'./missing/index': './other.cjs',
 						'./missing.ts': './other-ts.cjs',
 					},
 				}),
 				'self.cjs': 'module.exports = "self";',
+				'exact.js': 'module.exports = "exact-js";',
+				'exact.ts': 'module.exports = "exact-ts";',
 				'other.cjs': 'module.exports = "other";',
 				'other-ts.cjs': 'module.exports = "other-ts";',
 				'node_modules/p': {
@@ -841,7 +844,10 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 					} catch (error: any) {
 						missing = error.code;
 					}
-					console.log(JSON.stringify({ missing }));
+					console.log(JSON.stringify({
+						exact: basename(require.resolve('p/exact')),
+						missing,
+					}));
 				`,
 			});
 
@@ -878,6 +884,7 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				failed: false,
 				exitCode: 0,
 				stdout: JSON.stringify({
+					exact: 'exact.js',
 					missing: 'MODULE_NOT_FOUND',
 				}),
 				stderr: '',

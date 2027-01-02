@@ -81,18 +81,12 @@ export const createResolveFilename = (
 		restOfArgs,
 	});
 
-	let nextResolveSimple: SimpleResolve = request_ => nextResolve(
+	const nativeResolveSimple: SimpleResolve = request_ => nextResolve(
 		request_,
 		parent,
 		...restOfArgs,
 	);
-
-	const resolveOptions = restOfArgs[1] as { paths?: string[] } | undefined;
-	nextResolveSimple = createImportExportsResolver(
-		nextResolveSimple,
-		parent,
-		resolveOptions?.paths,
-	);
+	let nextResolveSimple = nativeResolveSimple;
 
 	const isDependency = isDependencyPath(parent?.filename);
 	const resolveBareSpecifiers = Boolean(
@@ -121,6 +115,14 @@ export const createResolveFilename = (
 	);
 
 	nextResolveSimple = createImplicitResolver(nextResolveSimple);
+
+	const resolveOptions = restOfArgs[1] as { paths?: string[] } | undefined;
+	nextResolveSimple = createImportExportsResolver(
+		nextResolveSimple,
+		nativeResolveSimple,
+		parent,
+		resolveOptions?.paths,
+	);
 
 	const resolved = appendQuery(
 		resolveTsPaths(cleanRequest, parent, nextResolveSimple, tsconfig),

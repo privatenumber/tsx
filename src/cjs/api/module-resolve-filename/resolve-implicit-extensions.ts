@@ -2,7 +2,6 @@ import path from 'node:path';
 import type { NodeError } from '../../../types.js';
 import { isDirectoryPattern } from '../../../utils/path-utils.js';
 import type { SimpleResolve } from '../types.js';
-import { isExactExportTargetNotFound } from './resolve-import-exports.js';
 
 /**
  * Custom re-implementation of the CommonJS implicit resolver
@@ -48,10 +47,7 @@ export const createImplicitResolver = (
 	} catch (_error) {
 		const nodeError = _error as NodeError;
 
-		if (
-			nodeError.code === 'MODULE_NOT_FOUND'
-			&& !isExactExportTargetNotFound(nodeError)
-		) {
+		if (nodeError.code === 'MODULE_NOT_FOUND') {
 			try {
 				return nextResolve(`${request}${path.sep}index`);
 			} catch {}
