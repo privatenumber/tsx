@@ -31,6 +31,7 @@ import {
 } from './utils.js';
 import type { Data } from './initialize.js';
 import { getCjsRequireBanner } from './cjs-require-banner.js';
+import { getNearestPackageType } from './package-json.js';
 
 const importAttributesProperty = (
 	isFeatureSupported(importAttributes)
@@ -305,7 +306,11 @@ export const createLoad = (
 			&& loaded.responseURL?.startsWith('file:') // Could be data:
 			&& !filePath.endsWith('.cjs') // CJS syntax doesn't need to be transformed for interop
 		) {
-			const code = await readFile(pathToFileURL(filePath), 'utf8');
+			const code = (
+				loaded.source === undefined || loaded.source === null
+					? await readFile(pathToFileURL(filePath), 'utf8')
+					: decodeSource(loaded.source)
+			);
 			const hasEsmSyntax = isESM(code);
 
 			// if the file extension is .js, only transform if using esm syntax
@@ -340,6 +345,27 @@ export const createLoad = (
 				}
 
 				if (!urlNamespace && !shouldPreparseCommonJsExports && !filePath.endsWith('.cts')) {
+					if (
+						!hookData.hasGlobalCjsLoader
+						&& filePath.endsWith('.js')
+						&& !(await getNearestPackageType(fileUrl.toString()))
+					) {
+						const dynamicImportTransformed = transformDynamicImport(filePath, code);
+						if (dynamicImportTransformed) {
+							moduleSourceByUrl.set(url, dynamicImportTransformed.code);
+							return {
+								format: 'module',
+								source: inlineSourceMap(dynamicImportTransformed),
+							};
+						}
+
+						moduleSourceByUrl.set(url, code);
+						return {
+							format: 'module',
+							source: code,
+						};
+					}
+
 					return loaded;
 				}
 
@@ -502,7 +528,11 @@ export const createLoadSync = (
 			&& loaded.responseURL?.startsWith('file:') // Could be data:
 			&& !filePath.endsWith('.cjs') // CJS syntax doesn't need to be transformed for interop
 		) {
-			const code = readFileSync(pathToFileURL(filePath), 'utf8');
+			const code = (
+				loaded.source === undefined || loaded.source === null
+					? readFileSync(pathToFileURL(filePath), 'utf8')
+					: decodeSource(loaded.source)
+			);
 
 			// if the file extension is .js, only transform if using esm syntax
 			if (loadedFormat === 'commonjs-typescript' || !filePath.endsWith('.js') || isESM(code)) {
