@@ -6,7 +6,12 @@ import {
 } from 'manten';
 import { execaNode } from 'execa';
 import { createFixture } from 'fs-fixture';
-import { tsxEsmApiPath, tsxEsmPath, type NodeApis } from '../utils/tsx';
+import {
+	tsxCjsPath,
+	tsxEsmApiPath,
+	tsxEsmPath,
+	type NodeApis,
+} from '../utils/tsx';
 import { createPackageJson, createTsconfig } from '../fixtures';
 import { processInteract } from '../utils/process-interact.js';
 import { isFeatureSupported, type Version } from '../../src/utils/node-features.js';
@@ -2409,4 +2414,73 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(tsxProcess.exitCode).toBe(0);
 		}, 20_000);
 	}
+
+	test('import-exports fallback matches Node active conditions (module-sync and node-addons)', async () => {
+		await using fixture = await createFixture({
+			'node_modules/p': {
+				'package.json': createPackageJson({
+					exports: {
+						'./sync': {
+							import: {
+								'module-sync': './sync.cjs',
+								default: './fallback.cjs',
+							},
+						},
+						'./addon': {
+							import: {
+								'node-addons': './on.cjs',
+								default: './off.cjs',
+							},
+						},
+					},
+				}),
+				'sync.cjs': 'module.exports = "sync";',
+				'fallback.cjs': 'module.exports = "fallback";',
+				'on.cjs': 'module.exports = "on";',
+				'off.cjs': 'module.exports = "off";',
+			},
+			'probe.cjs': `
+				const { basename } = require('node:path');
+				console.log(basename(require.resolve('p/sync')));
+				console.log(basename(require.resolve('p/addon')));
+			`,
+		});
+
+		const expectedSync = node.supports.requireEsm ? 'sync.cjs' : 'fallback.cjs';
+		const cases = [
+			{
+				extraFlags: [] as string[],
+				expected: `${expectedSync}\non.cjs`,
+			},
+			{
+				extraFlags: ['--no-addons'],
+				expected: `${expectedSync}\noff.cjs`,
+			},
+		];
+
+		for (const { extraFlags, expected } of cases) {
+			const [nativeResult, tsxResult] = await Promise.all([
+				execaNode(fixture.getPath('probe.cjs'), [], {
+					cwd: fixture.path,
+					nodePath: node.path,
+					nodeOptions: ['--conditions=import', ...extraFlags],
+					reject: false,
+				}),
+				execaNode(fixture.getPath('probe.cjs'), [], {
+					cwd: fixture.path,
+					nodePath: node.path,
+					nodeOptions: ['--require', tsxCjsPath, ...extraFlags],
+					reject: false,
+				}),
+			]);
+
+			expect(nativeResult.exitCode).toBe(0);
+			expect(nativeResult.stderr).toBe('');
+			expect(nativeResult.stdout).toBe(expected);
+
+			expect(tsxResult.exitCode).toBe(0);
+			expect(tsxResult.stderr).toBe('');
+			expect(tsxResult.stdout).toBe(nativeResult.stdout);
+		}
+	});
 });
