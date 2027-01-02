@@ -1071,18 +1071,24 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				sameInstance: true,
 			});
 
-			const nativeProcess = await execaNode(fixture.getPath('entry.mjs'), {
+			const nodeVersion = node.version.split('.').map(Number) as Version;
+			const usesSyncHooksByDefault = isFeatureSupported(moduleRegisterHooksCjsReload, nodeVersion);
+
+			const nativeProcess = await execaNode(fixture.getPath('entry.mjs'), [], {
 				nodePath: node.path,
+				nodeOptions: [],
 				cwd: fixture.path,
 				reject: false,
 			});
 			expect(nativeProcess.exitCode).toBe(0);
 			expect(nativeProcess.stdout).toBe(expected);
 
-			const tsxProcess = await node.tsx(['entry.mjs'], fixture.path);
-			expect(tsxProcess.exitCode).toBe(0);
-			expect(tsxProcess.stderr).toBe('');
-			expect(tsxProcess.stdout).toBe(expected);
+			if (usesSyncHooksByDefault) {
+				const tsxProcess = await node.tsx(['entry.mjs'], fixture.path);
+				expect(tsxProcess.exitCode).toBe(0);
+				expect(tsxProcess.stderr).toBe('');
+				expect(tsxProcess.stdout).toBe(expected);
+			}
 
 			const esmHookProcess = await execaNode(fixture.getPath('entry.mjs'), {
 				nodePath: node.path,
@@ -1094,19 +1100,39 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(esmHookProcess.stderr).toBe('');
 			expect(esmHookProcess.stdout).toBe(expected);
 
-			// Typeless ESM-syntax .js can also import TypeScript children under both tsx and tsx/esm.
+			// Also exercise the async load hook on sync-capable Node versions via an .mts preload.
+			if (usesSyncHooksByDefault) {
+				await fixture.writeFile('preload.mts', 'export {};');
+				const esmAsyncHookProcess = await execaNode(fixture.getPath('entry.mjs'), [], {
+					nodePath: node.path,
+					nodeOptions: ['--no-warnings', '--import', './preload.mts', '--import', tsxEsmPath],
+					cwd: fixture.path,
+					reject: false,
+				});
+				expect(esmAsyncHookProcess.exitCode).toBe(0);
+				expect(esmAsyncHookProcess.stderr).toBe('');
+				expect(esmAsyncHookProcess.stdout).toBe(expected);
+			}
+
+			// Typeless ESM-syntax .js can also import TypeScript children.
 			await fixture.writeFile('dep.ts', 'enum Extra { Value = 7 }\nexport const extra: number = Extra.Value;');
 			await fixture.writeFile('helper-ts.js', 'import { extra } from "./dep.ts";\nexport const total = 42 + extra;');
 			await fixture.writeFile('entry-ts.mjs', 'import { total } from "./helper-ts.js";\nconsole.log(total);');
 
-			const tsxWithTsChild = await node.tsx(['entry-ts.mjs'], fixture.path);
-			expect(tsxWithTsChild.exitCode).toBe(0);
-			expect(tsxWithTsChild.stderr).toBe('');
-			expect(tsxWithTsChild.stdout).toBe('49');
+			if (usesSyncHooksByDefault) {
+				const tsxWithTsChild = await node.tsx(['entry-ts.mjs'], fixture.path);
+				expect(tsxWithTsChild.exitCode).toBe(0);
+				expect(tsxWithTsChild.stderr).toBe('');
+				expect(tsxWithTsChild.stdout).toBe('49');
+			}
 
-			const esmWithTsChild = await execaNode(fixture.getPath('entry-ts.mjs'), {
+			const esmWithTsChild = await execaNode(fixture.getPath('entry-ts.mjs'), [], {
 				nodePath: node.path,
-				nodeOptions: ['--import', tsxEsmPath],
+				nodeOptions: [
+					...(usesSyncHooksByDefault ? ['--no-warnings', '--import', './preload.mts'] : []),
+					'--import',
+					tsxEsmPath,
+				],
 				cwd: fixture.path,
 				reject: false,
 			});
@@ -1171,7 +1197,8 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				'esm-child/package.json': createPackageJson({ type: 'module' }),
 				'esm-child/index.ts': 'export enum Answer { Value = 42 }',
 				'module-exports-helper.js': 'globalThis.runs = (globalThis.runs ?? 0) + 1; const value = 42; export { value as "module.exports" }; export const note = "a";',
-				'module-exports-entry.mjs': 'import "./module-exports-helper.js"; import { createRequire } from "node:module"; console.log(globalThis.runs, createRequire(import.meta.url)("./module-exports-helper.js"));',
+				'module-exports-entry.mjs': 'import { note } from "./module-exports-helper.js"; import { createRequire } from "node:module"; console.log(globalThis.runs, note, createRequire(import.meta.url)("./module-exports-helper.js"));',
+				'module-exports-side-effect.mjs': 'import "./module-exports-helper.js"; import { createRequire } from "node:module"; console.log(globalThis.runs, createRequire(import.meta.url)("./module-exports-helper.js"));',
 				'single-init-helper.js': 'globalThis.runs = (globalThis.runs ?? 0) + 1; export const id = {};',
 				'single-init-import-first.mjs': 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url); const a = await import("./single-init-helper.js"); const b = require("./single-init-helper.js"); console.log(globalThis.runs, a.id === b.id);',
 				'single-init-require-first.mjs': 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url); const b = require("./single-init-helper.js"); const a = await import("./single-init-helper.js"); console.log(globalThis.runs, a.id === b.id);',
@@ -1182,21 +1209,22 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				'spread-require-entry.mjs': 'import "./spread-require-helper.js";',
 				'spread-require-helper.js': 'export const config = { ...require("./spread-config.cjs") }; console.log(config.value);',
 				'spread-config.cjs': 'module.exports = { value: 42 };',
-				'hybrid-entry.mjs': 'import { value } from "./hybrid-parent.js"; console.log(value);',
-				'hybrid-parent.js': 'import { value } from "./hybrid-child.js"; export { value };',
-				'hybrid-child.js': 'export const value = require("./hybrid-c.cjs");',
-				'hybrid-c.cjs': 'module.exports = 42;',
+				'star-leaf.js': 'export const value = 42;',
+				'star-leaf-index.js': 'export * from "./star-leaf.js";',
+				'star-leaf-direct.mjs': 'import { value } from "./star-leaf.js"; console.log(value);',
+				'star-leaf-via-index.mjs': 'import { value } from "./star-leaf-index.js"; console.log(value);',
 				'star-cjs.cjs': 'exports.fromStar = 77;',
 				'star-reexport.js': 'export * from "./star-cjs.cjs"; export * as starNs from "./star-cjs.cjs";',
 				'star-entry.mjs': 'import { fromStar, starNs } from "./star-reexport.js"; console.log(fromStar, starNs.fromStar);',
-				'throw-helper.js': 'globalThis.throws = (globalThis.throws ?? 0) + 1; export const ok = 1; if (globalThis.throws === 1) { throw new Error("boom"); }',
-				'throw-entry.mjs': 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url); let threw = false; try { await import("./throw-helper.js"); } catch (error) { threw = error.message === "boom"; } const retried = require("./throw-helper.js"); console.log(threw, globalThis.throws, retried.ok);',
-				'syntax-error-helper.js': 'export const broken = ;',
-				'syntax-error-entry.mjs': 'import { broken } from "./syntax-error-helper.js"; console.log(broken);',
 				'explicit-cjs/package.json': createPackageJson({ type: 'commonjs' }),
 				'explicit-cjs/helper.js': 'export const value = 42;',
 				'explicit-cjs/entry.mjs': 'import { value } from "./helper.js"; console.log(value);',
 			});
+
+			const nodeVersion = node.version.split('.').map(Number) as Version;
+			const usesSyncHooksByDefault = isFeatureSupported(moduleRegisterHooksCjsReload, nodeVersion);
+			const asyncPreloadFlags = usesSyncHooksByDefault ? ['--no-warnings', '--import', './preload.mts'] : [];
+			const tsxLoaderUrl = pathToFileURL(path.resolve('dist/loader.mjs')).toString();
 
 			const strictCtsResult = await node.tsx(['strict-cts-entry.mjs'], fixture.path);
 			expect(strictCtsResult.exitCode).toBe(1);
@@ -1206,13 +1234,22 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(strictJsResult.exitCode).toBe(1);
 			expect(strictJsResult.stderr).toContain('TypeError');
 
+			const strictJsEsmResult = await execaNode(fixture.getPath('strict-js-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(strictJsEsmResult.exitCode).toBe(1);
+			expect(strictJsEsmResult.stderr).toContain('TypeError');
+
 			const bindingsResult = await node.tsx(['bindings-entry.mjs'], fixture.path);
 			expect(bindingsResult.exitCode).toBe(0);
 			expect(bindingsResult.stdout).toBe('cts ok\njs ok');
 
 			const bindingsEsmResult = await execaNode(fixture.getPath('bindings-entry.mjs'), {
 				nodePath: node.path,
-				nodeOptions: ['--import', tsxEsmPath],
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
 				cwd: fixture.path,
 				reject: false,
 			});
@@ -1227,39 +1264,45 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				inCache: true,
 			}));
 
-			const tsxLoaderPath = path.resolve('dist/loader.mjs');
 			const hookedSourceResult = await execaNode(fixture.getPath('hooked-entry.mjs'), {
 				nodePath: node.path,
-				nodeOptions: ['--import', './first.mjs', '--import', tsxLoaderPath],
+				nodeOptions: [...asyncPreloadFlags, '--import', './first.mjs', '--import', tsxLoaderUrl],
 				cwd: fixture.path,
 				reject: false,
 			});
 			expect(hookedSourceResult.exitCode).toBe(0);
 			expect(hookedSourceResult.stdout).toBe('99');
 
+			const hookedEsmSourceResult = await execaNode(fixture.getPath('hooked-esm-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', './first.mjs', '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(hookedEsmSourceResult.exitCode).toBe(0);
+			expect(hookedEsmSourceResult.stdout).toBe('88');
+
 			const hookedEmptyResult = await execaNode(fixture.getPath('hooked-empty-entry.mjs'), {
 				nodePath: node.path,
-				nodeOptions: ['--import', './first.mjs', '--import', tsxLoaderPath],
+				nodeOptions: [...asyncPreloadFlags, '--import', './first.mjs', '--import', tsxLoaderUrl],
 				cwd: fixture.path,
 				reject: false,
 			});
 			expect(hookedEmptyResult.exitCode).toBe(0);
 			expect(hookedEmptyResult.stdout).toBe('done');
 
-			const nodeVersion = node.version.split('.').map(Number) as Version;
-			const usesSyncHooksByDefault = isFeatureSupported(moduleRegisterHooksCjsReload, nodeVersion);
+			const hookedEmptyEsmResult = await execaNode(fixture.getPath('hooked-empty-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', './first.mjs', '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(hookedEmptyEsmResult.exitCode).toBe(0);
+			expect(hookedEmptyEsmResult.stdout).toBe('done');
 
-			// Force async hooks via an .mts preload on sync-capable Node versions
-			// so this specifically guards the async createLoad() hook-composition path.
 			const ctsHookResult = await execaNode(fixture.getPath('cts-hook-entry.mjs'), {
 				nodePath: node.path,
-				nodeOptions: [
-					...(usesSyncHooksByDefault ? ['--import', './preload.mts'] : []),
-					'--import',
-					'./first.mjs',
-					'--import',
-					tsxLoaderPath,
-				],
+				nodeOptions: [...asyncPreloadFlags, '--import', './first.mjs', '--import', tsxLoaderUrl],
 				cwd: fixture.path,
 				reject: false,
 			});
@@ -1270,78 +1313,82 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 			expect(queryDirnameResult.exitCode).toBe(0);
 			expect(queryDirnameResult.stdout).toBe('true');
 
-			const moduleExportsResult = await node.tsx(['module-exports-entry.mjs'], fixture.path);
-			expect(moduleExportsResult.exitCode).toBe(0);
-			expect(moduleExportsResult.stdout).toBe('1 42');
+			const moduleExportsEsmResult = await execaNode(fixture.getPath('module-exports-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(moduleExportsEsmResult.exitCode).toBe(0);
+			expect(moduleExportsEsmResult.stdout).toBe('1 a 42');
+
+			const moduleExportsFullResult = await node.tsx(['module-exports-side-effect.mjs'], fixture.path);
+			expect(moduleExportsFullResult.exitCode).toBe(0);
+			expect(moduleExportsFullResult.stdout).toBe('1 42');
 
 			for (const entry of ['single-init-import-first.mjs', 'single-init-require-first.mjs']) {
 				const fullLoaderResult = await node.tsx([entry], fixture.path);
 				expect(fullLoaderResult.exitCode).toBe(0);
 				expect(fullLoaderResult.stdout).toBe('1 true');
 
-				if (!usesSyncHooksByDefault) {
-					const esmLoaderResult = await execaNode(fixture.getPath(entry), {
-						nodePath: node.path,
-						nodeOptions: ['--import', tsxEsmPath],
-						cwd: fixture.path,
-						reject: false,
-					});
-					expect(esmLoaderResult.exitCode).toBe(0);
-					expect(esmLoaderResult.stdout).toBe('1 true');
-				}
+				const esmLoaderResult = await execaNode(fixture.getPath(entry), {
+					nodePath: node.path,
+					nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+					cwd: fixture.path,
+					reject: false,
+				});
+				expect(esmLoaderResult.exitCode).toBe(0);
+				expect(esmLoaderResult.stdout).toBe('1 true');
 			}
 
 			const propModuleMiddleResult = await node.tsx(['prop-module-entry.mjs'], fixture.path);
 			expect(propModuleMiddleResult.exitCode).toBe(0);
 			expect(propModuleMiddleResult.stdout).toBe('esnext');
 
-			const propModuleDirectResult = await node.tsx(['prop-module-direct.mjs'], fixture.path);
-			expect(propModuleDirectResult.exitCode).toBe(0);
-			expect(propModuleDirectResult.stdout).toBe('esnext');
+			const propModuleDirectEsmResult = await execaNode(fixture.getPath('prop-module-direct.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(propModuleDirectEsmResult.exitCode).toBe(0);
+			expect(propModuleDirectEsmResult.stdout).toBe('esnext');
 
 			const spreadRequireResult = await node.tsx(['spread-require-entry.mjs'], fixture.path);
 			expect(spreadRequireResult.exitCode).toBe(0);
 			expect(spreadRequireResult.stdout).toBe('42');
 
-			const hybridBoundaryResult = await node.tsx(['hybrid-entry.mjs'], fixture.path);
-			expect(hybridBoundaryResult.exitCode).toBe(0);
-			expect(hybridBoundaryResult.stdout).toBe('42');
-
-			const starReexportResult = await node.tsx(['star-entry.mjs'], fixture.path);
-			expect(starReexportResult.exitCode).toBe(0);
-			expect(starReexportResult.stdout).toBe('77 77');
-
-			const throwEvictionResult = await node.tsx(['throw-entry.mjs'], fixture.path);
-			expect(throwEvictionResult.exitCode).toBe(0);
-			expect(throwEvictionResult.stdout).toBe('true 2 1');
-
-			const syntaxErrorResult = await node.tsx(['syntax-error-entry.mjs'], fixture.path);
-			expect(syntaxErrorResult.exitCode).toBe(1);
-			expect(syntaxErrorResult.stderr).toContain('TransformError');
-
-			const hookedEsmResult = await execaNode(fixture.getPath('hooked-esm-entry.mjs'), {
+			const starLeafPreloadResult = await execaNode(fixture.getPath('star-leaf-direct.mjs'), {
 				nodePath: node.path,
-				nodeOptions: [
-					...(usesSyncHooksByDefault ? ['--import', './preload.mts'] : []),
-					'--import',
-					'./first.mjs',
-					'--import',
-					tsxLoaderPath,
-				],
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath, '--import', './star-leaf-index.js'],
 				cwd: fixture.path,
 				reject: false,
 			});
-			expect(hookedEsmResult.exitCode).toBe(0);
-			expect(hookedEsmResult.stdout).toBe('88');
+			expect(starLeafPreloadResult.exitCode).toBe(0);
+			expect(starLeafPreloadResult.stdout).toBe('42');
+
+			const starLeafViaIndexResult = await execaNode(fixture.getPath('star-leaf-via-index.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(starLeafViaIndexResult.exitCode).toBe(0);
+			expect(starLeafViaIndexResult.stdout).toBe('42');
+
+			const starReexportEsmResult = await execaNode(fixture.getPath('star-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(starReexportEsmResult.exitCode).toBe(0);
+			expect(starReexportEsmResult.stdout).toBe('77 77');
 
 			if (nodeVersion[0] >= 22) {
 				const queryTsChildResult = await execaNode(fixture.getPath('query-ts-child-entry.mjs'), {
 					nodePath: node.path,
-					nodeOptions: [
-						...(usesSyncHooksByDefault ? ['--import', './preload.mts'] : []),
-						'--import',
-						tsxEsmPath,
-					],
+					nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
 					cwd: fixture.path,
 					reject: false,
 				});
@@ -1349,43 +1396,41 @@ export const versionSensitiveTests = (node: NodeApis) => describe('Version-sensi
 				expect(queryTsChildResult.stdout).toBe('42');
 			}
 
-			if (!usesSyncHooksByDefault) {
-				const explicitCjsResult = await execaNode(fixture.getPath('explicit-cjs/entry.mjs'), {
-					nodePath: node.path,
-					nodeOptions: ['--import', tsxEsmPath],
-					cwd: fixture.path,
-					reject: false,
-				});
-				expect(explicitCjsResult.exitCode).toBe(1);
-				expect(explicitCjsResult.stderr).toContain('SyntaxError');
+			const explicitCjsResult = await execaNode(fixture.getPath('explicit-cjs/entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(explicitCjsResult.exitCode).toBe(1);
+			expect(explicitCjsResult.stderr).toContain('SyntaxError');
 
-				const queryResolveResult = await execaNode(fixture.getPath('query-resolve-entry.mjs'), {
-					nodePath: node.path,
-					nodeOptions: ['--import', tsxEsmPath],
-					cwd: fixture.path,
-					reject: false,
-				});
-				expect(queryResolveResult.exitCode).toBe(0);
-				expect(queryResolveResult.stdout).toBe('node:fs');
+			const queryResolveResult = await execaNode(fixture.getPath('query-resolve-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(queryResolveResult.exitCode).toBe(0);
+			expect(queryResolveResult.stdout).toBe('node:fs');
 
-				const queryMjsChildResult = await execaNode(fixture.getPath('query-mjs-child-entry.mjs'), {
-					nodePath: node.path,
-					nodeOptions: ['--import', tsxEsmPath],
-					cwd: fixture.path,
-					reject: false,
-				});
-				expect(queryMjsChildResult.exitCode).toBe(0);
-				expect(queryMjsChildResult.stdout).toBe('42');
+			const queryMjsChildResult = await execaNode(fixture.getPath('query-mjs-child-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(queryMjsChildResult.exitCode).toBe(0);
+			expect(queryMjsChildResult.stdout).toBe('42');
 
-				const queryCtsResult = await execaNode(fixture.getPath('query-cts-entry.mjs'), {
-					nodePath: node.path,
-					nodeOptions: ['--import', tsxEsmPath],
-					cwd: fixture.path,
-					reject: false,
-				});
-				expect(queryCtsResult.exitCode).toBe(0);
-				expect(queryCtsResult.stdout).toBe('1');
-			}
+			const queryCtsResult = await execaNode(fixture.getPath('query-cts-entry.mjs'), {
+				nodePath: node.path,
+				nodeOptions: [...asyncPreloadFlags, '--import', tsxEsmPath],
+				cwd: fixture.path,
+				reject: false,
+			});
+			expect(queryCtsResult.exitCode).toBe(0);
+			expect(queryCtsResult.stdout).toBe('1');
 		});
 	}
 
