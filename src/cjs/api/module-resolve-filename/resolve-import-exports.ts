@@ -301,10 +301,7 @@ export const createImportExportsResolver = (
 		}
 
 		const resolvedTarget = path.resolve(manifest.packageDirectory, target);
-		if (
-			resolvedTarget !== manifest.packageDirectory
-			&& !resolvedTarget.startsWith(`${manifest.packageDirectory}${path.sep}`)
-		) {
+		if (!resolvedTarget.startsWith(`${manifest.packageDirectory}${path.sep}`)) {
 			throw error;
 		}
 

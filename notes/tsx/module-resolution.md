@@ -36,6 +36,18 @@ When Node ESM rejects a bare dependency subpath as a directory and the dependenc
 
 This preserves package layouts such as `fp-ts/Option`, where `Option/package.json` points to `../lib/Option.js` and no `Option/index.*` exists. It follows Node CommonJS and TypeScript's main-before-index precedence while retaining tsx's deliberate ESM directory-index extension ([upstream evidence](../node/module-resolution.md#commonjs), [TypeScript evidence](../typescript/module-resolution.md#package-subpaths)). A nested `package.json#exports` is ignored because Node and TypeScript only use the dependency root's exports map.
 
+## CommonJS import-condition fallback
+
+When a CommonJS-classified file imports a package whose `package.json#exports` only defines `import` (no `require` or `default` condition), Node's `Module._resolveFilename()` throws `ERR_PACKAGE_PATH_NOT_EXPORTED`. tsx recovers on that error by resolving the package's `exports` map with the active `import` condition set ([fallback](../../src/cjs/api/module-resolve-filename/resolve-import-exports.ts), [wiring](../../src/cjs/api/module-resolve-filename/index.ts#L119-L125)).
+
+Key invariants:
+
+- **Layering outside retry middleware:** `createImportExportsResolver` wraps *outside* `createImplicitResolver` and `createTsExtensionResolver`, and passes the selected file directly to the native resolver. Once `exports` selects a target, a missing file fails with `MODULE_NOT_FOUND` rather than retrying `${request}/index` or `${request}.ts` (which are distinct export subpaths), and an existing `.js` target is never shadowed by a sibling `.ts` file.
+- **Active Node conditions:** The condition set is derived from `get-option-value` (`conditionsFlag`, `addonsFlag` for `node-addons`) and `process.features.require_module` (for `module-sync`), never a hardcoded list, so `--conditions=...`, `--no-addons`, and Node's `require(esm)` support match native resolution across Node 18–26.
+- **Package scope and `options.paths`:** Self-reference runs on the caller's package scope before `options.paths` or `parent.paths` (matching Node's `trySelf`), and stops the upward `package.json` walk at `node_modules` so dependencies without their own `package.json` do not cross into the host application.
+- **Exact targets and non-empty wildcards:** Targets must point to an existing file inside the package directory (`statSync(...).isFile()`), and `*` patterns require at least one matched character (`subpath.length >= patternKey.length`).
+- **Why matching is implemented in tsx:** Node's `Module._resolveFilename()` accepts no `conditions` parameter, and `import.meta.resolve()` does not accept `options.paths` (and is asynchronous on Node 18). Revisit this if Node adds a synchronous `conditions`-aware CommonJS resolution API.
+
 ## Emitted-extension substitution
 
 The shared mapping is `.js -> [.ts, .tsx, .js, .jsx]`, `.jsx -> [.tsx, .ts, .jsx, .js]`, `.mjs -> [.mts]`, and `.cjs -> [.cts]` ([mapping](../../src/utils/extension-resolution.ts#L4-L23)). ESM TypeScript parents and local `allowJs` JavaScript parents probe source candidates before the exact emitted path; other ESM JavaScript parents try the exact path first and retry TypeScript only after a missing-path error ([classification](../../src/esm/hook/resolve.ts#L175-L192), [retry](../../src/esm/hook/resolve.ts#L328-L401)). Patched-CJS TypeScript/local-`allowJs` parents and namespaced `tsx.require()` graphs are TypeScript-first, while ordinary JavaScript parents do not retry a missing emitted path ([CJS classification](../../src/cjs/api/module-resolve-filename/index.ts#L88-L112), [CJS flow](../../src/cjs/api/module-resolve-filename/resolve-ts-extensions.ts#L76-L150)).
@@ -99,6 +111,7 @@ Before changing resolver code, cover each policy row through every execution bou
 13. The CJS bridge end-to-end: a CommonJS-context `.ts` under `tsImport()` re-exporting from an `.mjs` child ([api.ts](../../tests/specs/api.ts)); and, at the resolver boundary, custom encoded namespaces and dependency query values round-tripping with a stubbed downstream resolver ([esm-hook-resolve.ts](../../tests/specs/esm-hook-resolve.ts)).
 14. `require.cache` and `require.extensions` present on a namespaced CommonJS module whose child requires transformation, including the composed `commonjs-typescript` fallback ([api.ts](../../tests/specs/api.ts)).
 15. The ESM build of `tsx/cjs/api` imported from an `.mjs` file: `tsx.require.resolve()` and a namespaced `register().resolve()` for a builtin, a relative TypeScript file (path and URL `fromFile`), and a bare package resolved from the caller's `node_modules`, with `require()` loading the same file ([api.ts](../../tests/specs/api.ts)).
+16. Any CommonJS or ESM fallback that emulates a Node resolution mode must include differential tests comparing tsx directly against native Node with the equivalent flag (such as `node --conditions=import` for CJS import-only exports across `--conditions`, `--no-addons`, `options.paths`, self-reference, `node_modules` boundaries, and exact export misses in [commonjs-mode-contracts.ts](../../tests/specs/commonjs-mode-contracts.ts) and [version-sensitive.ts](../../tests/specs/version-sensitive.ts)).
 
 ## Non-goals
 

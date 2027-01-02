@@ -1,6 +1,7 @@
 import {
 	describe, test, onTestFail, expect,
 } from 'manten';
+import { execaNode } from 'execa';
 import { createFixture } from 'fs-fixture';
 import { outdent } from 'outdent';
 import type { NodeApis } from '../utils/tsx.js';
@@ -752,9 +753,20 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				},
 			});
 
-			const customResult = await node.tsx(['--conditions=custom', 'app/probe.cjs'], fixture.path);
+			const [nativeCustom, customResult] = await Promise.all([
+				execaNode(fixture.getPath('app/probe.cjs'), [], {
+					cwd: fixture.path,
+					nodePath: node.path,
+					nodeOptions: ['--conditions=import', '--conditions=custom'],
+					reject: false,
+				}),
+				node.tsx(['--conditions=custom', 'app/probe.cjs'], fixture.path),
+			]);
 			onTestFail(() => {
-				console.log('custom', customResult);
+				console.log('custom', {
+					nativeCustom,
+					customResult,
+				});
 			});
 			expect({
 				failed: customResult.failed,
@@ -774,10 +786,22 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				}),
 				stderr: '',
 			});
+			expect(customResult.stdout).toBe(nativeCustom.stdout);
 
-			const defaultResult = await node.tsx(['app/probe.cjs'], fixture.path);
+			const [nativeDefault, defaultResult] = await Promise.all([
+				execaNode(fixture.getPath('app/probe.cjs'), [], {
+					cwd: fixture.path,
+					nodePath: node.path,
+					nodeOptions: ['--conditions=import'],
+					reject: false,
+				}),
+				node.tsx(['app/probe.cjs'], fixture.path),
+			]);
 			onTestFail(() => {
-				console.log('default', defaultResult);
+				console.log('default', {
+					nativeDefault,
+					defaultResult,
+				});
 			});
 			expect({
 				failed: defaultResult.failed,
@@ -797,6 +821,7 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				}),
 				stderr: '',
 			});
+			expect(defaultResult.stdout).toBe(nativeDefault.stdout);
 		});
 
 		test('preserves self-reference scope, node_modules boundary, and exact export misses', async () => {
@@ -846,14 +871,26 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 					}
 					console.log(JSON.stringify({
 						exact: basename(require.resolve('p/exact')),
+						relativeExact: basename(require.resolve('./exact.js')),
 						missing,
 					}));
 				`,
 			});
 
-			const cjsResult = await node.tsx(['probe.cjs'], fixture.path);
+			const [nativeCjs, cjsResult] = await Promise.all([
+				execaNode(fixture.getPath('probe.cjs'), [], {
+					cwd: fixture.path,
+					nodePath: node.path,
+					nodeOptions: ['--conditions=import'],
+					reject: false,
+				}),
+				node.tsx(['probe.cjs'], fixture.path),
+			]);
 			onTestFail(() => {
-				console.log('cjs', cjsResult);
+				console.log('cjs', {
+					nativeCjs,
+					cjsResult,
+				});
 			});
 			expect({
 				failed: cjsResult.failed,
@@ -870,6 +907,7 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				}),
 				stderr: '',
 			});
+			expect(cjsResult.stdout).toBe(nativeCjs.stdout);
 
 			const tsResult = await node.tsx(['probe.ts'], fixture.path);
 			onTestFail(() => {
@@ -885,6 +923,7 @@ export const commonJsModeContracts = (node: NodeApis) => describe('CommonJS mode
 				exitCode: 0,
 				stdout: JSON.stringify({
 					exact: 'exact.js',
+					relativeExact: 'exact.ts',
 					missing: 'MODULE_NOT_FOUND',
 				}),
 				stderr: '',
